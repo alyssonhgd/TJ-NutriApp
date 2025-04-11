@@ -1,0 +1,204 @@
+﻿@page "/"
+
+<Search PlaceHolder="Digite o nome do paciente"
+        ShowClearButton="true"
+        OnSearch="@OnDisplaySearch"
+        OnClear="@OnClear"></Search>
+
+
+      @*   @{
+            if(mostraTab == true) 
+            {*@
+        <Tab IsCard="true" ShowClose="false" TabStyle="TabStyle.Chrome" ShowToolbar="true" ShowContextMenu="true" ShowContextMenuFullScreen="true">
+            <TabItem Text="Dados Pessoais" Icon="fa-solid fa-user">
+                <div style="color:black">Campos</div>
+
+            </TabItem>
+
+
+    <TabItem Text="Gráficos" Icon="fa-solid fa-gauge-high" CssClass="color:black">
+
+
+        <Row ItemsPerRow="ItemsPerRow.Four">
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Treino</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false"  OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                        TValue="string"
+                        IsAutoFocus="true"
+                        IsSelectAllTextOnFocus="true"
+                        ShowLabel="true"
+                        DisplayText="Valor" />
+   
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 2</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 3</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 1</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 2</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 3</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+             <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 3</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+            <Card>
+                <BodyTemplate>
+                    <h5 class="card-title">Card 3</h5>
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+                    <BootstrapInput PlaceHolder="..."
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
+                </BodyTemplate>
+            </Card>
+        </Row>
+
+
+
+
+            </TabItem>
+
+
+            <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
+        <div style="color:black">I am roles management</div>
+            </TabItem>
+
+
+            <TabItem Text="Comparativo Final " Icon="fa-solid fa-chart-simple">
+        <div style="color:black">I am department management</div>
+            </TabItem>
+        </Tab>
+
+           @*//@ }*@
+
+      @*}*@  
+
+
+
+
+    
+@code{
+    bool mostraTab;
+    private ConsoleLogger? KeyboardLogger { get; set; }
+    private Chart _continueChart = default!;
+
+    private Task<IEnumerable<string>> OnKeyboardSearch(string searchText)
+    {
+        KeyboardLogger.Log($"SearchText: {searchText}");
+        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+    }
+
+     
+    private ConsoleLogger? DisplayLogger { get; set; }
+
+    private Task<IEnumerable<string>> OnDisplaySearch(string searchText)
+    {
+        DisplayLogger.Log($"SearchText: {searchText}");
+        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+    }
+
+    private Task<IEnumerable<string>> OnClear(string searchText)
+    {
+        DisplayLogger.Log($"OnClear: {searchText}");
+        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+    }
+
+
+     private int _lineChartStartIndex = 0;
+     
+    private readonly List<int> _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3, 1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
+    private readonly Random _randomer = new();
+
+    private async Task<ChartDataSource> OnInitContinue()
+    {
+        var ds = new ChartDataSource();
+       //ds.Options.Title = "Line Chart";
+        ds.Options.LegendLabelsFontSize = 16;
+        ds.Options.X.Title = "Count";
+        ds.Options.Y.Title = "Value";
+
+        _lineChartStartIndex++;
+        _continueData.RemoveAt(0);
+        _continueData.Add(_randomer.Next(10));
+
+        ds.Labels = Enumerable.Range(_lineChartStartIndex, 20).Select(i => i.ToString());
+        ds.Data.Add(new ChartDataset()
+            {
+                BorderWidth = 1,
+                Label = "Evolução",
+                Data = _continueData.Select(i => (object)i),
+                ShowPointStyle = true,
+                PointStyle = ChartPointStyle.Circle,
+                PointRadius = 1,
+                PointHoverRadius = 4
+            });
+        await Task.Delay(100);
+        return ds;
+    }
+}

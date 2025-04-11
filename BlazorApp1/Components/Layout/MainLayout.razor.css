@@ -1,0 +1,30 @@
+.app-container {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: #1f1f1f;
+}
+
+.main-content {
+    overflow-y: auto;
+}
+
+.nav-link:hover {
+    background-color: #333;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.navbar {
+    border-bottom: 1px solid #444;
+}
+
+body {
+    background-color: #121212;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
