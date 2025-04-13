@@ -1,0 +1,219 @@
+﻿@page "/cadastropaciente"
+
+@using BootstrapBlazor.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.Extensions.Options
+
+
+<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro">Cadastrar Cliente</BlazorBootstrap.Button>
+<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirListagem">Listar Cliente</BlazorBootstrap.Button>
+<br />
+
+@if (mostrarClientes == true)
+{
+
+   
+    <BootstrapBlazor.Components.Table @bind-Items="Items" HeaderStyle="TableHeaderStyle.Dark" IsBordered="true">
+        <TableColumns>
+            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Foto"/>
+            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Nome" />
+            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Telefone" />
+        </TableColumns> 
+
+
+    </BootstrapBlazor.Components.Table>
+}
+
+
+
+
+@if (mostrarCadastro == true)
+{
+    <PageTitle>Cadastro de Paciente</PageTitle>
+
+    @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
+
+
+    <EditForm Model="@paciente" OnValidSubmit="@SalvarCadastro">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <BlazorBootstrap.Card HeaderText="Cadastro Paciente">
+            <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px;font-size:x-large">
+                Cadastro Paciente
+            </header>
+            <br />
+            <div class="row g-3">
+
+                <br />
+                <br />
+
+                <div class="col-3 col-md3">
+                    <BlazorBootstrap.Card HeaderText="Dados Pessoais">
+                        <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px">
+                            <Icon Name="IconName.Person" Size="IconSize.x6" Color="IconColor.Success"></Icon> Dados Pessoais
+                        </header>
+                        <br />
+                        <div class="align-items-center">
+                            <AvatarUpload TValue="string" Accept="image/*" ShowProgress="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                        </div>
+
+                        <br />
+                        <BootstrapLabel Value="Nome Completo"> </BootstrapLabel>
+                        <InputText @bind-Value="paciente.NomeCompleto" Placeholder="Digite o nome completo" Class="form-control" />
+                        <ValidationMessage For="@(() => paciente.NomeCompleto)" />
+
+                        <BootstrapLabel Value="Endereço"> </BootstrapLabel>
+                        <InputText @bind-Value="paciente.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
+                        <ValidationMessage For="@(() => paciente.Endereco)" />
+
+                        <BootstrapLabel Value="Data de Nascimento"> </BootstrapLabel>
+                        <InputDate @bind-Value="paciente.DataNascimento" Class="form-control" />
+                        <ValidationMessage For="@(() => paciente.DataNascimento)" />
+
+                        <BootstrapLabel Value="Telefone"> </BootstrapLabel>
+                        <InputText @bind-Value="paciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
+                        <ValidationMessage For="@(() => paciente.Telefone)" />
+                    </BlazorBootstrap.Card>
+                </div>
+
+
+
+
+                <div class="col-md-3">
+                    <BlazorBootstrap.Card HeaderText="Dados do Acompanhamento">
+
+                        <BootstrapLabel Value="Data de Inicio Acompanhamento"> </BootstrapLabel>
+                        <InputDate @bind-Value="paciente.DataAssinaturaPlano" Class="form-control" />
+                        <ValidationMessage For="@(() => paciente.DataAssinaturaPlano)" />
+
+                    </BlazorBootstrap.Card>
+
+                </div>
+
+            </div>
+            <br />
+        </BlazorBootstrap.Card>
+        <br />
+        <br />
+    </EditForm>
+}
+
+
+@* </Card> *@
+
+@code {
+    private Paciente paciente = new();
+    private bool exibirMensagem = false;
+    private ImageCropper _cropper = default!;
+    private string[] _images = new string[1];
+    bool mostrarCadastro;
+    bool mostrarClientes = true;
+    public IEnumerable<Cliente>? Items { get; set; } = new List<Cliente>();
+
+
+
+    private void SalvarCadastro()
+    {
+        // Aqui você pode salvar os dados no banco ou API
+        exibirMensagem = true;
+
+        // Limpar o formulário (opcional)
+        paciente = new();
+    }
+
+    protected override void OnInitialized()
+    {
+        Items = new List<Cliente>
+        {
+            new Cliente { Nome = "João Silva", Telefone = "(11) 98765-4321", DataNascimento = DateTime.Now, Endereco = "Rua A, 123", Foto = "foto1.jpg" },
+            new Cliente { Nome = "Maria Oliveira", Telefone = "(21) 91234-5678", DataNascimento = DateTime.Now, Endereco = "Rua B, 456", Foto = "foto2.jpg" },
+            new Cliente { Nome = "Carlos Santos", Telefone = "(31) 99876-5432", DataNascimento = DateTime.Now, Endereco = "Rua C, 789", Foto = "foto3.jpg" }
+        };
+
+    }
+
+    public void AbrirCadastro()
+    {
+        mostrarCadastro = true;
+        mostrarClientes = false;
+    }
+    public void AbrirListagem()
+    {
+        mostrarCadastro = false;
+        mostrarClientes = true;
+    }
+
+    public class Paciente
+    {
+        [Required(ErrorMessage = "O nome completo é obrigatório.")]
+        public string NomeCompleto { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "O endereço é obrigatório.")]
+        public string Endereco { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "A data de nascimento é obrigatória.")]
+        public DateTime? DataNascimento { get; set; }
+
+        [Required(ErrorMessage = "O telefone é obrigatório.")]
+        public string Telefone { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "A data de assinatura do plano é obrigatória.")]
+        public DateTime? DataAssinaturaPlano { get; set; }
+
+        public string Foto { get; set; } = string.Empty;
+    }
+
+    private IBrowserFile? imagemSelecionada;
+    private string? imagemPreview;
+
+
+
+
+    private static bool CheckValidAvatarFormat(string format)
+    {
+        return "jpg;png;bmp;gif;jpeg".Split(';').Any(f => format.Contains(f, StringComparison.OrdinalIgnoreCase));
+    }
+    private CancellationTokenSource? ReadAvatarToken { get; set; }
+    private static long MaxFileLength => 5 * 1024 * 1024;
+    private async Task OnAvatarUpload(UploadFile file)
+    {
+        // 示例代码，使用 base64 格式
+        if (file != null && file.File != null)
+        {
+            var format = file.File.ContentType;
+            if (CheckValidAvatarFormat(format))
+            {
+                ReadAvatarToken ??= new CancellationTokenSource();
+                if (ReadAvatarToken.IsCancellationRequested)
+                {
+                    ReadAvatarToken.Dispose();
+                    ReadAvatarToken = new CancellationTokenSource();
+                }
+
+                await file.RequestBase64ImageFileAsync(format, 640, 480, MaxFileLength, ReadAvatarToken.Token);
+            }
+            else
+            {
+                file.Code = 1;
+                file.Error = "The file format is incorrect";
+            }
+
+            if (file.Code != 0)
+            {
+                //await ToastService.Error("Avatar upload", $"{file.Error} {format}");
+            }
+        }
+    }
+
+    public class Cliente
+    {
+        public string Nome { get; set; } = string.Empty;
+        public string Telefone { get; set; } = string.Empty;
+        public DateTime DataNascimento { get; set; }
+        public string Endereco { get; set; } = string.Empty;
+        public string Foto { get; set; } = string.Empty;
+
+
+    }
+}

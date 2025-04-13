@@ -37,6 +37,9 @@ builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSe
 
 
 builder.Services.AddBootstrapBlazor();
+builder.Services.AddServerSideBlazor();
+builder.Services.AddBlazorBootstrap();
+
 
 var app = builder.Build();
 

@@ -1,204 +1,130 @@
 ﻿@page "/"
+@using BlazorBootstrap
+@using BootstrapBlazor.Components
 
-<Search PlaceHolder="Digite o nome do paciente"
-        ShowClearButton="true"
-        OnSearch="@OnDisplaySearch"
-        OnClear="@OnClear"></Search>
+<h4></h4>
+<div class="row gx-3 gy-3 mb-4">
+    <div class="col-12 col-md-4">
+        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
+            <CardBody class="text-center  p-3" >
+                <div class="d-flex align-items-center justify-content-between">
+                    <Icon Name="IconName.ArrowUpCircle" Color="BlazorBootstrap.IconColor.Success" Size="IconSize.x1" />
+                </div>
+                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Ativos</h6>
+                <h4 class="fw-bold mb-0">4</h4>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
+    <div class="col-12 col-md-4">
+        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
+            <CardBody class="text-center  p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <Icon Name="IconName.ArrowDownCircleFill" Color="BlazorBootstrap.IconColor.Danger" Size="IconSize.x1" />
+                </div>
+                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Inativos</h6>
+                <h4 class="fw-bold mb-0">0</h4>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
+    <div class="col-12 col-md-4">
+        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
+            <CardBody class="text-center  p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <Icon Name="IconName.PauseCircleFill" Color="BlazorBootstrap.IconColor.Warning" Size="IconSize.x1" />
+                </div>
+                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Pausados</h6>
+                <h4 class="fw-bold mb-0">0</h4>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
+</div>
+<!-- Seções -->
+<div class="row g-3">
+    <!-- Parte superior: dados e check-ins -->
+    <div class="col-md-6">
+        <BlazorBootstrap.Card Style="border-radius:9px">
+            <CardBody>
+                <h6><i class="bi bi-check-circle me-2 text-success"></i>Check-ins</h6>
+                <p><strong>Check-in padrão:</strong> Quinzenal, Domingo às 12:00</p>
+                <p class="text-danger">Próximo envio: 02/02/2025</p>
+                <p class="text-success">Último envio: Ontem às 12:00</p>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
 
+    <div class="col-md-6">
+        <BlazorBootstrap.Card Style="border-radius:9px">
+            
+            
+            
+            
+            <CardBody class="text-center">
+                <Icon Name="IconName.Calendar2Heart" Size="IconSize.x1" Color="IconColor.Info"></Icon>
+                <h3>13/11/2024</h3>
+                <p>Data da última resposta</p>
+                <div class="d-flex justify-content-around mt-3">
+                    <div>
+                        <h5>10</h5><small>Não abertos</small>
+                    </div>
+                    <div>
+                        <h5>3</h5><small>Sem resposta</small>
+                    </div>
+                    <div>
+                        <h5>13</h5><small>Pendentes</small>
+                    </div>
+                </div>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
 
-      @*   @{
-            if(mostraTab == true) 
-            {*@
-        <Tab IsCard="true" ShowClose="false" TabStyle="TabStyle.Chrome" ShowToolbar="true" ShowContextMenu="true" ShowContextMenuFullScreen="true">
-            <TabItem Text="Dados Pessoais" Icon="fa-solid fa-user">
-                <div style="color:black">Campos</div>
+    <!-- Plano e gráfico -->
+    <div class="col-md-6">
+        <BlazorBootstrap.Card Style="border-radius:9px">
+            <CardBody>
+               <div class="align-items-center">
+                <Icon Name="IconName.Calendar" Size="IconSize.x1" Color="IconColor.Success"></Icon>
+                </div>
+                <h6>Plano</h6>
+                <p class="mb-0 small">Mensal</p>
+                <p class="mb-0 small">Alerta semanal</p>
+                <p class="mb-0 small">Último: 12/12/2024</p>
+                <p class="mb-0 small">Início: 22/12/2024</p>
+                <p class="mb-0 small">Vence: 22/01/2025 <span class="badge bg-warning text-dark">À vencer</span></p>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
 
-            </TabItem>
+    <div class="col-md-6">
+        <BlazorBootstrap.Card Style="border-radius:9px">
+            <CardBody>
+                <h6>Engajamento com os Check-ins</h6>
+                <Chart TItem="CheckInStats" Title="" Height="250"
+                       Items="checkinData" XField="Mes" YField="Enviados">
+                    <BlazorBootstrapChart ChartSeries Name="Enviados" YField="Enviados" />
+                    <BlazorBootstrapChart ChartSeries Name="Respondidos" YField="Respondidos" />
+                </Chart>
+            </CardBody>
+        </BlazorBootstrap.Card>
+    </div>
+</div>
 
-
-    <TabItem Text="Gráficos" Icon="fa-solid fa-gauge-high" CssClass="color:black">
-
-
-        <Row ItemsPerRow="ItemsPerRow.Four">
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Treino</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false"  OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                        TValue="string"
-                        IsAutoFocus="true"
-                        IsSelectAllTextOnFocus="true"
-                        ShowLabel="true"
-                        DisplayText="Valor" />
-   
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 2</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 1</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 2</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-             <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-            <Card>
-                <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
-                </BodyTemplate>
-            </Card>
-        </Row>
-
-
-
-
-            </TabItem>
-
-
-            <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
-        <div style="color:black">I am roles management</div>
-            </TabItem>
-
-
-            <TabItem Text="Comparativo Final " Icon="fa-solid fa-chart-simple">
-        <div style="color:black">I am department management</div>
-            </TabItem>
-        </Tab>
-
-           @*//@ }*@
-
-      @*}*@  
-
-
-
-
-    
-@code{
-    bool mostraTab;
-    private ConsoleLogger? KeyboardLogger { get; set; }
-    private Chart _continueChart = default!;
-
-    private Task<IEnumerable<string>> OnKeyboardSearch(string searchText)
+@code {
+    private class CheckInStats
     {
-        KeyboardLogger.Log($"SearchText: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+        public string Mes { get; set; } = "";
+        public int Enviados { get; set; }
+        public int Respondidos { get; set; }
     }
 
-     
-    private ConsoleLogger? DisplayLogger { get; set; }
-
-    private Task<IEnumerable<string>> OnDisplaySearch(string searchText)
+    private List<CheckInStats> checkinData = new()
     {
-        DisplayLogger.Log($"SearchText: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
-    }
+        new() { Mes = "11/2024", Enviados = 1, Respondidos = 0 },
+        new() { Mes = "01/2025", Enviados = 3, Respondidos = 0 }
+    };
 
-    private Task<IEnumerable<string>> OnClear(string searchText)
-    {
-        DisplayLogger.Log($"OnClear: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
-    }
-
-
-     private int _lineChartStartIndex = 0;
-     
-    private readonly List<int> _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3, 1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
-    private readonly Random _randomer = new();
-
-    private async Task<ChartDataSource> OnInitContinue()
-    {
-        var ds = new ChartDataSource();
-       //ds.Options.Title = "Line Chart";
-        ds.Options.LegendLabelsFontSize = 16;
-        ds.Options.X.Title = "Count";
-        ds.Options.Y.Title = "Value";
-
-        _lineChartStartIndex++;
-        _continueData.RemoveAt(0);
-        _continueData.Add(_randomer.Next(10));
-
-        ds.Labels = Enumerable.Range(_lineChartStartIndex, 20).Select(i => i.ToString());
-        ds.Data.Add(new ChartDataset()
-            {
-                BorderWidth = 1,
-                Label = "Evolução",
-                Data = _continueData.Select(i => (object)i),
-                ShowPointStyle = true,
-                PointStyle = ChartPointStyle.Circle,
-                PointRadius = 1,
-                PointHoverRadius = 4
-            });
-        await Task.Delay(100);
-        return ds;
+    @code {
+        private int ClientesAtivos = 4;
+        private int ClientesInativos = 0;
+        private int ClientesPausados = 0;
     }
 }

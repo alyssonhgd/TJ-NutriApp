@@ -1,0 +1,87 @@
+﻿@inject NavigationManager NavManager
+@implements IDisposable
+@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Routing
+
+@if (IsMobileVisible)
+{
+    <!-- Backdrop -->
+    <div class="sidebar-backdrop" @onclick="CloseMobile"></div>
+
+    <!-- Mobile Sidebar -->
+    <nav class="sidebar expanded mobile-overlay">
+        <div class="close-btn text-end px-3 py-2" @onclick="CloseMobile">
+            <i class="bi bi-x-lg fs-5"></i>
+        </div>
+        @MenuLinks()
+    </nav>
+}
+else
+{
+    <!-- Desktop Sidebar -->
+    <nav class="@SidebarClass d-none d-md-flex">
+        <div class="toggle-btn mb-4" @onclick="ToggleSidebar">
+            <i class="@(isExpanded ? "bi bi-chevron-left" : "bi bi-list") fs-4"></i>
+        </div>
+        @MenuLinks()
+    </nav>
+}
+
+@code {
+    [Parameter] public bool IsMobileVisible { get; set; }
+    [Parameter] public EventCallback<bool> IsMobileVisibleChanged { get; set; }
+
+    private bool isExpanded = false;
+    private string SidebarClass => isExpanded ? "sidebar expanded" : "sidebar collapsed";
+
+    protected override void OnInitialized()
+    {
+        NavManager.LocationChanged += OnLocationChanged;
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        if (IsMobileVisible)
+        {
+            await CloseMobile(); // Fecha o menu mobile automaticamente após a navegação
+        }
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        NavManager.LocationChanged -= OnLocationChanged;
+    }
+
+    private void ToggleSidebar() => isExpanded = !isExpanded;
+
+    private Task CloseMobile() => IsMobileVisibleChanged.InvokeAsync(false);
+
+    private RenderFragment MenuLinks() => @<div>
+        @MenuLink("/", "bi bi-house-door", "Home", "Home")
+        @MenuLink("/cadastropaciente", "bi bi-person-plus", "Clientes", "Cadastro de Paciente")
+        @MenuLink("/acompanhamento", "bi bi-clipboard-check", "Acompanhamento", "Acompanhamento")
+    </div>;
+
+    private RenderFragment MenuLink(string href, string icon, string label, string title) => @<div @onclick="OnAnyClick">
+        <NavLink href="@href"
+                 title="@title"
+                 class="nav-item nav-link"
+                 ActiveClass="active"
+                 Match="NavLinkMatch.All">
+            <i class="@icon fs-5"></i>
+            @if (isExpanded || IsMobileVisible)
+        {
+            <span class="ms-3">@label</span>
+        }
+        </NavLink>
+    </div>;
+
+    private async Task OnAnyClick()
+    {
+        if (IsMobileVisible)
+        {
+            await CloseMobile();
+        }
+    }
+}

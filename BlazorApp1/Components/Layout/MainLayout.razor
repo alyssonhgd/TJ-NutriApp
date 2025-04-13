@@ -1,23 +1,33 @@
-﻿@inherits LayoutComponentBase
+﻿@using BlazorApp1.Components.Layout
+@inherits LayoutComponentBase
 
-<div class="app-container d-flex">
-    <nav class="sidebar bg-dark text-white p-3">
-        <h4 class="mb-4">TJ-NutriApp</h4>
-        <ul class="nav flex-column">
-            <li class="nav-item"><a class="nav-link text-white" href="">🏠 Início</a></li>
-            <li class="nav-item"><a class="nav-link text-white" href="">📋 Consultas</a></li>
-            <li class="nav-item"><a class="nav-link text-white" href="">🥦 Planos Alimentares</a></li>
-            <li class="nav-item"><a class="nav-link text-white" href="">📁 Prontuários</a></li>
-        </ul>
-    </nav>
+@code {
+    private bool showMobileSidebar = false;
+}
 
-    <div class="main-content flex-grow-1 bg-dark text-white">
-        <header class="navbar navbar-dark bg-black shadow-sm px-4 py-3">
-            <span class="navbar-brand">Painel do Profissional</span>
-        </header>
+<div class="d-flex">
+    <!-- Botão hambúrguer -->
+    <button class="btn btn-link d-md-none position-fixed top-0 start-0 m-2 zindex-mobile" @onclick="() => showMobileSidebar = true">
+        <i class="bi bi-list fs-3"></i>
+    </button>
 
+    <BlazorApp1.Components.Layout.Sidebar IsMobileVisible="@IsMobileVisible" IsMobileVisibleChanged="@OnMobileVisibleChanged" />
+
+    <div class="flex-grow-1">
+        <Header />
         <main class="p-4">
             @Body
         </main>
     </div>
 </div>
+
+@code {
+    private bool IsMobileVisible;
+
+    private Task OnMobileVisibleChanged(bool value)
+    {
+        IsMobileVisible = value;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+}

@@ -2,72 +2,83 @@
 
 @inject NavigationManager NavigationManager
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">BlazorApp1</a>
-    </div>
-</div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="auth">
-                <span class="bi bi-lock-nav-menu" aria-hidden="true"></span> Auth Required
-            </NavLink>
-        </div>
-
+        
         <AuthorizeView>
             <Authorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Manage">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @context.User.Identity?.Name
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <form action="Account/Logout" method="post">
-                        <AntiforgeryToken />
-                        <input type="hidden" name="ReturnUrl" value="@currentUrl" />
-                        <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Logout
-                        </button>
-                    </form>
-                </div>
+                
             </Authorized>
             <NotAuthorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Register">
-                        <span class="bi bi-person-nav-menu" aria-hidden="true"></span> Register
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Login">
-                        <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Login
-                    </NavLink>
-                </div>
+        @code {
+        private bool isExpanded = false;
+        private bool isMobileVisible = false;
+
+        private string SidebarClass => isExpanded ? "sidebar expanded" : "sidebar collapsed";
+
+        private string SidebarResponsiveClass => isMobileVisible ? "show-mobile" : "hide-mobile";
+
+        private string ToggleIcon => isExpanded ? "bi bi-chevron-left" : "bi bi-list";
+
+        private void ToggleMobileMenu()
+        {
+            isMobileVisible = !isMobileVisible;
+        }
+        }
+
+        <!-- BOTÃO HAMBÚRGUER visível só no mobile -->
+        <button class="btn btn-link d-md-none position-fixed top-0 start-0 m-2 zindex-mobile" @onclick="ToggleMobileMenu">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+
+        <!-- MENU SIDEBAR -->
+        <nav class="@($"{SidebarClass} {SidebarResponsiveClass}")">
+            <div class="toggle-btn mb-4 d-none d-md-block" @onclick="() => isExpanded = !isExpanded">
+                <i class="@ToggleIcon fs-4"></i>
+            </div>
+
+            <div class="nav-item" title="Inicio">
+                <i class="bi bi-house-door"></i> Inicio
+                @if (isExpanded)
+                {
+                    <span class="ms-3">Inicio</span>
+                }
+            </div>
+            <div class="nav-item" title="Mensagens">
+                <i class="bi bi-chat-left-text fs-5"></i>
+                @if (isExpanded)
+                {
+                    <span class="ms-3">Mensagens</span>
+                }
+            </div>
+            <div class="nav-item" title="Email">
+                <i class="bi bi-envelope fs-5"></i>
+                @if (isExpanded)
+                {
+                    <span class="ms-3">Email</span>
+                }
+            </div>
+            <div class="nav-item" title="Financeiro">
+                <i class="bi bi-currency-dollar fs-5"></i>
+                @if (isExpanded)
+                {
+                    <span class="ms-3">Financeiro</span>
+                }
+            </div>
+            <div class="nav-item" title="Agenda">
+                <i class="bi bi-calendar-event fs-5"></i>
+                @if (isExpanded)
+                {
+                    <span class="ms-3">Agenda</span>
+                }
+            </div>
+        </nav>
+
+       
+
+
             </NotAuthorized>
         </AuthorizeView>
-    </nav>
-</div>
+
 
 @code {
     private string? currentUrl;

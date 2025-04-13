@@ -1,11 +1,27 @@
 ﻿@using BlazorApp1.Components.Account.Shared
-<Router AppAssembly="typeof(Program).Assembly">
-    <Found Context="routeData">
-        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
-            <NotAuthorized>
-                <RedirectToLogin />
-            </NotAuthorized>
-        </AuthorizeRouteView>
-        <FocusOnNavigate RouteData="routeData" Selector="h1" />
-    </Found>
-</Router>
+@using BootstrapBlazor.Components
+@using BlazorApp1.Components.Layout
+
+    <Router AppAssembly="@typeof(App).Assembly">
+        <Found Context="routeData">
+         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" /> 
+        <AuthorizeView>
+            <Authorized>
+                <LayoutView Layout="@typeof(Layout.MainLayout)">
+                    <RouteView RouteData="routeData" />
+                </LayoutView>
+
+                <LayoutView Layout="@typeof(Layout.Sidebar)">
+                    <RouteView RouteData="routeData" />
+                </LayoutView>
+            </Authorized>
+            </AuthorizeView>
+        </Found>
+        <NotFound>
+            <LayoutView Layout="@typeof(MainLayout)">
+                <p>Página não encontrada.</p>
+            </LayoutView>
+        </NotFound>
+    </Router>
+
+
