@@ -12,7 +12,7 @@
 @if (mostrarClientes == true)
 {
 
-   
+
     <BootstrapBlazor.Components.Table @bind-Items="Items" HeaderStyle="TableHeaderStyle.Dark" IsBordered="true">
         <TableColumns>
             <BootstrapBlazor.Components.TableColumn @bind-Field="context.Foto"/>
@@ -70,6 +70,20 @@
                         <BootstrapLabel Value="Data de Nascimento"> </BootstrapLabel>
                         <InputDate @bind-Value="paciente.DataNascimento" Class="form-control" />
                         <ValidationMessage For="@(() => paciente.DataNascimento)" />
+
+
+                        <BootstrapLabel Value=Gênero></BootstrapLabel>
+                        <Select @bind-Value="paciente.Genero" Items="Generos" Placeholder="Selecione o gênero" />
+
+                        <BootstrapLabel Value=Email>Email</BootstrapLabel>
+                        <InputText @bind-Value="paciente.Email" Placeholder="email@exemplo.com" Class="form-control" />
+
+                        <BootstrapLabel Value =CPF>CPF</BootstrapLabel>
+                        <InputText @bind-Value="paciente.CPF" Placeholder="000.000.000-00" Class="form-control" />
+
+                        <BootstrapLabel Value=Instagram>Instagram</BootstrapLabel>
+                        <InputText @bind-Value="paciente.Instagram" Placeholder="seu_usuario" Class="form-control" />
+
 
                         <BootstrapLabel Value="Telefone"> </BootstrapLabel>
                         <InputText @bind-Value="paciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
@@ -162,7 +176,28 @@
         public DateTime? DataAssinaturaPlano { get; set; }
 
         public string Foto { get; set; } = string.Empty;
+
+
+        public string Genero { get; set; }
+        [Required(ErrorMessage = "O e-mail é obrigatório.")]
+        [EmailAddress(ErrorMessage = "O e-mail informado não é válido.")]
+        public string Email { get; set; } = string.Empty;
+        [Required(ErrorMessage = "O CPF é obrigatório.")]
+        [RegularExpression(@"^\d{3}\.\d{3}\.\d{3}-\d{2}$", ErrorMessage = "O CPF deve estar no formato 000.000.000-00.")]
+        public string CPF { get; set; } = string.Empty;
+        public string Instagram { get; set; } = string.Empty;
+
     }
+
+    public List<SelectedItem> Generos { get; set; } = new()
+{
+    new SelectedItem("Masculino", "Masculino"),
+    new SelectedItem("Feminino", "Feminino"),
+    new SelectedItem("Trans", "Trans")
+};
+
+
+        
 
     private IBrowserFile? imagemSelecionada;
     private string? imagemPreview;

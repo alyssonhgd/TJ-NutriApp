@@ -13,6 +13,17 @@
 .main-content {
     overflow-y: auto;
 }
+.main-layout-bg {
+    background-color: #f8f9fa; /* exemplo: cinza claro */
+    min-height: 100vh; /* garante que preencha toda a altura da tela */
+}
+.main-layout-bg {
+    background-image: url('/images/Logo_back.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
 
 .nav-link:hover {
     background-color: #333;
@@ -25,8 +36,12 @@
     border-bottom: 1px solid #444;
 }
 
-body {
+/*body {
     background-color: #FAFAFA;
     color: #E0E0E0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}*/
+
+p-4 {
+    background-color: #FAFAFA;
 }

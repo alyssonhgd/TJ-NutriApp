@@ -1,6 +1,9 @@
 ﻿@page "/"
 @using BlazorBootstrap
 @using BootstrapBlazor.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.Extensions.Options
+@inherits LayoutComponentBase
 
 <h4></h4>
 <div class="row gx-3 gy-3 mb-4">
@@ -54,10 +57,10 @@
 
     <div class="col-md-6">
         <BlazorBootstrap.Card Style="border-radius:9px">
-            
-            
-            
-            
+
+
+
+
             <CardBody class="text-center">
                 <Icon Name="IconName.Calendar2Heart" Size="IconSize.x1" Color="IconColor.Info"></Icon>
                 <h3>13/11/2024</h3>
@@ -81,8 +84,8 @@
     <div class="col-md-6">
         <BlazorBootstrap.Card Style="border-radius:9px">
             <CardBody>
-               <div class="align-items-center">
-                <Icon Name="IconName.Calendar" Size="IconSize.x1" Color="IconColor.Success"></Icon>
+                <div class="align-items-center">
+                    <Icon Name="IconName.Calendar" Size="IconSize.x1" Color="IconColor.Success"></Icon>
                 </div>
                 <h6>Plano</h6>
                 <p class="mb-0 small">Mensal</p>
@@ -99,7 +102,7 @@
             <CardBody>
                 <h6>Engajamento com os Check-ins</h6>
                 <Chart TItem="CheckInStats" Title="" Height="250"
-                       Items="checkinData" XField="Mes" YField="Enviados">
+                Items="checkinData" XField="Mes" YField="Enviados">
                     <BlazorBootstrapChart ChartSeries Name="Enviados" YField="Enviados" />
                     <BlazorBootstrapChart ChartSeries Name="Respondidos" YField="Respondidos" />
                 </Chart>
@@ -121,6 +124,13 @@
         new() { Mes = "11/2024", Enviados = 1, Respondidos = 0 },
         new() { Mes = "01/2025", Enviados = 3, Respondidos = 0 }
     };
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Lógica de inicialização aqui
+        await Task.CompletedTask; // Placeholder para evitar warnings se não tiver await real
+        StateHasChanged();
+    }
 
     @code {
         private int ClientesAtivos = 4;

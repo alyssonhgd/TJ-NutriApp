@@ -10,6 +10,7 @@
 
     <!-- Mobile Sidebar -->
     <nav class="sidebar expanded mobile-overlay">
+
         <div class="close-btn text-end px-3 py-2" @onclick="CloseMobile">
             <i class="bi bi-x-lg fs-5"></i>
         </div>
@@ -21,6 +22,8 @@ else
     <!-- Desktop Sidebar -->
     <nav class="@SidebarClass d-none d-md-flex">
         <div class="toggle-btn mb-4" @onclick="ToggleSidebar">
+            <img height="65" src="img/logo.png" alt="Logo" class="me-2" TJ-Nutricionista>
+            <br />
             <i class="@(isExpanded ? "bi bi-chevron-left" : "bi bi-list") fs-4"></i>
         </div>
         @MenuLinks()
