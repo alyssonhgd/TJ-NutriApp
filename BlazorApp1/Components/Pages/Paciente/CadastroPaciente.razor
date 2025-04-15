@@ -38,105 +38,109 @@
         <DataAnnotationsValidator />
 
 
-        <BlazorBootstrap.Card HeaderText="Cadastro Paciente">
+        <BlazorBootstrap.Card Class="shadow-sm" HeaderText="Cadastro Paciente">
             <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px;font-size:x-large">
                 Cadastro Paciente
             </header>
             <br />
-            <div class="row g-3">
+            <div class="row g-3 m-3">
 
                 <br />
                 <br />
 
-                <div class="col-4 col-md4">
+                <div class="col-md-4 m-3">
                     <BlazorBootstrap.Card HeaderText="Dados Pessoais">
                         <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px">
-                            <Icon Name="IconName.Person" Size="IconSize.x6" Color="IconColor.Success"></Icon> Dados Pessoais
+                            <Icon Name="IconName.Person" Size="IconSize.x5" Color="IconColor.Success"></Icon> Dados Pessoais
                         </header>
                         <br />
 
-
-                        <AvatarUpload TValue="string" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
-
+                        <div class="d-flex justify-content-center align-items-center">
+                            <AvatarUpload TValue="string" class="align-content-center" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                        </div>
                         <br />
 
-                        <!-- NOME-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value="Nome" class="col-md-2 col-form-label">  <span class="text-danger">*</span> </BootstrapLabel>
 
-                            <div class="col-md-8">
-                                <InputText @bind-Value="paciente.NomeCompleto" Placeholder="Digite o nome completo" Class="form-control" />
-                                <ValidationMessage For="@(() => paciente.NomeCompleto)" />
+
+                        <BlazorBootstrap.Card Class="m-3 shadow-lg">
+                            <p></p>
+                            <!-- NOME-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Nome" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
+
+                                <div class="col-md-8">
+                                    <InputText @bind-Value="paciente.NomeCompleto" Placeholder="Digite o nome completo" Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.NomeCompleto)" />
+                                </div>
                             </div>
-                        </div>
 
 
-                        <!-- Endereco-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value="Endereço" class="col-md-2 col-form-label">  <span class="text-danger">*</span> </BootstrapLabel>
-                            <div class="col-md-8">
-                                <InputText @bind-Value="paciente.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
-                                <ValidationMessage For="@(() => paciente.Endereco)" />
+                            <!-- Endereco-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Endereço" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-8">
+                                    <InputText @bind-Value="paciente.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.Endereco)" />
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="form-group row mb-3">
-                            <!-- Data Nscimento-->
-                            <BootstrapLabel Value="Data de Nascimento" class="col-md-2 col-form-label"><span class="text-danger">*</span> </BootstrapLabel>
-                            <div class="col-md-3">
-                                <InputDate @bind-Value="paciente.DataNascimento" Class="form-control" />
-                                <ValidationMessage For="@(() => paciente.DataNascimento)" />
+                            <div class="form-group row mb-3">
+                                <!-- Data Nscimento-->
+                                <BootstrapLabel Value="Data de Nascimento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-3">
+                                    <InputDate @bind-Value="paciente.DataNascimento" Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.DataNascimento)" />
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- Genero-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value=Gênero class="col-md-2 col-form-label"><span class="text-danger">*</span></BootstrapLabel>
-                            <div class="col-md-3">
-                                <InputSelect @bind-Value="paciente.Genero" Placeholder="Selecione o gênero" Class="form-control">
-                                    @foreach (var state in Generos)
-                                    {
-                                        <option value="@state.ToString()">@state</option>
-                                    }
-                                </InputSelect>
+                            <!-- Genero-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value=Gênero class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputSelect @bind-Value="paciente.Genero" Placeholder="Selecione o gênero" Class="form-select">
+                                        @foreach (var state in Generos)
+                                        {
+                                            <option value="@state.ToString()">@state</option>
+                                        }
+                                    </InputSelect>
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- EMAIL-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value=Email class="col-md-2 col-form-label"> <span class="text-danger">*</span> </BootstrapLabel>
-                            <div class="col-md-4">
-                                <InputText @bind-Value="paciente.Email" Placeholder="email@exemplo.com" Class="form-control" />
+                            <!-- EMAIL-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value=Email class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputText @bind-Value="paciente.Email" Placeholder="email@exemplo.com" Class="form-control" />
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- CPF-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value=CPF class="col-md-2 col-form-label"><span class="text-danger">*</span></BootstrapLabel>
-                            <div class="col-md-4">
-                                <InputText @bind-Value="paciente.CPF" Placeholder="000.000.000-00" Class="form-control" />
+                            <!-- CPF-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value=CPF class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputText @bind-Value="paciente.CPF" Placeholder="000.000.000-00" Class="form-control" />
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- INSTAGRAM-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value=Instagram class="col-md-2 col-form-label"><span class="text-danger">*</span></BootstrapLabel>
-                            <div class="col-md-4">
-                                <InputText @bind-Value="paciente.Instagram" Placeholder="seu_usuario" Class="form-control" />
+                            <!-- INSTAGRAM-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value=Instagram class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputText @bind-Value="paciente.Instagram" Placeholder="seu_usuario" Class="form-control" />
+                                </div>
                             </div>
-                        </div>
 
 
-                        <!-- TELEFONE-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value="Telefone" class="col-md-2 col-form-label"> <span class="text-danger">*</span></BootstrapLabel>
-                            <div class="col-md-4">
-                                <InputText @bind-Value="paciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
-                                <ValidationMessage For="@(() => paciente.Telefone)" />
+                            <!-- TELEFONE-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Telefone" class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputText @bind-Value="paciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.Telefone)" />
+                                </div>
                             </div>
-                        </div>
 
-
+                        </BlazorBootstrap.Card>
                     </BlazorBootstrap.Card>
                 </div>
 
@@ -149,32 +153,61 @@
                     <!-- HEADER-->
                     <BlazorBootstrap.Card HeaderText="Dados do Plano">
                         <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px">
-                            <Icon Name="IconName.Person" Size="IconSize.x6" Color="IconColor.Success"></Icon> Dados do Plano
+                            <Icon Name="IconName.Person" Size="IconSize.x5" Color="IconColor.Success"></Icon> Dados do Plano
                         </header>
                         <br />
 
-                        <BlazorBootstrap.Card HeaderText="Dados do Acompanhamento">
-
+                        <BlazorBootstrap.Card Class="m-3 shadow-lg">
+                            <p></p>
                             <!-- DATA INICIO ACOMPANHAMENTO-->
                             <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-2 col-form-label"><span class="text-danger">*</span> </BootstrapLabel>
+                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-4">
                                     <InputDate @bind-Value="paciente.DataAssinaturaPlano" Mask="00/00/0000" Class="form-control" />
                                     <ValidationMessage For="@(() => paciente.DataAssinaturaPlano)" />
                                 </div>
                             </div>
-                        </BlazorBootstrap.Card>
 
 
-                        <!-- CONDICAO FISICA-->
-                        <div class="form-group row mb-3">
-                            <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-2 col-form-label"><span class="text-danger">*</span> </BootstrapLabel>
-                            <div class="col-md-4">
-                                <InputText @bind-Value="paciente.condicao_clinica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
-                                <ValidationMessage For="@(() => paciente.condicao_clinica)" />
+                            <!-- DARA FINAL ACOMPANHAMENTO-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-4">
+                                    <InputDate @bind-Value="paciente.DataFinalAcompanhamento" Mask="00/00/0000" Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.DataFinalAcompanhamento)" />
+                                </div>
                             </div>
-                        </div>
 
+
+                            <!-- CONDICAO FISICA-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-6">
+                                    <InputText @bind-Value="paciente.condicao_clinica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
+                                    <ValidationMessage For="@(() => paciente.condicao_clinica)" />
+                                </div>
+                            </div>
+                            <!-- TEMPO DE PLANO-->
+
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-3">
+                                    <InputSelect @bind-Value="paciente.Plano" Placeholder="Selecione o tempo" Class="form-select">
+                                        @foreach (var escolha in Planos)
+                                        {
+                                            <option value="@escolha.ToString()">@escolha</option>
+                                        }
+                                    </InputSelect>
+                                </div>
+                            </div>
+
+                        </BlazorBootstrap.Card>
+                        <p></p>
+                        <p></p>
+                        <div class="d-flex justify-content-center align-items-center">
+                            <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="col-md-5" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="SalvarCadastro">Salvar Dados</BlazorBootstrap.Button>
+                        </div>
+                        <p></p>
                     </BlazorBootstrap.Card>
                 </div>
             </div>
@@ -247,6 +280,8 @@
         [Required(ErrorMessage = "A data de assinatura do plano é obrigatória.")]
         public DateTime? DataAssinaturaPlano { get; set; }
 
+        public DateTime? DataFinalAcompanhamento { get; set; }
+
         public string Foto { get; set; } = string.Empty;
         public string condicao_clinica { get; set; } = string.Empty;
 
@@ -259,10 +294,11 @@
         [RegularExpression(@"^\d{3}\.\d{3}\.\d{3}-\d{2}$", ErrorMessage = "O CPF deve estar no formato 000.000.000-00.")]
         public string CPF { get; set; } = string.Empty;
         public string Instagram { get; set; } = string.Empty;
-
+        public string Plano { get; set; } = string.Empty;
     }
 
     String[] Generos = new[] { "", "Masculino", "Feminino", "Trans" };
+    String[] Planos = new[] { "", "Mensal", "Trimestral", "Semestral" };
 
 
     private IBrowserFile? imagemSelecionada;

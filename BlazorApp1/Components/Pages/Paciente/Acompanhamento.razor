@@ -3,21 +3,60 @@
 @using BootstrapBlazor
 
 <Search PlaceHolder="Digite o nome do paciente"
-        ShowClearButton="true"
-        OnSearch="@OnDisplaySearch"
-        OnClear="@OnClear"></Search>
+ShowClearButton="true"
+OnSearch="@OnDisplaySearch"
+OnClear="@OnClear"></Search>
 
 
 @*   @{
             if(mostraTab == true) 
             {*@
 <BootstrapBlazor.Components.Tab IsCard="true" ShowClose="false" TabStyle="TabStyle.Chrome" ShowToolbar="true" ShowContextMenu="true" ShowContextMenuFullScreen="true">
+
+
+
+    <!-- TAB DE DADOS PESSOAIS-->
     <TabItem Text="Dados Pessoais" Icon="fa-solid fa-user">
-        <div style="color:black">Campos</div>
+        <div style="color:black"></div>
+
+        <div class="container py-4">
+            <div class="card shadow-sm rounded-4 border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-center align-items-center">
+                        <AvatarUpload class="justify-content-center" TValue="string"
+                        Accept="image/*"
+                        ShowProgress="false"
+                        IsSingle="true"
+                        IsCircle="true"
+                        IsDisabled="true"
+                        DefaultFileName="@dados.Foto"
+                       Value="@dados.Foto"
+                        />
+                    </div>
+                    <div class="text-center mb-4">
+                        <p></p>
+                        <h3 class="mt-3 text-primary">@dados.Nome</h3>
+                    </div>
+
+
+                    <div class="row g-4">
+                        @InfoItem("Endereço", dados.Endereco, "bi-house")
+                        @InfoItem("Telefone", dados.Telefone, "bi-telephone")
+                        @InfoItem("CPF", dados.CPF, "bi-person-vcard")
+                        @InfoItem("Instagram", dados.Instagram, "bi-instagram")
+                        @InfoItem("Data de Nascimento", dados.DataNascimento.ToString("dd/MM/yyyy"), "bi-calendar")
+                        @InfoItem("Início do Plano", dados.DataInicioPlano.ToString("dd/MM/yyyy"), "bi-calendar-check")
+                        @InfoItem("Fim do Plano", dados.DataFimPlano.ToString("dd/MM/yyyy"), "bi-calendar-x")
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
     </TabItem>
 
 
+    <!-- TAB DE CHECKIN-->
     <BootstrapBlazor.Components.TabItem Text="Gráficos" Icon="fa-solid fa-gauge-high" CssClass="color:black">
 
 
@@ -27,11 +66,11 @@
                     <h5 class="card-title">Treino</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -39,11 +78,11 @@
                     <h5 class="card-title">Card 2</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -51,11 +90,11 @@
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -63,11 +102,11 @@
                     <h5 class="card-title">Card 1</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -75,11 +114,11 @@
                     <h5 class="card-title">Card 2</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -87,11 +126,11 @@
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -99,11 +138,11 @@
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    ShowLabel="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -129,11 +168,12 @@
     </BootstrapBlazor.Components.TabItem>
 
 
+    <!-- TAB DE EXAMES-->
     <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
         <div style="color:black">I am roles management</div>
     </TabItem>
 
-
+    <!-- TAB DE COMPARATIVO FINAl-->
     <TabItem Text="Comparativo Final " Icon="fa-solid fa-chart-simple">
         <div style="color:black">I am department management</div>
     </TabItem>
@@ -213,7 +253,7 @@
                 BorderColor = c.ToRgbString(),
                 BorderWidth = 2,
                 HoverBorderWidth = 4,
-               // PointBackgroundColor = c.,
+            // PointBackgroundColor = c.,
             // PointRadius = 0, // hide points
             // PointHoverRadius = 4,
             };
@@ -302,4 +342,62 @@
         await Task.Delay(100);
         return ds;
     }
+
+
+
+    public DadosPessoaisModel dados = new()
+        {
+            Nome = "João Silva",
+            Endereco = "Rua Exemplo, 123 - Bairro Central",
+            Telefone = "(11) 91234-5678",
+            CPF = "123.456.789-00",
+            Instagram = "@joaosilva",
+            DataNascimento = new DateTime(1990, 5, 10),
+            DataInicioPlano = new DateTime(2024, 1, 1),
+            DataFimPlano = new DateTime(2024, 12, 31),
+            Foto = "Img/logo.png"
+        };
+
+    public class DadosPessoaisModel
+    {
+        public string? Nome { get; set; }
+        public string? Endereco { get; set; }
+        public string? Telefone { get; set; }
+        public string? CPF { get; set; }
+        public string? Instagram { get; set; }
+        public DateTime DataNascimento { get; set; }
+        public DateTime DataInicioPlano { get; set; }
+        public DateTime DataFimPlano { get; set; }
+        public string? Foto { get; set; }
+        public List<UploadFile> PreviewFileList { get; set; } =  [new UploadFile()];
+    }
+
+    private RenderFragment InfoItem(string label, string value, string icon) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "col-md-6");
+
+        builder.OpenElement(2, "div");
+        builder.AddAttribute(3, "class", "p-3 border rounded-3 shadow-sm d-flex align-items-center bg-light");
+
+        builder.OpenElement(4, "i");
+        builder.AddAttribute(5, "class", $"{icon} me-3 text-secondary fs-4");
+        builder.CloseElement(); // i
+
+        builder.OpenElement(6, "div");
+
+        builder.OpenElement(7, "div");
+        builder.AddAttribute(8, "class", "fw-bold text-muted");
+        builder.AddContent(9, label);
+        builder.CloseElement(); // label
+
+        builder.OpenElement(10, "div");
+        builder.AddAttribute(11, "class", "text-dark");
+        builder.AddContent(12, value);
+        builder.CloseElement(); // value
+
+        builder.CloseElement(); // div
+        builder.CloseElement(); // inner div
+        builder.CloseElement(); // outer div
+    };
 }
