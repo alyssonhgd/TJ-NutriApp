@@ -3,6 +3,9 @@
 @using BootstrapBlazor.Components
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.Extensions.Options
+@using BlazorApp1.Data.Models
+@inject BlazorBootstrap.ToastService ToastService
+
 
 
 <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro">Cadastrar Cliente</BlazorBootstrap.Button>
@@ -34,9 +37,9 @@
     @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
 
 
-    <EditForm Model="@paciente" OnValidSubmit="@SalvarCadastro">
+    <EditForm Model="@ModelPaciente" id="formcadastroPaciente" OnValidSubmit="@SalvarCadastro">
         <DataAnnotationsValidator />
-
+        <ValidationSummary />
 
         <BlazorBootstrap.Card Class="shadow-sm" HeaderText="Cadastro Paciente">
             <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px;font-size:x-large">
@@ -67,10 +70,9 @@
                             <!-- NOME-->
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Nome" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
-
                                 <div class="col-md-8">
-                                    <InputText @bind-Value="paciente.NomeCompleto" Placeholder="Digite o nome completo" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.NomeCompleto)" />
+                                    <InputText @bind-Value="ModelPaciente.Nome" Placeholder="Digite o nome completo" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.Nome)" />
                                 </div>
                             </div>
 
@@ -79,8 +81,8 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Endereço" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-8">
-                                    <InputText @bind-Value="paciente.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.Endereco)" />
+                                    <InputText @bind-Value="ModelPaciente.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.Endereco)" />
                                 </div>
                             </div>
 
@@ -88,8 +90,8 @@
                                 <!-- Data Nscimento-->
                                 <BootstrapLabel Value="Data de Nascimento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-3">
-                                    <InputDate @bind-Value="paciente.DataNascimento" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.DataNascimento)" />
+                                    <InputDate @bind-Value="ModelPaciente.DataNascimento" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.DataNascimento)" />
                                 </div>
                             </div>
 
@@ -97,7 +99,7 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value=Gênero class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputSelect @bind-Value="paciente.Genero" Placeholder="Selecione o gênero" Class="form-select">
+                                    <InputSelect @bind-Value="ModelPaciente.Genero" Placeholder="Selecione o gênero" Class="form-select">
                                         @foreach (var state in Generos)
                                         {
                                             <option value="@state.ToString()">@state</option>
@@ -110,7 +112,7 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value=Email class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputText @bind-Value="paciente.Email" Placeholder="email@exemplo.com" Class="form-control" />
+                                    <InputText @bind-Value="ModelPaciente.Email" Placeholder="email@exemplo.com" Class="form-control" />
                                 </div>
                             </div>
 
@@ -118,7 +120,7 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value=CPF class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputText @bind-Value="paciente.CPF" Placeholder="000.000.000-00" Class="form-control" />
+                                    <InputText @bind-Value="ModelPaciente.CPF" Placeholder="000.000.000-00" Class="form-control" />
                                 </div>
                             </div>
 
@@ -126,7 +128,7 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value=Instagram class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputText @bind-Value="paciente.Instagram" Placeholder="seu_usuario" Class="form-control" />
+                                    <InputText @bind-Value="ModelPaciente.Instagram" Placeholder="seu_usuario" Class="form-control" />
                                 </div>
                             </div>
 
@@ -135,8 +137,8 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Telefone" class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputText @bind-Value="paciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.Telefone)" />
+                                    <InputText @bind-Value="ModelPaciente.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.Telefone)" />
                                 </div>
                             </div>
 
@@ -163,8 +165,8 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputDate @bind-Value="paciente.DataAssinaturaPlano" Mask="00/00/0000" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.DataAssinaturaPlano)" />
+                                    <InputDate @bind-Value="ModelPaciente.DataInicioAcompanhamento" Mask="00/00/0000" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.DataInicioAcompanhamento)" />
                                 </div>
                             </div>
 
@@ -173,8 +175,8 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-4">
-                                    <InputDate @bind-Value="paciente.DataFinalAcompanhamento" Mask="00/00/0000" Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.DataFinalAcompanhamento)" />
+                                    <InputDate @bind-Value="ModelPaciente.DataFinalAcompanhamento" Mask="00/00/0000" Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.DataFinalAcompanhamento)" />
                                 </div>
                             </div>
 
@@ -183,8 +185,8 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-6">
-                                    <InputText @bind-Value="paciente.condicao_clinica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
-                                    <ValidationMessage For="@(() => paciente.condicao_clinica)" />
+                                    <InputText @bind-Value="ModelPaciente.CondicaoFisica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
+                                    <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
                                 </div>
                             </div>
                             <!-- TEMPO DE PLANO-->
@@ -192,10 +194,10 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-3">
-                                    <InputSelect @bind-Value="paciente.Plano" Placeholder="Selecione o tempo" Class="form-select">
-                                        @foreach (var escolha in Planos)
+                                    <InputSelect TValue="PlanoAssinado" Value="ModelPaciente.Plano"   ValueChanged="OnPlanoChanged" ValueExpression="() => ModelPaciente.Plano" Placeholder="Selecione o tempo" Class="form-select">
+                                        @foreach (var escolha in Enum.GetValues<PlanoAssinado>())
                                         {
-                                            <option value="@escolha.ToString()">@escolha</option>
+                                            <option value="@((int)escolha)">@escolha</option>
                                         }
                                     </InputSelect>
                                 </div>
@@ -205,7 +207,8 @@
                         <p></p>
                         <p></p>
                         <div class="d-flex justify-content-center align-items-center">
-                            <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="col-md-5" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="SalvarCadastro">Salvar Dados</BlazorBootstrap.Button>
+                            <button class="col-md-5" type="submit" style="color:cornflowerblue"> Salvar Dados</button>
+
                         </div>
                         <p></p>
                     </BlazorBootstrap.Card>
@@ -216,6 +219,7 @@
         <br />
         <br />
     </EditForm>
+
 }
 
 
@@ -229,16 +233,38 @@
     bool mostrarCadastro;
     bool mostrarClientes = true;
     public IEnumerable<Cliente>? Items { get; set; } = new List<Cliente>();
+    public ModelPaciente ModelPaciente;
+    public bool formcadastroPaciente = false;
+    public PlanoAssinado Plano { get; set; }
 
-
-
-    private void SalvarCadastro()
+    private async void SalvarCadastro()
     {
-        // Aqui você pode salvar os dados no banco ou API
-        exibirMensagem = true;
+
+        await ShowConfirmationAsync(DialogSize.Regular);
 
         // Limpar o formulário (opcional)
-        paciente = new();
+        ModelPaciente = new();
+    }
+
+    private ConfirmDialog dialog = new();
+
+    private async Task ShowConfirmationAsync(DialogSize size)
+    {
+        var options = new ConfirmDialogOptions { Size = size };
+
+        var confirmation = await dialog.ShowAsync(
+            title: "Simple Confirm Dialog",
+            message1: "Do you want to proceed?",
+            confirmDialogOptions: options);
+
+        if (confirmation)
+        {
+            // do whatever
+        }
+        else
+        {
+            // do whatever
+        }
     }
 
     protected override void OnInitialized()
@@ -249,6 +275,7 @@
             new Cliente { Nome = "Maria Oliveira", Telefone = "(21) 91234-5678", DataNascimento = DateTime.Now, Endereco = "Rua B, 456", Foto = "foto2.jpg" },
             new Cliente { Nome = "Carlos Santos", Telefone = "(31) 99876-5432", DataNascimento = DateTime.Now, Endereco = "Rua C, 789", Foto = "foto3.jpg" }
         };
+        ModelPaciente = new();
 
     }
 
@@ -295,6 +322,39 @@
         public string CPF { get; set; } = string.Empty;
         public string Instagram { get; set; } = string.Empty;
         public string Plano { get; set; } = string.Empty;
+    }
+
+    private Task OnPlanoChanged(PlanoAssinado novoPlano)
+    {
+        ModelPaciente.Plano = novoPlano;
+
+        int dias = novoPlano switch
+        {
+            PlanoAssinado.Mensal => 30,
+            PlanoAssinado.Trimestral => 90,
+            PlanoAssinado.Semestral => 180,
+            _ => 0
+        };
+
+        if (ModelPaciente.DataInicioAcompanhamento != default)
+        {
+            ModelPaciente.DataFinalAcompanhamento = ModelPaciente.DataInicioAcompanhamento.AddDays(dias);
+            if (dias == 30)
+            {
+                ModelPaciente.Plano = PlanoAssinado.Mensal;
+
+            }
+            else if (dias == 90)
+            {
+                ModelPaciente.Plano = PlanoAssinado.Trimestral;
+            }
+            else if (dias == 180)
+            {
+                ModelPaciente.Plano = PlanoAssinado.Semestral;
+            }
+        }
+
+        return Task.CompletedTask;
     }
 
     String[] Generos = new[] { "", "Masculino", "Feminino", "Trans" };
@@ -350,7 +410,6 @@
         public DateTime DataNascimento { get; set; }
         public string Endereco { get; set; } = string.Empty;
         public string Foto { get; set; } = string.Empty;
-
 
     }
 }
