@@ -2,9 +2,10 @@
 @using BootstrapBlazor.Components
 @using BlazorApp1.Components.Layout
 
-    <Router AppAssembly="@typeof(App).Assembly">
-        <Found Context="routeData">
-         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" /> 
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+
         <AuthorizeView>
             <Authorized>
                 <LayoutView Layout="@typeof(Layout.MainLayout)">
@@ -15,13 +16,14 @@
                     <RouteView RouteData="routeData" />
                 </LayoutView>
             </Authorized>
-            </AuthorizeView>
-        </Found>
-        <NotFound>
-            <LayoutView Layout="@typeof(MainLayout)">
-                <p>Página não encontrada.</p>
-            </LayoutView>
-        </NotFound>
-    </Router>
+        </AuthorizeView>
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p>Página não encontrada.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
 
-
+<!-- Isso fica FORA do Router -->
+<BootstrapBlazorRoot />

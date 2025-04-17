@@ -10,7 +10,6 @@ namespace BlazorApp1.Data.Models
         public string? Endereco { get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data de nascimento do paciente.")]
-        [DataType(DataType.Date)]
         public DateTime DataNascimento { get; set; }
 
 
@@ -28,17 +27,18 @@ namespace BlazorApp1.Data.Models
 
         public string? Instagram { get; set; }
 
-        [Phone(ErrorMessage = "Telefone no formato Incorreto.")]
         public string? Telefone { get; set; }
 
 
-        [DataType(DataType.Date)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data de Inicio do acompanhamento."), DataType(DataType.Date)]
         public DateTime DataInicioAcompanhamento { get; set; }
 
-        [DataType(DataType.Date)]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data Final do acompanhamento.")]
         public DateTime? DataFinalAcompanhamento { get; set; }
 
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a condição fisica do paciente.")]
         public string? CondicaoFisica { get; set; }
+
 
         public PlanoAssinado Plano { get; set; }
 

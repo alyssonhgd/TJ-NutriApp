@@ -5,6 +5,7 @@
 @using Microsoft.Extensions.Options
 @using BlazorApp1.Data.Models
 @inject BlazorBootstrap.ToastService ToastService
+@inject DialogService DialogService
 
 
 
@@ -37,9 +38,9 @@
     @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
 
 
-    <EditForm Model="@ModelPaciente" id="formcadastroPaciente" OnValidSubmit="@SalvarCadastro">
+    <EditForm Model="@ModelPaciente" OnValidSubmit="@SalvarCadastro">
         <DataAnnotationsValidator />
-        <ValidationSummary />
+        @*  <ValidationSummary />  *@
 
         <BlazorBootstrap.Card Class="shadow-sm" HeaderText="Cadastro Paciente">
             <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px;font-size:x-large">
@@ -59,7 +60,7 @@
                         <br />
 
                         <div class="d-flex justify-content-center align-items-center">
-                            <AvatarUpload TValue="string" class="align-content-center" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                            <AvatarUpload TValue="string" class="align-content-center"  Width="250" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
                         </div>
                         <br />
 
@@ -170,6 +171,20 @@
                                 </div>
                             </div>
 
+                            <!-- TEMPO DE PLANO-->
+
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-3">
+                                    <InputSelect TValue="PlanoAssinado" Value="ModelPaciente.Plano" ValueChanged="OnPlanoChanged" ValueExpression="() => ModelPaciente.Plano" Placeholder="Selecione o tempo" Class="form-select">
+                                        @foreach (var escolha in Enum.GetValues<PlanoAssinado>())
+                                        {
+                                            <option value="@((int)escolha)">@escolha.ToString()</option>
+                                        }
+                                    </InputSelect>
+                                </div>
+                            </div>
+
 
                             <!-- DARA FINAL ACOMPANHAMENTO-->
                             <div class="form-group row mb-3">
@@ -189,19 +204,7 @@
                                     <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
                                 </div>
                             </div>
-                            <!-- TEMPO DE PLANO-->
-
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
-                                <div class="col-md-3">
-                                    <InputSelect TValue="PlanoAssinado" Value="ModelPaciente.Plano"   ValueChanged="OnPlanoChanged" ValueExpression="() => ModelPaciente.Plano" Placeholder="Selecione o tempo" Class="form-select">
-                                        @foreach (var escolha in Enum.GetValues<PlanoAssinado>())
-                                        {
-                                            <option value="@((int)escolha)">@escolha</option>
-                                        }
-                                    </InputSelect>
-                                </div>
-                            </div>
+                            
 
                         </BlazorBootstrap.Card>
                         <p></p>
@@ -233,39 +236,39 @@
     bool mostrarCadastro;
     bool mostrarClientes = true;
     public IEnumerable<Cliente>? Items { get; set; } = new List<Cliente>();
-    public ModelPaciente ModelPaciente;
+    public ModelPaciente? ModelPaciente;
     public bool formcadastroPaciente = false;
     public PlanoAssinado Plano { get; set; }
+    private BlazorBootstrap.ConfirmDialog dialog = default!;
 
     private async void SalvarCadastro()
     {
 
-        await ShowConfirmationAsync(DialogSize.Regular);
+        await ComponentOnClick();
 
         // Limpar o formulário (opcional)
         ModelPaciente = new();
     }
 
-    private ConfirmDialog dialog = new();
 
     private async Task ShowConfirmationAsync(DialogSize size)
     {
+
         var options = new ConfirmDialogOptions { Size = size };
 
         var confirmation = await dialog.ShowAsync(
             title: "Simple Confirm Dialog",
             message1: "Do you want to proceed?",
             confirmDialogOptions: options);
-
-        if (confirmation)
-        {
-            // do whatever
-        }
-        else
-        {
-            // do whatever
-        }
     }
+
+    public Task ComponentOnClick() => DialogService.Show(new DialogOption()
+        {
+            Title = ModelPaciente.Nome + " \n " + ModelPaciente.Endereco + " \n " + ModelPaciente.CondicaoFisica + " \n " +ModelPaciente.Plano,
+            Size = Size.Medium,
+            IsCentered = true,
+            BodyContext = ModelPaciente.Nome + " \n "+ModelPaciente.Endereco
+        });
 
     protected override void OnInitialized()
     {
