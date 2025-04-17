@@ -9,8 +9,8 @@
 
 
 
-<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro">Cadastrar Cliente</BlazorBootstrap.Button>
-<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirListagem">Listar Cliente</BlazorBootstrap.Button>
+<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro"><span class="icon">👤➕</span> Cadastrar Cliente</BlazorBootstrap.Button>
+<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirListagem"> <span class="icon">📋</span> Listar Cliente</BlazorBootstrap.Button>
 <br />
 
 @if (mostrarClientes == true)
@@ -210,7 +210,7 @@
                         <p></p>
                         <p></p>
                         <div class="d-flex justify-content-center align-items-center">
-                            <button class="col-md-5" type="submit" style="color:cornflowerblue"> Salvar Dados</button>
+                            <button class="btn-salvar" type="submit">  <span class="icon">💾</span> Salvar Dados</button>
 
                         </div>
                         <p></p>
@@ -416,3 +416,56 @@
 
     }
 }
+
+<style>
+    .btn-salvar {
+        background: linear-gradient(135deg, #4CAF50, #388E3C);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-salvar:hover {
+            background: linear-gradient(135deg, #66BB6A, #2E7D32);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+
+        .btn-salvar:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-salvar .icon {
+            font-size: 18px;
+        }
+
+    .cadastrar {
+        background: linear-gradient(135deg, #2196F3, #1976D2);
+    }
+
+        .cadastrar:hover {
+            background: linear-gradient(135deg, #42A5F5, #1565C0);
+        }
+
+    .listar {
+        background: linear-gradient(135deg, #FF9800, #F57C00);
+    }
+
+        .listar:hover {
+            background: linear-gradient(135deg, #FFB74D, #EF6C00);
+        }
+
+    .icon {
+        font-size: 18px;
+    }
+</style>

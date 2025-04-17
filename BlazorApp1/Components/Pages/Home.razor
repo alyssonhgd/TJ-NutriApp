@@ -1,9 +1,13 @@
 ﻿@page "/"
+@using Layout
 @using BlazorBootstrap
 @using BootstrapBlazor.Components
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.Extensions.Options
 @inherits LayoutComponentBase
+@layout MainLayout
+@inject NavigationManager NavManager
+
 
 <h4></h4>
 <div class="row gx-3 gy-3 mb-4">
@@ -100,12 +104,7 @@
     <div class="col-md-6">
         <BlazorBootstrap.Card Style="border-radius:9px">
             <CardBody>
-                <h6>Engajamento com os Check-ins</h6>
-                <Chart TItem="CheckInStats" Title="" Height="250"
-                Items="checkinData" XField="Mes" YField="Enviados">
-                    <BlazorBootstrapChart ChartSeries Name="Enviados" YField="Enviados" />
-                    <BlazorBootstrapChart ChartSeries Name="Respondidos" YField="Respondidos" />
-                </Chart>
+               
             </CardBody>
         </BlazorBootstrap.Card>
     </div>
@@ -118,6 +117,14 @@
         public int Enviados { get; set; }
         public int Respondidos { get; set; }
     }
+
+    protected override void OnInitialized()
+    {
+        // Acessando a injeção corretamente
+        var url = NavManager.Uri;
+        System.Console.WriteLine(url);
+    }
+
 
     private List<CheckInStats> checkinData = new()
     {

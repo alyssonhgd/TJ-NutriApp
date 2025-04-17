@@ -2,21 +2,23 @@
     background-color: #1E1E2F;
     color: #E0E0E0;
     min-height: 100vh;
-    transition: all 0.3s ease;
+    transition: width 0.3s ease;
     padding: 1rem 0.75rem;
     display: flex;
     flex-direction: column;
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
     z-index: 1040;
+    overflow: hidden;
+    position: relative;
 }
 
     .sidebar.collapsed {
-        width: 80px;
+        width: 80px !important;
         align-items: center;
     }
 
     .sidebar.expanded {
-        width: 220px;
+        width: 220px !important;
         align-items: flex-start;
     }
 
@@ -29,11 +31,19 @@
     width: 100%;
     border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
     .nav-item:hover {
         background-color: #2A2A40;
         color: #00D991;
+    }
+
+    .nav-item.active {
+        background-color: #00D991;
+        font-weight: 500;
+        border-radius: 8px;
+        color: #1E1E2F;
     }
 
 .toggle-btn {
@@ -42,21 +52,23 @@
     cursor: pointer;
     padding: 0.5rem 0;
     border-bottom: 1px solid #E0E0E0;
+
 }
 
 .mobile-overlay {
+    display: block;
     position: fixed;
     top: 0;
     left: 0;
     width: 80%;
     max-width: 300px;
     height: 100vh;
-    background-color: #f8f9fa;
+    background-color: #1E1E2F; /* Mesma cor escura do desktop */
+    color: #E0E0E0; /* Cor clara para texto */
     z-index: 1050;
     padding-top: 3rem;
 }
 
-/* BACKDROP */
 .sidebar-backdrop {
     position: fixed;
     top: 0;
@@ -68,12 +80,8 @@
 }
 
 @media (min-width: 768px) {
-    .mobile-overlay, .sidebar-backdrop {
+    .mobile-overlay,
+    .sidebar-backdrop {
         display: none !important;
     }
-}
-.nav-item.active {
-    background-color: #00D991;
-    font-weight: 500;
-    border-radius: 8px;
 }

@@ -2,6 +2,8 @@
 @implements IDisposable
 @inherits LayoutComponentBase
 @using Microsoft.AspNetCore.Components.Routing
+@using Layout
+@layout MainLayout
 
 @if (IsMobileVisible)
 {
@@ -9,8 +11,7 @@
     <div class="sidebar-backdrop" @onclick="CloseMobile"></div>
 
     <!-- Mobile Sidebar -->
-    <nav class="sidebar expanded mobile-overlay">
-
+    <nav class="sidebar expanded mobile-overlay d-block">
         <div class="close-btn text-end px-3 py-2" @onclick="CloseMobile">
             <i class="bi bi-x-lg fs-5"></i>
         </div>
@@ -22,7 +23,7 @@ else
     <!-- Desktop Sidebar -->
     <nav class="@SidebarClass d-none d-md-flex">
         <div class="toggle-btn mb-4" @onclick="ToggleSidebar">
-            <img height="65" src="img/logo.png" alt="Logo" class="me-2" TJ-Nutricionista>
+            <img height="65" src="img/logo.png" alt="Logo" class="me-2" />
             <br />
             <i class="@(isExpanded ? "bi bi-chevron-left" : "bi bi-list") fs-4"></i>
         </div>
@@ -46,7 +47,7 @@ else
     {
         if (IsMobileVisible)
         {
-            await CloseMobile(); // Fecha o menu mobile automaticamente após a navegação
+            await CloseMobile();
         }
         StateHasChanged();
     }
@@ -56,7 +57,11 @@ else
         NavManager.LocationChanged -= OnLocationChanged;
     }
 
-    private void ToggleSidebar() => isExpanded = !isExpanded;
+    private void ToggleSidebar()
+    {
+        isExpanded = !isExpanded;
+        StateHasChanged();
+    }
 
     private Task CloseMobile() => IsMobileVisibleChanged.InvokeAsync(false);
 
