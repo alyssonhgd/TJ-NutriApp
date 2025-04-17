@@ -4,14 +4,16 @@
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Identity
 @using BlazorApp1.Data
+@using Layout
 
 @inject SignInManager<ApplicationUser> SignInManager
 @inject ILogger<Login> Logger
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
+@layout LoginLayout
 
 <PageTitle>Log in</PageTitle>
-
+@* 
 <h1>Log in</h1>
 <div class="row">
     <div class="col-md-4">
@@ -62,6 +64,26 @@
             <ExternalLoginPicker />
         </section>
     </div>
+</div> *@
+
+<div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Entrar</h2>
+<EditForm Model="@loginModel" OnSubmit="HandleLogin">
+    <DataAnnotationsValidator />
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700">Usuário</label>
+        <InputText type="Email" class="input-custom mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500" @bind-Value="loginModel.Username" />
+            </div>
+
+   <div>
+                <label class="block text-sm font-medium text-gray-700">Senha</label>
+                <InputText type="password" class="input-custom mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500" @bind-Value="loginModel.Password" />
+            </div>
+
+    <button type="submit"  class="btn my-5 fw-bold btn-lg sign-up rounded-5 px-5 fs-6">Login</Button>
+
+</EditForm>
 </div>
 
 @code {
@@ -124,5 +146,24 @@
 
         [Display(Name = "Remember me?")]
         public bool RememberMe { get; set; }
+    }
+
+
+
+    private LoginModel loginModel = new();
+
+    private void HandleLogin()
+    {
+        // Autenticação aqui
+        System.Console.WriteLine($"Login: {loginModel.Username}, Senha: {loginModel.Password}");
+    }
+
+    public class LoginModel
+    {
+        [Required(ErrorMessage = "Informe o usuário")]
+        public string? Username { get; set; }
+
+        [Required(ErrorMessage = "Informe a senha")]
+        public string? Password { get; set; }
     }
 }
