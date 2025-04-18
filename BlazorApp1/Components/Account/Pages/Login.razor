@@ -65,25 +65,38 @@
         </section>
     </div>
 </div> *@
-
-<div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md" style="border-radius:6px">
     <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Entrar</h2>
-<EditForm Model="@loginModel" OnSubmit="HandleLogin">
-    <DataAnnotationsValidator />
+    <EditForm Model="@loginModel" OnSubmit="HandleLogin">
+        <DataAnnotationsValidator />
 
-    <div>
-        <label class="block text-sm font-medium text-gray-700">Usuário</label>
-        <InputText type="Email" class="input-custom mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500" @bind-Value="loginModel.Username" />
+        <div class="row mb-3">
+            <div class="col-12 col-md-10 mx-auto">
+                <label class="form-label">Email<span class="text-danger">*</span></label>
+                <input type="email" class="form-control mb-3" placeholder="Enter your mail address">
             </div>
+        </div>
 
-   <div>
-                <label class="block text-sm font-medium text-gray-700">Senha</label>
-                <InputText type="password" class="input-custom mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500" @bind-Value="loginModel.Password" />
+        <div class="row mb-3">
+            <div class="col-12 col-md-10 mx-auto">
+                <label class="form-label">Password<span class="text-danger">*</span></label>
+                <div class="input-group">
+                    <input type="password" class="form-control" placeholder="Enter password">
+                    <span class="input-group-text"><i class="bi bi-eye-slash"></i></span>
+                </div>
             </div>
+        </div>
+        <p><p>
 
-    <button type="submit"  class="btn my-5 fw-bold btn-lg sign-up rounded-5 px-5 fs-6">Login</Button>
-
-</EditForm>
+        </p></p>
+        <div class="row mb-3 d-flex justify-content-between align-items-center">
+           
+                <button type="submit" class="btn btn-login text-white">Log In</button>
+                <p></p>
+                <p></p>
+        </div>
+    </EditForm>
 </div>
 
 @code {

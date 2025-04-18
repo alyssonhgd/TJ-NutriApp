@@ -1,11 +1,12 @@
 ﻿@page "/Acompanhamento"
 @using BlazorBootstrap
 @using BootstrapBlazor
+@using System.ComponentModel.DataAnnotations
 
 <Search PlaceHolder="Digite o nome do paciente"
-ShowClearButton="true"
-OnSearch="@OnDisplaySearch"
-OnClear="@OnClear"></Search>
+        ShowClearButton="true"
+        OnSearch="@OnDisplaySearch"
+        OnClear="@OnClear"></Search>
 
 
 @*   @{
@@ -24,14 +25,13 @@ OnClear="@OnClear"></Search>
                 <div class="card-body">
                     <div class="d-flex justify-content-center align-items-center">
                         <AvatarUpload class="justify-content-center" TValue="string"
-                        Accept="image/*"
-                        ShowProgress="false"
-                        IsSingle="true"
-                        IsCircle="true"
-                        IsDisabled="true"
-                        DefaultFileName="@dados.Foto"
-                        Value="@dados.Foto"
-                        />
+                                      Accept="image/*"
+                                      ShowProgress="false"
+                                      IsSingle="true"
+                                      IsCircle="true"
+                                      IsDisabled="true"
+                                      DefaultFileName="@dados.Foto"
+                                      Value="@dados.Foto" />
                     </div>
                     <div class="text-center mb-4">
                         <p></p>
@@ -66,11 +66,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Treino</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -78,11 +78,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 2</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -90,11 +90,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -102,11 +102,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 1</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -114,11 +114,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 2</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -126,11 +126,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -138,11 +138,11 @@ OnClear="@OnClear"></Search>
                     <h5 class="card-title">Card 3</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                    TValue="string"
-                    IsAutoFocus="true"
-                    IsSelectAllTextOnFocus="true"
-                    ShowLabel="true"
-                    DisplayText="Valor" />
+                                    TValue="string"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
@@ -155,7 +155,7 @@ OnClear="@OnClear"></Search>
                                     IsSelectAllTextOnFocus="true"
                                     ShowLabel="true"
                                     DisplayText="Valor" /> *@
-                   @*  <div class="container-fluid overflow-x-auto">
+                    @*  <div class="container-fluid overflow-x-auto">
                         <LineChart @ref="@lineChart" Width="300" />
                     </div> *@
                     <InputNumber @bind-Value="valorFinal" Placeholder="Dado" Class="form-control" />
@@ -170,240 +170,274 @@ OnClear="@OnClear"></Search>
     </BootstrapBlazor.Components.TabItem>
 
 
+
+
+
+
+
     <!-- TAB DE EXAMES-->
     <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
-        <EditForm Model="exameModel">
-            <DataAnnotationsValidator />
 
-            <div class="row">
-                <!-- Hemograma Completo -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>1. Hemograma Completo</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="musculoRins" class="form-label">Músculo e rins</label>
-                                <InputNumber id="musculoRins" class="form-control" @bind-Value="exameModel.MusculoRins" />
+        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="CadastrarExame"><span class="icon">🧬➕</span> Cadastrar Exame</BlazorBootstrap.Button>
+        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="ListarExames"> <span class="icon">📋</span> Listar Exames do Pciente</BlazorBootstrap.Button>
+        <p></p>
+        @if (mostrarAddExame == true)
+        {
+            <EditForm Model="exameModel" OnValidSubmit="@SalvarExame">
+                <DataAnnotationsValidator />
+
+
+                <div class="row">
+
+                    <!-- DATA INICIO ACOMPANHAMENTO-->
+
+                    <div class="col-md-12 col-lg-1 mb-3">
+                        <BootstrapLabel Value="Data Realização Exame"> <span class="text-danger">*</span> </BootstrapLabel>
+
+                        <InputDate @bind-Value="exameModel.DataRealizacao" @bind-Value:format="yyyy/mm/dd" Mask="00/00/0000" Class="form-control" />
+                        <ValidationMessage For="@(() => exameModel.DataRealizacao)" />
+
+                    </div>
+
+
+
+                </div>
+                <div class="row">
+                    <!-- Hemograma Completo -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>1. Hemograma Completo</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="ureia" class="form-label">Ureia</label>
-                                <InputNumber id="ureia" class="form-control" @bind-Value="exameModel.Ureia" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="creatinina" class="form-label">Creatinina</label>
-                                <InputNumber id="creatinina" class="form-control" @bind-Value="exameModel.Creatinina" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="taxaFiltracao" class="form-label">Taxa de filtração glomerular estimada</label>
-                                <InputNumber id="taxaFiltracao" class="form-control" @bind-Value="exameModel.TaxaFiltracao" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="acidoUrico" class="form-label">Ácido úrico</label>
-                                <InputNumber id="acidoUrico" class="form-control" @bind-Value="exameModel.AcidoUrico" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="cpk" class="form-label">CPK</label>
-                                <InputNumber id="cpk" class="form-control" @bind-Value="exameModel.CPK" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="musculoRins" class="form-label">Músculo e rins</label>
+                                    <InputNumber id="musculoRins" class="form-control" @bind-Value="exameModel.MusculoRins" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="ureia" class="form-label">Ureia</label>
+                                    <InputNumber id="ureia" class="form-control" @bind-Value="exameModel.Ureia" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="creatinina" class="form-label">Creatinina</label>
+                                    <InputNumber id="creatinina" class="form-control" @bind-Value="exameModel.Creatinina" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="taxaFiltracao" class="form-label">Taxa de filtração glomerular estimada</label>
+                                    <InputNumber id="taxaFiltracao" class="form-control" @bind-Value="exameModel.TaxaFiltracao" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="acidoUrico" class="form-label">Ácido úrico</label>
+                                    <InputNumber id="acidoUrico" class="form-control" @bind-Value="exameModel.AcidoUrico" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="cpk" class="form-label">CPK</label>
+                                    <InputNumber id="cpk" class="form-control" @bind-Value="exameModel.CPK" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tireóide -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>2. Tireóide</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="tsh" class="form-label">TSH</label>
-                                <InputNumber id="tsh" class="form-control" @bind-Value="exameModel.TSH" />
+                    <!-- Tireóide -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>2. Tireóide</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="t3Livre" class="form-label">T3 Livre</label>
-                                <InputNumber id="t3Livre" class="form-control" @bind-Value="exameModel.T3Livre" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="t3Reverso" class="form-label">T3 Reverso</label>
-                                <InputNumber id="t3Reverso" class="form-control" @bind-Value="exameModel.T3Reverso" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="t4Livre" class="form-label">T4 Livre</label>
-                                <InputNumber id="t4Livre" class="form-control" @bind-Value="exameModel.T4Livre" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="antiTpo" class="form-label">Anti-TPO</label>
-                                <InputNumber id="antiTpo" class="form-control" @bind-Value="exameModel.AntiTPO" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="antiTireoglobulina" class="form-label">Anti-Tireoglobulina</label>
-                                <InputNumber id="antiTireoglobulina" class="form-control" @bind-Value="exameModel.AntiTireoglobulina" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="tsh" class="form-label">TSH</label>
+                                    <InputNumber id="tsh" class="form-control" @bind-Value="exameModel.TSH" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="t3Livre" class="form-label">T3 Livre</label>
+                                    <InputNumber id="t3Livre" class="form-control" @bind-Value="exameModel.T3Livre" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="t3Reverso" class="form-label">T3 Reverso</label>
+                                    <InputNumber id="t3Reverso" class="form-control" @bind-Value="exameModel.T3Reverso" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="t4Livre" class="form-label">T4 Livre</label>
+                                    <InputNumber id="t4Livre" class="form-control" @bind-Value="exameModel.T4Livre" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="antiTpo" class="form-label">Anti-TPO</label>
+                                    <InputNumber id="antiTpo" class="form-control" @bind-Value="exameModel.AntiTPO" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="antiTireoglobulina" class="form-label">Anti-Tireoglobulina</label>
+                                    <InputNumber id="antiTireoglobulina" class="form-control" @bind-Value="exameModel.AntiTireoglobulina" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Colesterol e Cardíaco -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>3. Colesterol e Cardíaco</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="lipidograma" class="form-label">Lipidograma completo</label>
-                                <InputNumber id="lipidograma" class="form-control" @bind-Value="exameModel.Lipidograma" />
+                    <!-- Colesterol e Cardíaco -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>3. Colesterol e Cardíaco</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="apoA1" class="form-label">ApoA1</label>
-                                <InputNumber id="apoA1" class="form-control" @bind-Value="exameModel.ApoA1" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="apoB" class="form-label">ApoB</label>
-                                <InputNumber id="apoB" class="form-control" @bind-Value="exameModel.ApoB" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="proteinaCReativa" class="form-label">Proteína C-reativa</label>
-                                <InputNumber id="proteinaCReativa" class="form-control" @bind-Value="exameModel.ProteinaCReativa" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="homocisteina" class="form-label">Homocisteína</label>
-                                <InputNumber id="homocisteina" class="form-control" @bind-Value="exameModel.Homocisteina" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="ldh" class="form-label">LDH</label>
-                                <InputNumber id="ldh" class="form-control" @bind-Value="exameModel.LDH" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="lipidograma" class="form-label">Lipidograma completo</label>
+                                    <InputNumber id="lipidograma" class="form-control" @bind-Value="exameModel.Lipidograma" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="apoA1" class="form-label">ApoA1</label>
+                                    <InputNumber id="apoA1" class="form-control" @bind-Value="exameModel.ApoA1" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="apoB" class="form-label">ApoB</label>
+                                    <InputNumber id="apoB" class="form-control" @bind-Value="exameModel.ApoB" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="proteinaCReativa" class="form-label">Proteína C-reativa</label>
+                                    <InputNumber id="proteinaCReativa" class="form-control" @bind-Value="exameModel.ProteinaCReativa" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="homocisteina" class="form-label">Homocisteína</label>
+                                    <InputNumber id="homocisteina" class="form-control" @bind-Value="exameModel.Homocisteina" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="ldh" class="form-label">LDH</label>
+                                    <InputNumber id="ldh" class="form-control" @bind-Value="exameModel.LDH" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="row">
-                <!-- Perfil glicídico -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>4. Perfil Glicídico</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="glicemiaJejum" class="form-label">Glicemia em jejum</label>
-                                <InputNumber id="glicemiaJejum" class="form-control" @bind-Value="exameModel.GlicemiaJejum" />
+                    <!-- Nutricional -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>4. Nutricional</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="hemoglobinaGlicada" class="form-label">Hemoglobina glicada A1c</label>
-                                <InputNumber id="hemoglobinaGlicada" class="form-control" @bind-Value="exameModel.HemoglobinaGlicada" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="insulina" class="form-label">Insulina</label>
-                                <InputNumber id="insulina" class="form-control" @bind-Value="exameModel.Insulina" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="indiceHoma" class="form-label">Índice HOMA</label>
-                                <InputNumber id="indiceHoma" class="form-control" @bind-Value="exameModel.IndiceHoma" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="vitD" class="form-label">Vit D (25-OH)</label>
+                                    <InputNumber id="vitD" class="form-control" @bind-Value="exameModel.VitD" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="vitB9" class="form-label">Vit. B9 (Ácido fólico)</label>
+                                    <InputNumber id="vitB9" class="form-control" @bind-Value="exameModel.VitB9" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="vitB12" class="form-label">Vit. B12 (Cobalamina)</label>
+                                    <InputNumber id="vitB12" class="form-control" @bind-Value="exameModel.VitB12" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="vitA" class="form-label">Vit. A (Retinol)</label>
+                                    <InputNumber id="vitA" class="form-control" @bind-Value="exameModel.VitA" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="selenio" class="form-label">Selênio</label>
+                                    <InputNumber id="selenio" class="form-control" @bind-Value="exameModel.Selenio" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="zinco" class="form-label">Zinco</label>
+                                    <InputNumber id="zinco" class="form-control" @bind-Value="exameModel.Zinco" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Nutricional -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>5. Nutricional</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="vitD" class="form-label">Vit D (25-OH)</label>
-                                <InputNumber id="vitD" class="form-control" @bind-Value="exameModel.VitD" />
+                    <!-- Fígado -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>5. Fígado</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="vitB9" class="form-label">Vit. B9 (Ácido fólico)</label>
-                                <InputNumber id="vitB9" class="form-control" @bind-Value="exameModel.VitB9" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="vitB12" class="form-label">Vit. B12 (Cobalamina)</label>
-                                <InputNumber id="vitB12" class="form-control" @bind-Value="exameModel.VitB12" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="vitA" class="form-label">Vit. A (Retinol)</label>
-                                <InputNumber id="vitA" class="form-control" @bind-Value="exameModel.VitA" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="selenio" class="form-label">Selênio</label>
-                                <InputNumber id="selenio" class="form-control" @bind-Value="exameModel.Selenio" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="zinco" class="form-label">Zinco</label>
-                                <InputNumber id="zinco" class="form-control" @bind-Value="exameModel.Zinco" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="ggt" class="form-label">GGT</label>
+                                    <InputNumber id="ggt" class="form-control" @bind-Value="exameModel.GGT" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="tgp" class="form-label">TGP</label>
+                                    <InputNumber id="tgp" class="form-control" @bind-Value="exameModel.TGP" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="tgo" class="form-label">TGO</label>
+                                    <InputNumber id="tgo" class="form-control" @bind-Value="exameModel.TGO" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="fibrinogênio" class="form-label">Fibrinogênio</label>
+                                    <InputNumber id="fibrinogênio" class="form-control" @bind-Value="exameModel.Fibrinogênio" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="bilirrubinas" class="form-label">Bilirrubinas</label>
+                                    <InputNumber id="bilirrubinas" class="form-control" @bind-Value="exameModel.Bilirrubinas" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Ossos -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>6. Ossos</strong>
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="calcio" class="form-label">Cálcio (total e iônico)</label>
-                                <InputNumber id="calcio" class="form-control" @bind-Value="exameModel.Calcio" />
+
+                    <!-- Perfil glicídico -->
+                    <div class="col-12 col-md-6 col-lg-2 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>6. Perfil Glicídico</strong>
                             </div>
-                            <div class="form-group mb-3">
-                                <label for="pth" class="form-label">PTH</label>
-                                <InputNumber id="pth" class="form-control" @bind-Value="exameModel.PTH" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="fosfataseAlcalina" class="form-label">Fosfatase Alcalina</label>
-                                <InputNumber id="fosfataseAlcalina" class="form-control" @bind-Value="exameModel.FosfataseAlcalina" />
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label for="glicemiaJejum" class="form-label">Glicemia em jejum</label>
+                                    <InputNumber id="glicemiaJejum" class="form-control" @bind-Value="exameModel.GlicemiaJejum" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="hemoglobinaGlicada" class="form-label">Hemoglobina glicada A1c</label>
+                                    <InputNumber id="hemoglobinaGlicada" class="form-control" @bind-Value="exameModel.HemoglobinaGlicada" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="insulina" class="form-label">Insulina</label>
+                                    <InputNumber id="insulina" class="form-control" @bind-Value="exameModel.Insulina" />
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="indiceHoma" class="form-label">Índice HOMA</label>
+                                    <InputNumber id="indiceHoma" class="form-control" @bind-Value="exameModel.IndiceHoma" />
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="row">
-                <!-- Fígado -->
-                <div class="col-12 col-md-6 col-lg-4 mb-3">
-                    <div class="card">
-                        <div class="card-header">
-                            <strong>7. Fígado</strong>
+
+                    <div class="row">
+                        <!-- Ossos -->
+                        <div class="col-12 col-md-6 col-lg-2 mb-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <strong>7. Ossos</strong>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group mb-3">
+                                        <label for="calcio" class="form-label">Cálcio (total e iônico)</label>
+                                        <InputNumber id="calcio" class="form-control" @bind-Value="exameModel.Calcio" />
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label for="pth" class="form-label">PTH</label>
+                                        <InputNumber id="pth" class="form-control" @bind-Value="exameModel.PTH" />
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <label for="fosfataseAlcalina" class="form-label">Fosfatase Alcalina</label>
+                                        <InputNumber id="fosfataseAlcalina" class="form-control" @bind-Value="exameModel.FosfataseAlcalina" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="card-body">
-                            <div class="form-group mb-3">
-                                <label for="ggt" class="form-label">GGT</label>
-                                <InputNumber id="ggt" class="form-control" @bind-Value="exameModel.GGT" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="tgp" class="form-label">TGP</label>
-                                <InputNumber id="tgp" class="form-control" @bind-Value="exameModel.TGP" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="tgo" class="form-label">TGO</label>
-                                <InputNumber id="tgo" class="form-control" @bind-Value="exameModel.TGO" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="fibrinogênio" class="form-label">Fibrinogênio</label>
-                                <InputNumber id="fibrinogênio" class="form-control" @bind-Value="exameModel.Fibrinogênio" />
-                            </div>
-                            <div class="form-group mb-3">
-                                <label for="bilirrubinas" class="form-label">Bilirrubinas</label>
-                                <InputNumber id="bilirrubinas" class="form-control" @bind-Value="exameModel.Bilirrubinas" />
-                            </div>
+                        <div class="col-12 col-md-6 col-lg-2 mb-3">
+                            <button type="submit" class="btn btn-primary mt-3">Salvar Exame</button>
                         </div>
                     </div>
+                    
                 </div>
-            </div>
+                
+               
+            
+            </EditForm>
 
-            <button type="submit" class="btn btn-primary mt-3">Enviar</button>
-        </EditForm>
+        }
     </TabItem>
 
     <!-- TAB DE COMPARATIVO FINAl-->
@@ -423,9 +457,18 @@ OnClear="@OnClear"></Search>
 
     double? valorFinal;
     public List<double?> data = new List<double?>();
+    public bool mostrarAddExame;
 
-  
 
+    public void CadastrarExame()
+    {
+        mostrarAddExame = true;
+    }
+
+    public void ListarExames()
+    {
+        mostrarAddExame = false;
+    }
 
     private ConsoleLogger? KeyboardLogger { get; set; }
     private Chart _continueChart = default!;
@@ -484,7 +527,12 @@ OnClear="@OnClear"></Search>
         return ds;
     }
 
+    public void SalvarExame()
+    {
+        // Lógica para salvar o exame
+        // Aqui você pode adicionar a lógica para salvar os dados do exame no banco de dados ou em outro lugar
 
+    }
 
     public DadosPessoaisModel dados = new()
         {
@@ -510,7 +558,7 @@ OnClear="@OnClear"></Search>
         public DateTime DataInicioPlano { get; set; }
         public DateTime DataFimPlano { get; set; }
         public string? Foto { get; set; }
-        public List<UploadFile> PreviewFileList { get; set; } =  [new UploadFile()];
+        public List<UploadFile> PreviewFileList { get; set; } = [new UploadFile()];
     }
 
     private RenderFragment InfoItem(string label, string value, string icon) => builder =>
@@ -547,6 +595,9 @@ OnClear="@OnClear"></Search>
 
     public class ExameModel
     {
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data da realização do Exame.")]
+        //[DisplayFormat(DataFormatString = "dd/mm/yyyy")]
+        public DateTime? DataRealizacao { get; set; }
         // Hemograma Completo
         public decimal MusculoRins { get; set; }
         public decimal Ureia { get; set; }

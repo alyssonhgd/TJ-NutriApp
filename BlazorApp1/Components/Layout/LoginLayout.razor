@@ -84,37 +84,89 @@
         .sombra-clara {
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
+
+        .login-container {
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 3rem;
+        }
+
+            .login-box .form-control:focus {
+                box-shadow: none;
+                border-color: #008000;
+            }
+
+        .btn-login {
+            background-color: #2F4F4F;
+            border: none;
+        }
+
+            .btn-login:hover {
+                background-color: #008000;
+            }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+            .divider::before,
+            .divider::after {
+                content: '';
+                height: 1px;
+                background: #ccc;
+                position: absolute;
+                top: 50%;
+                width: 40%;
+            }
+
+            .divider::before {
+                left: 0;
+            }
+
+            .divider::after {
+                right: 0;
+            }
+
+            .divider span {
+                padding: 0 10px;
+                background: white;
+            }
+
+        .illustration {
+            background: url('https://via.placeholder.com/600x800') no-repeat center center;
+            background-size: cover;
+        }
     </style>
 </head>
 
 <body>
 
-    <section class="container-fluid" style="background-color:#1E1E2F">
-        <div class="row vh-100">
-            <div class="col-md-7 col-12">
-                <div class="fw-medium p-2 display-flex"></div>
-                <div class="px-4 sign-container mx-auto sombra-clara bg-white p-8 rounded-10xl" style="border-radius:5px">
-                    <div class="text-center mt-5">
-                        <h2 class="fw-bold brand fs-1 my-4">Entrar na sua conta</h2>
-                        <div class="mb-2 mx-auto signin-border"></div>
-
-                        <div class="pt-4" ></div>
-                        @Body
-
-                        <div class="p-3 mt-3">
-                            @* <a class="text-decoration-none text-reset" href="#">Política de Privacidade</a>
-                            . <a class="text-decoration-none text-reset" href="#">Termos e condições</a> *@
+    <section class="container-fluid" style="background-color:#2F4F4F">
+        <div class="container-fluid login-container d-flex">
+            <div class="row flex-grow-1 w-100">
+                <!-- Login Box -->
+                <div class="col-lg-6 d-flex align-items-center justify-content-center" >
+                    <div class="login-box w-75" style="border-radius:9px">
+                        <div class="text-center mb-4">
+                            <i class="bi-apple" style="font-size: 2rem; color: #008000;"></i>
+                            <h2 class="mt-2">Seja Bem Vindo</h2>
+                            <p class="text-muted"> Faça Seu login</p>
                         </div>
+
+                       <div class="m-5">
+                           @Body
+                       </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-5 col-12 right-box min-h-screen bg-login d-flex">
 
-                <div class="text-white text-center m-auto m-5 p-5">
-                    <h2 class="fw-bolder fs-1 my-4"></h2>
-                   @*  <div class="signin-border border border-2 border-white mx-auto"></div> *@
-                    <p class="fs-5 my-4"></p>
-                    @*<button class="btn fw-bold btn-lg border-white rounded-5 px-5 fs-6 text-white">Sign Up</button>*@
+                <!-- Illustration Box -->
+                <div class="col-lg-6 d-none d-lg-block bg-login">
+                    <!-- background handled via CSS -->
                 </div>
             </div>
         </div>
