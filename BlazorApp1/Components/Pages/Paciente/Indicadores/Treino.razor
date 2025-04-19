@@ -1,0 +1,88 @@
+﻿<h3>Treino</h3>
+
+
+<Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue"></Chart>
+<div>
+    <BootstrapBlazor.Components.Table @bind-Items="indicadorTreinos" HeaderStyle="TableHeaderStyle.Dark" IsBordered="true">
+        <TableColumns>
+            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Data" />
+            <BootstrapBlazor.Components.TableColumn CssClass="height:100" @bind-Field="context.Semana" />
+            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Observação" />
+        </TableColumns>
+
+
+    </BootstrapBlazor.Components.Table>
+
+</div>
+
+@code {
+
+    public IEnumerable<IndicadorTreino> indicadorTreinos { get; set; } = new List<IndicadorTreino>();
+
+
+    public class IndicadorTreino
+    {
+        public string Data { get; set; } = string.Empty;
+        public string Observação { get; set; } = string.Empty;
+        public string Semana { get; set; } = string.Empty;
+    }
+    //atributos para os graficos menores
+    private Chart _continueChart = default!;
+    private readonly List<int>
+    _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
+    private int _lineChartStartIndex = 0;
+    private readonly Random _randomer = new();
+
+
+
+    private async Task<ChartDataSource>
+        OnInitContinue()
+    {
+        var ds = new ChartDataSource();
+        ds.Options.LegendLabelsFontSize = 16;
+        ds.Options.X.Title = "Semana";
+        ds.Options.Y.Title = "Valor";
+        ds.Options.ShowLegend = false;
+        ds.Options.CanvasBackgroundColor = "white";
+        ds.Options.ChartDataLabelColor = "black";
+        ds.Options.XScalesBorderColor = "black";
+        ds.Options.YScalesBorderColor = "black";
+
+        // _lineChartStartIndex++;
+        // _continueData.RemoveAt(0);
+        //_continueData.Add(_randomer.Next(5));
+
+        ds.Labels = Enumerable.Range(_lineChartStartIndex, 11).OrderBy(i => i).Select(i => i.ToString()).ToList();
+        ds.Data.Add(new ChartDataset()
+            {
+                BorderWidth = 1,
+                Label = "Valores",
+                Data = _continueData.Select(i => (object)i),
+                ShowPointStyle = true,
+                PointStyle = ChartPointStyle.Circle,
+                PointRadius = 6,
+                PointHoverRadius = 4,
+                BorderColor = ["Black"],
+                BackgroundColor = ["#003F41"],
+                Fill = true,
+                Tension = 0.4F,
+
+            });
+        await Task.Delay(100);
+        return ds;
+    }
+
+    protected override void OnInitialized()
+    {
+       
+        // Preencher a lista de indicadores de treino com dados fictícios
+        indicadorTreinos = new List<IndicadorTreino>
+        {
+            new IndicadorTreino { Data = "2023-10-01", Observação = "Treino A", Semana = "Semana 1" },
+            new IndicadorTreino { Data = "2023-10-02", Observação = "Treino B", Semana = "Semana 2" },
+            new IndicadorTreino { Data = "2023-10-03", Observação = "Treino C", Semana = "Semana 3" },
+            // Adicione mais dados conforme necessário
+        };
+
+    }
+}

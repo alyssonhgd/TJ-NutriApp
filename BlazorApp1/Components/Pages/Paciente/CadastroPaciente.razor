@@ -39,7 +39,7 @@
     @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
 
 
-    <EditForm Model="@ModelPaciente" OnValidSubmit="@SalvarCadastro">
+    <EditForm Model="@ModelPaciente" OnValidSubmit="@ShowMask">
         <DataAnnotationsValidator />
         @*  <ValidationSummary />  *@
 
@@ -205,13 +205,13 @@
                                     <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
                                 </div>
                             </div>
-                            
+
 
                         </BlazorBootstrap.Card>
                         <p></p>
                         <p></p>
                         <div class="d-flex justify-content-center align-items-center">
-                            <button class="btn-salvar" type="submit">  <span class="icon">💾</span> Salvar Dados</button>
+                            <button class="btn-salvar"  type="submit"> <span class="icon">💾</span> Salvar Dados</button>
 
                         </div>
                         <p></p>
@@ -241,6 +241,27 @@
     public bool formcadastroPaciente = false;
     public PlanoAssinado Plano { get; set; }
     private BlazorBootstrap.ConfirmDialog dialog = default!;
+
+    [Inject]
+    private MaskService? MaskService { get; set; }
+
+
+    private Mask? CustomMask1 { get; set; }
+
+
+    private Mask? CustomMask2 { get; set; }
+
+    private async Task ShowMask()
+    {
+        await MaskService.Show(new MaskOption()
+            {
+                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+            });
+        await Task.Delay(1500);
+        await MaskService.Close();
+        SalvarCadastro();
+    }
+
 
     private async void SalvarCadastro()
     {

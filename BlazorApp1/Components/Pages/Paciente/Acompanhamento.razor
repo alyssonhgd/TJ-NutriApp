@@ -1,12 +1,16 @@
 ﻿@page "/Acompanhamento"
+@using BlazorApp1.Components.Pages.Paciente.Indicadores
 @using BlazorBootstrap
 @using BootstrapBlazor
 @using System.ComponentModel.DataAnnotations
+@using System.Diagnostics.CodeAnalysis
+
+@inject DialogService DialogService
 
 <Search PlaceHolder="Digite o nome do paciente"
-        ShowClearButton="true"
-        OnSearch="@OnDisplaySearch"
-        OnClear="@OnClear"></Search>
+ShowClearButton="true"
+OnSearch="@OnDisplaySearch"
+OnClear="@OnClear"></Search>
 
 
 @*   @{
@@ -25,13 +29,13 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-center align-items-center">
                         <AvatarUpload class="justify-content-center" TValue="string"
-                                      Accept="image/*"
-                                      ShowProgress="false"
-                                      IsSingle="true"
-                                      IsCircle="true"
-                                      IsDisabled="true"
-                                      DefaultFileName="@dados.Foto"
-                                      Value="@dados.Foto" />
+                        Accept="image/*"
+                        ShowProgress="false"
+                        IsSingle="true"
+                        IsCircle="true"
+                        IsDisabled="true"
+                        DefaultFileName="@dados.Foto"
+                        Value="@dados.Foto" />
                     </div>
                     <div class="text-center mb-4">
                         <p></p>
@@ -64,102 +68,92 @@
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
                     <h5 class="card-title">Treino</h5>
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
+
+                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" @onclick="@(() => AbrirModal(new string("treino")))" />
+
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 2</h5>
+                    <h5 class="card-title">Motivação</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
+                    <h5 class="card-title"> Desejo de Furar a Dieta</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 1</h5>
+                    <h5 class="card-title">Saciedade</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 2</h5>
+                    <h5 class="card-title">Humor</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
+                    <h5 class="card-title">Sono</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="string"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    <h5 class="card-title">Card 3</h5>
+                    <h5 class="card-title">Recuperação</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" />
+                    TValue="double"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
             <BootstrapBlazor.Components.Card>
                 <BodyTemplate>
-                    @* <h5 class="card-title">Card 3</h5>
+                    <h5 class="card-title">Digestão</h5>
                     <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
                     <BootstrapInput PlaceHolder="..."
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    ShowLabel="true"
-                                    DisplayText="Valor" /> *@
-                    @*  <div class="container-fluid overflow-x-auto">
-                        <LineChart @ref="@lineChart" Width="300" />
-                    </div> *@
-                    <InputNumber @bind-Value="valorFinal" Placeholder="Dado" Class="form-control" />
-                    <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Listar Cliente</BlazorBootstrap.Button>
+                    TValue="double"
+                    IsAutoFocus="true"
+                    IsSelectAllTextOnFocus="true"
+                    DisplayText="Valor" />
+                    <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
                 </BodyTemplate>
             </BootstrapBlazor.Components.Card>
         </Row>
@@ -183,7 +177,7 @@
         <p></p>
         @if (mostrarAddExame == true)
         {
-            <EditForm Model="exameModel" OnValidSubmit="@SalvarExame">
+            <EditForm Model="exameModel" OnValidSubmit="@ShowMask">
                 <DataAnnotationsValidator />
 
 
@@ -430,11 +424,11 @@
                             <button type="submit" class="btn btn-primary mt-3">Salvar Exame</button>
                         </div>
                     </div>
-                    
+
                 </div>
-                
-               
-            
+
+
+
             </EditForm>
 
         }
@@ -453,13 +447,72 @@
 
 
 @code {
-    bool mostraTab;
 
-    double? valorFinal;
-    public List<double?> data = new List<double?>();
+
+    //Atributos para o grafico
+    bool mostraTab;
     public bool mostrarAddExame;
 
 
+
+    double? valorFinal;
+    public List<double?> data = new List<double?>();
+
+
+
+    //atributos para confirmação de salvar
+
+    [Inject]
+    private MaskService? MaskService { get; set; }
+    private Mask? CustomMask1 { get; set; }
+    private Mask? CustomMask2 { get; set; }
+    private BlazorBootstrap.ConfirmDialog dialog = default!;
+
+    private async Task ShowMask()
+    {
+        await MaskService.Show(new MaskOption()
+            {
+                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+            });
+        await Task.Delay(1500);
+        await MaskService.Close();
+        SalvarCadastro();
+    }
+
+    private async void SalvarCadastro()
+    {
+
+        await ComponentOnClick();
+
+        // Limpar o formulário (opcional)
+        exameModel = new();
+    }
+
+
+
+
+
+    private async Task ShowConfirmationAsync(DialogSize size)
+    {
+
+        var options = new ConfirmDialogOptions { Size = size };
+
+        var confirmation = await dialog.ShowAsync(
+            title: "Simple Confirm Dialog",
+            message1: "Do you want to proceed?",
+            confirmDialogOptions: options);
+    }
+    public Task ComponentOnClick() => DialogService.Show(new DialogOption()
+        {
+            Title = "Confirmação",
+            Size = Size.Medium,
+            IsCentered = true,
+            BodyContext = " \n "
+        });
+
+
+
+    //atributos para o botão de adicionar exame
     public void CadastrarExame()
     {
         mostrarAddExame = true;
@@ -470,24 +523,24 @@
         mostrarAddExame = false;
     }
 
-    private ConsoleLogger? KeyboardLogger { get; set; }
-    private Chart _continueChart = default!;
 
-    private Task<IEnumerable<string>> OnKeyboardSearch(string searchText)
+
+
+    //atributos para o Search
+    [NotNull]
+    private ConsoleLogger? Logger { get; set; }
+    [NotNull]
+    private ConsoleLogger? DisplayLogger { get; set; }
+    private Task<IEnumerable<string>> OnSearch(string searchText)
     {
-        KeyboardLogger.Log($"SearchText: {searchText}");
+        Logger.Log($"SearchText: {searchText}");
         return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
     }
-
-
-    private ConsoleLogger? DisplayLogger { get; set; }
-
     private Task<IEnumerable<string>> OnDisplaySearch(string searchText)
     {
         DisplayLogger.Log($"SearchText: {searchText}");
         return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
     }
-
     private Task<IEnumerable<string>> OnClear(string searchText)
     {
         DisplayLogger.Log($"OnClear: {searchText}");
@@ -495,60 +548,89 @@
     }
 
 
-    private int _lineChartStartIndex = 0;
 
-    private readonly List<int> _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3, 1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
-    private readonly Random _randomer = new();
-
-    private async Task<ChartDataSource> OnInitContinue()
+    private async Task AbrirModal(string indicador)
     {
-        var ds = new ChartDataSource();
-        //ds.Options.Title = "Line Chart";
-        ds.Options.LegendLabelsFontSize = 16;
-        ds.Options.X.Title = "Count";
-        ds.Options.Y.Title = "Value";
-
-        _lineChartStartIndex++;
-        _continueData.RemoveAt(0);
-        _continueData.Add(_randomer.Next(10));
-
-        ds.Labels = Enumerable.Range(_lineChartStartIndex, 20).Select(i => i.ToString());
-        ds.Data.Add(new ChartDataset()
+        await DialogService.Show(new DialogOption()
             {
-                BorderWidth = 1,
-                Label = "Evolução",
-                Data = _continueData.Select(i => (object)i),
-                ShowPointStyle = true,
-                PointStyle = ChartPointStyle.Circle,
-                PointRadius = 1,
-                PointHoverRadius = 4
+                Title = $"Multiple Pop-up",
+                Component = BootstrapDynamicComponent.CreateComponent<Treino>()
             });
-        await Task.Delay(100);
-        return ds;
     }
 
-    public void SalvarExame()
-    {
+
+
+
+
+
+    //atributos para os graficos menores
+    private Chart _continueChart = default!;
+    private readonly List<int>
+    _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
+    private int _lineChartStartIndex = 0;
+    private readonly Random _randomer = new();
+
+
+
+    private async Task<ChartDataSource>
+        OnInitContinue()
+        {
+        var ds = new ChartDataSource();
+        ds.Options.LegendLabelsFontSize = 16;
+        ds.Options.X.Title = "Semana";
+        ds.Options.Y.Title = "Valor";
+        ds.Options.ShowLegend = false;
+        ds.Options.CanvasBackgroundColor = "white";
+        ds.Options.ChartDataLabelColor = "black";
+        ds.Options.XScalesBorderColor = "black";
+        ds.Options.YScalesBorderColor = "black";
+
+        // _lineChartStartIndex++;
+        // _continueData.RemoveAt(0);
+        //_continueData.Add(_randomer.Next(5));
+
+        ds.Labels = Enumerable.Range(_lineChartStartIndex, 11).OrderBy(i => i).Select(i => i.ToString()).ToList();
+        ds.Data.Add(new ChartDataset()
+        {
+        BorderWidth = 1,
+        Label = "Valores",
+        Data = _continueData.Select(i => (object)i),
+        ShowPointStyle = true,
+        PointStyle = ChartPointStyle.Circle,
+        PointRadius = 6,
+        PointHoverRadius = 4,
+        BorderColor = ["Black"],
+        BackgroundColor = ["#003F41"],
+        Fill = true,
+        Tension = 0.4F,
+
+        });
+        await Task.Delay(100);
+        return ds;
+        }
+
+        public void SalvarExame()
+        {
         // Lógica para salvar o exame
         // Aqui você pode adicionar a lógica para salvar os dados do exame no banco de dados ou em outro lugar
 
-    }
+        }
 
-    public DadosPessoaisModel dados = new()
+        public DadosPessoaisModel dados = new()
         {
-            Nome = "João Silva",
-            Endereco = "Rua Exemplo, 123 - Bairro Central",
-            Telefone = "(11) 91234-5678",
-            CPF = "123.456.789-00",
-            Instagram = "@joaosilva",
-            DataNascimento = new DateTime(1990, 5, 10),
-            DataInicioPlano = new DateTime(2024, 1, 1),
-            DataFimPlano = new DateTime(2024, 12, 31),
-            Foto = "Img/logo.png"
+        Nome = "João Silva",
+        Endereco = "Rua Exemplo, 123 - Bairro Central",
+        Telefone = "(11) 91234-5678",
+        CPF = "123.456.789-00",
+        Instagram = "@joaosilva",
+        DataNascimento = new DateTime(1990, 5, 10),
+        DataInicioPlano = new DateTime(2024, 1, 1),
+        DataFimPlano = new DateTime(2024, 12, 31),
+        Foto = "Img/logo.png"
         };
 
-    public class DadosPessoaisModel
-    {
+        public class DadosPessoaisModel
+        {
         public string? Nome { get; set; }
         public string? Endereco { get; set; }
         public string? Telefone { get; set; }
@@ -558,100 +640,101 @@
         public DateTime DataInicioPlano { get; set; }
         public DateTime DataFimPlano { get; set; }
         public string? Foto { get; set; }
-        public List<UploadFile> PreviewFileList { get; set; } = [new UploadFile()];
-    }
+        public List<UploadFile>
+            PreviewFileList { get; set; } = [new UploadFile()];
+            }
 
-    private RenderFragment InfoItem(string label, string value, string icon) => builder =>
-    {
-        builder.OpenElement(0, "div");
-        builder.AddAttribute(1, "class", "col-md-6");
+            private RenderFragment InfoItem(string label, string value, string icon) => builder =>
+            {
+            builder.OpenElement(0, "div");
+            builder.AddAttribute(1, "class", "col-md-6");
 
-        builder.OpenElement(2, "div");
-        builder.AddAttribute(3, "class", "p-3 border rounded-3 shadow-sm d-flex align-items-center bg-light");
+            builder.OpenElement(2, "div");
+            builder.AddAttribute(3, "class", "p-3 border rounded-3 shadow-sm d-flex align-items-center bg-light");
 
-        builder.OpenElement(4, "i");
-        builder.AddAttribute(5, "class", $"{icon} me-3 text-secondary fs-4");
-        builder.CloseElement(); // i
+            builder.OpenElement(4, "i");
+            builder.AddAttribute(5, "class", $"{icon} me-3 text-secondary fs-4");
+            builder.CloseElement(); // i
 
-        builder.OpenElement(6, "div");
+            builder.OpenElement(6, "div");
 
-        builder.OpenElement(7, "div");
-        builder.AddAttribute(8, "class", "fw-bold text-muted");
-        builder.AddContent(9, label);
-        builder.CloseElement(); // label
+            builder.OpenElement(7, "div");
+            builder.AddAttribute(8, "class", "fw-bold text-muted");
+            builder.AddContent(9, label);
+            builder.CloseElement(); // label
 
-        builder.OpenElement(10, "div");
-        builder.AddAttribute(11, "class", "text-dark");
-        builder.AddContent(12, value);
-        builder.CloseElement(); // value
+            builder.OpenElement(10, "div");
+            builder.AddAttribute(11, "class", "text-dark");
+            builder.AddContent(12, value);
+            builder.CloseElement(); // value
 
-        builder.CloseElement(); // div
-        builder.CloseElement(); // inner div
-        builder.CloseElement(); // outer div
-    };
+            builder.CloseElement(); // div
+            builder.CloseElement(); // inner div
+            builder.CloseElement(); // outer div
+            };
 
 
-    private ExameModel exameModel = new ExameModel();
+            private ExameModel exameModel = new ExameModel();
 
-    public class ExameModel
-    {
-        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data da realização do Exame.")]
-        //[DisplayFormat(DataFormatString = "dd/mm/yyyy")]
-        public DateTime? DataRealizacao { get; set; }
-        // Hemograma Completo
-        public decimal MusculoRins { get; set; }
-        public decimal Ureia { get; set; }
-        public decimal Creatinina { get; set; }
-        public decimal TaxaFiltracao { get; set; }
-        public decimal AcidoUrico { get; set; }
-        public decimal CPK { get; set; }
+            public class ExameModel
+            {
+            [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data da realização do Exame.")]
+            //[DisplayFormat(DataFormatString = "dd/mm/yyyy")]
+            public DateTime? DataRealizacao { get; set; }
+            // Hemograma Completo
+            public decimal MusculoRins { get; set; }
+            public decimal Ureia { get; set; }
+            public decimal Creatinina { get; set; }
+            public decimal TaxaFiltracao { get; set; }
+            public decimal AcidoUrico { get; set; }
+            public decimal CPK { get; set; }
 
-        // Tireóide
-        public decimal TSH { get; set; }
-        public decimal T3Livre { get; set; }
-        public decimal T3Reverso { get; set; }
-        public decimal T4Livre { get; set; }
-        public decimal AntiTPO { get; set; }
-        public decimal AntiTireoglobulina { get; set; }
+            // Tireóide
+            public decimal TSH { get; set; }
+            public decimal T3Livre { get; set; }
+            public decimal T3Reverso { get; set; }
+            public decimal T4Livre { get; set; }
+            public decimal AntiTPO { get; set; }
+            public decimal AntiTireoglobulina { get; set; }
 
-        // Colesterol e Cardíaco
-        public decimal Lipidograma { get; set; }
-        public decimal ApoA1 { get; set; }
-        public decimal ApoB { get; set; }
-        public decimal ProteinaCReativa { get; set; }
-        public decimal Homocisteina { get; set; }
-        public decimal LDH { get; set; }
+            // Colesterol e Cardíaco
+            public decimal Lipidograma { get; set; }
+            public decimal ApoA1 { get; set; }
+            public decimal ApoB { get; set; }
+            public decimal ProteinaCReativa { get; set; }
+            public decimal Homocisteina { get; set; }
+            public decimal LDH { get; set; }
 
-        // Perfil glicídico
-        public decimal GlicemiaJejum { get; set; }
-        public decimal HemoglobinaGlicada { get; set; }
-        public decimal Insulina { get; set; }
-        public decimal IndiceHoma { get; set; }
+            // Perfil glicídico
+            public decimal GlicemiaJejum { get; set; }
+            public decimal HemoglobinaGlicada { get; set; }
+            public decimal Insulina { get; set; }
+            public decimal IndiceHoma { get; set; }
 
-        // Nutricional
-        public decimal VitD { get; set; }
-        public decimal VitB9 { get; set; }
-        public decimal VitB12 { get; set; }
-        public decimal VitA { get; set; }
-        public decimal Selenio { get; set; }
-        public decimal Zinco { get; set; }
-        public decimal Magnesio { get; set; }
-        public decimal Cobre { get; set; }
-        public decimal Ferro { get; set; }
-        public decimal Ferritina { get; set; }
-        public decimal Transferrina { get; set; }
-        public decimal IST { get; set; }
+            // Nutricional
+            public decimal VitD { get; set; }
+            public decimal VitB9 { get; set; }
+            public decimal VitB12 { get; set; }
+            public decimal VitA { get; set; }
+            public decimal Selenio { get; set; }
+            public decimal Zinco { get; set; }
+            public decimal Magnesio { get; set; }
+            public decimal Cobre { get; set; }
+            public decimal Ferro { get; set; }
+            public decimal Ferritina { get; set; }
+            public decimal Transferrina { get; set; }
+            public decimal IST { get; set; }
 
-        // Ossos
-        public decimal Calcio { get; set; }
-        public decimal PTH { get; set; }
-        public decimal FosfataseAlcalina { get; set; }
+            // Ossos
+            public decimal Calcio { get; set; }
+            public decimal PTH { get; set; }
+            public decimal FosfataseAlcalina { get; set; }
 
-        // Fígado
-        public decimal GGT { get; set; }
-        public decimal TGP { get; set; }
-        public decimal TGO { get; set; }
-        public decimal Fibrinogênio { get; set; }
-        public decimal Bilirrubinas { get; set; }
-    }
-}
+            // Fígado
+            public decimal GGT { get; set; }
+            public decimal TGP { get; set; }
+            public decimal TGO { get; set; }
+            public decimal Fibrinogênio { get; set; }
+            public decimal Bilirrubinas { get; set; }
+            }
+            }
