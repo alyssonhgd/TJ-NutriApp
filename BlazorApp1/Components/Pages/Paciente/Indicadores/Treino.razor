@@ -29,43 +29,43 @@
     //atributos para os graficos menores
     private Chart _continueChart = default!;
     private readonly List<int>
-    _continueData = [1, 4, 5, 3, 4, 2, 6, 4, 9, 3];
+    _continueData = [1, 4, 5, 6, 10];
     private int _lineChartStartIndex = 0;
     private readonly Random _randomer = new();
 
 
 
-    private async Task<ChartDataSource>
-        OnInitContinue()
+    private async Task<ChartDataSource> OnInitContinue()
     {
         var ds = new ChartDataSource();
         ds.Options.LegendLabelsFontSize = 16;
         ds.Options.X.Title = "Semana";
         ds.Options.Y.Title = "Valor";
         ds.Options.ShowLegend = false;
-        ds.Options.CanvasBackgroundColor = "white";
-        ds.Options.ChartDataLabelColor = "black";
-        ds.Options.XScalesBorderColor = "black";
-        ds.Options.YScalesBorderColor = "black";
-
+        ds.Options.CanvasBackgroundColor = "rgba(28,28,.28)";
+        ds.Options.ChartDataLabelColor = "white";
+        ds.Options.XScalesBorderColor = "white";
+        ds.Options.YScalesBorderColor = "white";
+        ds.Options.Width = "100%";
+        ds.Options.Height = "100%";
+        ;
         // _lineChartStartIndex++;
         // _continueData.RemoveAt(0);
         //_continueData.Add(_randomer.Next(5));
 
-        ds.Labels = Enumerable.Range(_lineChartStartIndex, 11).OrderBy(i => i).Select(i => i.ToString()).ToList();
+        ds.Labels = Enumerable.Range(_lineChartStartIndex, 9).OrderBy(i => i).Select(i => i.ToString()).ToList();
         ds.Data.Add(new ChartDataset()
             {
-                BorderWidth = 1,
+                BorderWidth = 5,
                 Label = "Valores",
                 Data = _continueData.Select(i => (object)i),
                 ShowPointStyle = true,
                 PointStyle = ChartPointStyle.Circle,
-                PointRadius = 6,
+                PointRadius = 4,
                 PointHoverRadius = 4,
-                BorderColor = ["Black"],
-                BackgroundColor = ["#003F41"],
-                Fill = true,
-                Tension = 0.4F,
+            //BorderColor = new string[] { "Black" },
+                BackgroundColor = new string[] { "white" },
+                Tension = 0.3F,
 
             });
         await Task.Delay(100);

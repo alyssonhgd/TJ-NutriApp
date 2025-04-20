@@ -1,0 +1,46 @@
+﻿<div style="background-color:darkgray">
+
+
+
+
+    <Row>
+        <h2 class="text-center" style="color:aliceblue">Lançar Check in</h2>
+        <p></p>
+    </Row>
+    <Row>
+        <div class="col-md-1 m-3">
+            <BootstrapLabel Value="Data do Check-in"> </BootstrapLabel>
+            <h3 class="text-center" style="color:aliceblue">Data</h3>
+            <DateInput @bind-Value="Data" Placeholder="Data" />
+        </div>
+        <div class="col-md-3 m-3">
+            <BootstrapLabel Value="Observação da Semana"> </BootstrapLabel>
+            <Textarea @bind-Value="@Observacao" rows="6" Placeholder="Observação" />
+            <p></p>
+            <p></p>
+        </div>
+         <div class="col-md-3 m-3">
+             <GroupBox>
+                 <BootstrapLabel Value="Treino>"> </BootstrapLabel>
+                <InputNumber @bind-Value="Treino" Placeholder="Treino" />
+
+             </GroupBox>
+             </div>
+    </Row>
+
+    <p></p>
+    <p></p>
+
+
+
+
+</div>
+
+
+@code {
+
+    public DateTime Data { get; set; } = DateTime.Now;
+    public string Observacao { get; set; } = string.Empty;
+    public decimal Treino { get; set; } = 0;
+
+}
