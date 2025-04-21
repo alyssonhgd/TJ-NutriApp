@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="BlazorApp1.Data.Classes.Paciente">
+    <Position X="3" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAgaAAAAAAAgAAAAKAAAIAAAAAAAAAAgGAEAA=</HashCode>
+      <FileName>Data\Classes\Paciente.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Plano" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.Plano">
+    <Position X="6" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAAAAAAAiAEQAAAAAAAAAAAAAAAAAgAAEAA=</HashCode>
+      <FileName>Data\Classes\Plano.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.GrupoIndicador">
+    <Position X="8.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAEAAAA=</HashCode>
+      <FileName>Data\Classes\GrupoIndicador.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.Indicador">
+    <Position X="10" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABACAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>Data\Classes\Indicador.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.ResultadoIndicador">
+    <Position X="8.25" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAAAAAAEAAAAAQAAAAAAAAAAAAE=</HashCode>
+      <FileName>Data\Classes\ResultadoIndicador.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

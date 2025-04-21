@@ -21,7 +21,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Data\Classes\" />
+    <Folder Include="Data\Classes\NovaPasta\" />
+    <Folder Include="Data\P\" />
     <Folder Include="Data\Servicos\" />
   </ItemGroup>
 
