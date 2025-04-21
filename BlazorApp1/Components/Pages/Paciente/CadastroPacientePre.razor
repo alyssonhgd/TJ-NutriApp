@@ -1,0 +1,302 @@
+﻿@page "/CadastroPacientePre"
+@using BootstrapBlazor.Components
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.Extensions.Options
+@using BlazorApp1.Data.Models
+@using BlazorApp1.Data.Classes
+@inject BlazorBootstrap.ToastService ToastService
+@inject DialogService DialogService
+
+
+
+<PageTitle>Cadastro de Paciente</PageTitle>
+
+@* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
+
+
+<EditForm Model="@modelPacientePre" OnValidSubmit="@ShowMask">
+    <DataAnnotationsValidator />
+    @*  <ValidationSummary />  *@
+
+    <BlazorBootstrap.Card Class="shadow-sm" HeaderText="Cadastro Paciente">
+        <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px;font-size:x-large">
+            Cadastro Paciente
+        </header>
+        <br />
+        <div class="row g-3 m-3">
+
+            <br />
+            <br />
+
+            <div class="col-md-4 m-3">
+                <BlazorBootstrap.Card HeaderText="Dados Pessoais">
+                    <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px">
+                        <Icon Name="IconName.Person" Size="IconSize.x5" Color="IconColor.Success"></Icon> Dados Pessoais
+                    </header>
+                    <br />
+
+                    <div class="d-flex justify-content-center align-items-center">
+                        <AvatarUpload TValue="string" class="align-content-center" Width="250" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                    </div>
+                    <br />
+
+
+
+                    <BlazorBootstrap.Card Class="m-3 shadow-lg">
+                        <p></p>
+                        <!-- NOME-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value="Nome" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
+                            <div class="col-md-8">
+                                <InputText @bind-Value="modelPacientePre.Nome" Placeholder="Digite o nome completo" Class="form-control" />
+                                <ValidationMessage For="@(() => modelPacientePre.Nome)" />
+                            </div>
+                        </div>
+
+
+                        <!-- Endereco-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value="Endereço" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
+                            <div class="col-md-8">
+                                <InputText @bind-Value="modelPacientePre.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
+                                <ValidationMessage For="@(() => modelPacientePre.Endereco)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3">
+                            <!-- Data Nscimento-->
+                            <BootstrapLabel Value="Data de Nascimento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                            <div class="col-md-3">
+                                <InputDate @bind-Value="modelPacientePre.DataNascimento" Class="form-control" />
+                                <ValidationMessage For="@(() => modelPacientePre.DataNascimento)" />
+                            </div>
+                        </div>
+
+                        <!-- Genero-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value=Gênero class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-4">
+                                <InputSelect @bind-Value="modelPacientePre.Genero" Placeholder="Selecione o gênero" Class="form-select">
+                                    @foreach (var state in Generos)
+                                    {
+                                        <option value="@state.ToString()">@state</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        <!-- EMAIL-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value=Email class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span> </BootstrapLabel>
+                            <div class="col-md-4">
+                                <InputText @bind-Value="modelPacientePre.Email" Placeholder="email@exemplo.com" Class="form-control" />
+                            </div>
+                        </div>
+
+                        <!-- CPF-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value=CPF class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-4">
+                                <InputText @bind-Value="modelPacientePre.CPF" Placeholder="000.000.000-00" Class="form-control" />
+                            </div>
+                        </div>
+
+                        <!-- INSTAGRAM-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value=Instagram class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-4">
+                                <InputText @bind-Value="modelPacientePre.Instagram" Placeholder="seu_usuario" Class="form-control" />
+                            </div>
+                        </div>
+
+
+                        <!-- TELEFONE-->
+                        <div class="form-group row mb-3">
+                            <BootstrapLabel Value="Telefone" class="col-md-2 col-form-label m-2"> <span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-4">
+                                <InputText @bind-Value="modelPacientePre.Telefone" Mask="(00) 00000-0000" Placeholder="(00) 00000-0000" Class="form-control" />
+                                <ValidationMessage For="@(() => modelPacientePre.Telefone)" />
+                            </div>
+                        </div>
+
+                    </BlazorBootstrap.Card>
+                </BlazorBootstrap.Card>
+
+                <p></p>
+                <p></p>
+                <div class="d-flex justify-content-center align-items-center">
+                    <button class="btn-salvar" type="submit"> <span class="icon">💾</span> Salvar Dados</button>
+
+                </div>
+                <p></p>
+            </div>
+
+        </div>
+        <br />
+    </BlazorBootstrap.Card>
+    <br />
+    <br />
+</EditForm>
+
+
+
+@code {
+
+
+    public ModelPacientePre? modelPacientePre = new();
+    String[] Generos = new[] { "", "Masculino", "Feminino", "Trans" };
+    String[] Planos = new[] { "", "Mensal", "Trimestral", "Semestral" };
+
+    private IBrowserFile? imagemSelecionada;
+    private string? imagemPreview;
+    [Inject]
+    private MaskService? MaskService { get; set; }
+    private Mask? CustomMask1 { get; set; }
+    private Mask? CustomMask2 { get; set; }
+    private BlazorBootstrap.ConfirmDialog dialog = default!;
+
+
+    public Task ComponentOnClick() => DialogService.Show(new DialogOption()
+        {
+            Title = "",
+            Size = Size.Medium,
+            IsCentered = true,
+            BodyContext = modelPacientePre.Nome + " \n " + modelPacientePre.Endereco
+        });
+
+
+    private async Task ShowMask()
+    {
+        await MaskService.Show(new MaskOption()
+            {
+                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+            });
+        await Task.Delay(1500);
+        await MaskService.Close();
+        SalvarCadastro();
+    }
+
+
+    private async void SalvarCadastro()
+    {
+
+        await ComponentOnClick();
+
+        // Limpar o formulário (opcional)
+        modelPacientePre = new();
+    }
+
+
+    private async Task ShowConfirmationAsync(DialogSize size)
+    {
+
+        var options = new ConfirmDialogOptions { Size = size };
+
+        var confirmation = await dialog.ShowAsync(
+            title: "Simple Confirm Dialog",
+            message1: "Do you want to proceed?",
+            confirmDialogOptions: options);
+    }
+
+
+    private static bool CheckValidAvatarFormat(string format)
+    {
+        return "jpg;png;bmp;gif;jpeg".Split(';').Any(f => format.Contains(f, StringComparison.OrdinalIgnoreCase));
+    }
+    private CancellationTokenSource? ReadAvatarToken { get; set; }
+    private static long MaxFileLength => 5 * 1024 * 1024;
+    private async Task OnAvatarUpload(UploadFile file)
+    {
+        // 示例代码，使用 base64 格式
+        if (file != null && file.File != null)
+        {
+            var format = file.File.ContentType;
+            if (CheckValidAvatarFormat(format))
+            {
+                ReadAvatarToken ??= new CancellationTokenSource();
+                if (ReadAvatarToken.IsCancellationRequested)
+                {
+                    ReadAvatarToken.Dispose();
+                    ReadAvatarToken = new CancellationTokenSource();
+                }
+
+                await file.RequestBase64ImageFileAsync(format, 640, 480, MaxFileLength, ReadAvatarToken.Token);
+            }
+            else
+            {
+                file.Code = 1;
+                file.Error = "The file format is incorrect";
+            }
+
+            if (file.Code != 0)
+            {
+                //await ToastService.Error("Avatar upload", $"{file.Error} {format}");
+            }
+        }
+    }
+}
+
+<style>
+    .btn-salvar {
+        background: linear-gradient(135deg, #4CAF50, #388E3C);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-salvar:hover {
+            background: linear-gradient(135deg, #66BB6A, #2E7D32);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+
+        .btn-salvar:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-salvar .icon {
+            font-size: 18px;
+        }
+
+    .cadastrar {
+        background: linear-gradient(135deg, #2196F3, #1976D2);
+    }
+
+        .cadastrar:hover {
+            background: linear-gradient(135deg, #42A5F5, #1565C0);
+        }
+
+    .listar {
+        background: linear-gradient(135deg, #FF9800, #F57C00);
+    }
+
+        .listar:hover {
+            background: linear-gradient(135deg, #FFB74D, #EF6C00);
+        }
+
+    .icon {
+        font-size: 18px;
+    }
+
+    .listar_Pre {
+        background: linear-gradient(135deg, #a2d3c7, #566981);
+    }
+
+        .listar_pre:hover {
+            background: linear-gradient(135deg, #a2d3c7, #566981);
+        }
+
+    .icon {
+        font-size: 18px;
+    }
+</style>

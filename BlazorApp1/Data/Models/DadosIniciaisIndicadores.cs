@@ -1,4 +1,4 @@
-﻿using BlazorApp1.Data.Classes;
+﻿using BlazorApp1.Data.Classes.Exame;
 
 namespace BlazorApp1.Data.Models
 {

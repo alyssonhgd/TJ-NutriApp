@@ -1,11 +1,12 @@
 ﻿@page "/Acompanhamento"
+@using System.ComponentModel.DataAnnotations
+@using System.Diagnostics.CodeAnalysis
 @using BlazorApp1.Components.Pages.Paciente.Indicadores
 @using BlazorApp1.Data.Classes
+@using BlazorApp1.Data.Classes.Exame
 @using BlazorApp1.Data.Models
 @using BlazorBootstrap
 @using BootstrapBlazor
-@using System.ComponentModel.DataAnnotations
-@using System.Diagnostics.CodeAnalysis
 
 @inject DialogService DialogService
 
@@ -515,60 +516,34 @@
 
             </EditForm> *@
 
-
-            <Row>
-                <div class="d-flex gap-3 mb-4">
-                    <div>
-                        <BootstrapLabel Value="Data Realização Exame"> <span class="text-danger">*</span> </BootstrapLabel>
-                        <InputDate @bind-Value="exameModel.DataExame" @bind-Value:format="yyyy/MM/dd" Mask="00/00/0000" Class="form-control" />
-                    </div>
-
-                    <div>
-                        <BootstrapLabel Value="Selecione o Grupo de Indicadores:"></BootstrapLabel>
-                        <InputSelect TValue="string" @bind-Value="GrupoSelecionado" Class="form-select">
-                            @foreach (var nomeGrupo in NomesGrupos)
-                            {
-                                <option Value="@nomeGrupo">@nomeGrupo</option>
-                            }
-                        </InputSelect>
-                    </div>
+            <EditForm Model="@exameModel">
+                <div class="mb-4">
+                    <label>Data do exame</label>
+                    <InputDate @bind-Value="exameModel.DataExame" class="form-control" />
                 </div>
-            </Row>
-            @if (GrupoAtual is not null)
-            {
-                <h5>@GrupoAtual.Nome</h5>
 
-                @foreach (var indicador in GrupoAtual.Indicadores)
+                <div class="mb-4">
+                    <label>Grupo de Indicadores</label>
+                    <InputSelect @bind-Value="GrupoSelecionado" class="form-select">
+                        <option value="">-- Selecione --</option>
+                        @foreach (var grupo in Grupos)
+                        {
+                            <option value="@grupo.Nome">@grupo.Nome</option>
+                        }
+                    </InputSelect>
+                </div>
+
+                @if (GrupoAtual is not null)
                 {
-                    var model = GetResultadoModel(indicador.Id);
-
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label>@indicador.Nome (@indicador.Unidade)</label>
-                            <BootstrapInputNumber @bind-Value="model.Valor"
-                                                  class="form-control" />
-                        </div>
-
-                        <div class="col-md-6 d-flex align-items-end">
-                            <InputRadioGroup @bind-Value="model.ResultadoPositivo">
-                                <InputRadio Value="true" />
-                                <Icon Name="IconName.HandThumbsUpFill" Size="IconSize.x2" Color="IconColor.Success" />
-                                <InputRadio Value="false" />
-                                <Icon Name="IconName.HandThumbsDownFill" Size="IconSize.x2" Color="IconColor.Danger" />
-                            </InputRadioGroup>
-                        </div>
-                    </div>
+                    <ComponenteGrupoIndicador Grupo="GrupoAtual"
+                                              OnResultadoChange="AtualizarResultados" />
                 }
-            }
 
-
-
-            <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Success" @onclick="SalvarExame">
-                Salvar Exame
-            </BlazorBootstrap.Button>
-
-
+                <button class="btn btn-success" @onclick="SalvarExame">Salvar Exame</button>
+            </EditForm>
         }
+
+
     </TabItem>
 
     <!-- TAB DE COMPARATIVO FINAl-->
@@ -602,11 +577,9 @@
     //Atributos para o grafico
     bool mostraTab;
     public bool mostrarAddExame;
-    private List<string> NomesGrupos => Grupos.Select(g => g.Nome).ToList();
+    private List<GrupoIndicador> Grupos =  GrupoIndicadoresData.Default();
 
-    private string? GrupoSelecionado;
-    private GrupoIndicador? GrupoAtual => Grupos.FirstOrDefault(g => g.Nome == GrupoSelecionado);
-    private List<GrupoIndicador> Grupos = new List<GrupoIndicador>(); // Sua lista de grupos de indicadores
+
     public ModelExame exameModel = new ModelExame();
     double? valorFinal;
     public List<double?> data = new List<double?>();
@@ -663,34 +636,30 @@
         // simulação: você pode carregar do banco
         Grupos = DadosIniciaisIndicadores.ObterGruposComIndicadores();
 
-        foreach (var grupo in Grupos)
-        {
-            foreach (var indicador in grupo.Indicadores)
-            {
-                if (!ResultadoForms.ContainsKey(indicador.Id))
-                {
-                    ResultadoForms[indicador.Id] = new ResultadoIndicador
-                        {
-                            IndicadorId = indicador.Id
-                        };
-                }
-            }
-        }
     }
 
 
 
-    private Dictionary<int, ResultadoIndicador> ResultadoForms = new();
+    private string? GrupoSelecionado;
+    private GrupoIndicador? GrupoAtual => Grupos.FirstOrDefault(g => g.Nome == GrupoSelecionado);
+    private List<ResultadoIndicador> Resultados = new();
 
-    private ResultadoIndicador GetResultadoModel(int indicadorId)
+    private void AtualizarResultados(List<ResultadoIndicador> resultados)
     {
-        if (!ResultadoForms.TryGetValue(indicadorId, out var model))
+        // Atualiza ou adiciona os resultados da lista recebida
+        foreach (var resultado in resultados)
         {
-            model = new ResultadoIndicador { IndicadorId = indicadorId };
-            ResultadoForms[indicadorId] = model;
+            var existente = Resultados.FirstOrDefault(r => r.IndicadorId == resultado.IndicadorId);
+            if (existente is not null)
+            {
+                existente.Valor = resultado.Valor;
+                existente.ResultadoPositivo = resultado.ResultadoPositivo;
+            }
+            else
+            {
+                Resultados.Add(resultado);
+            }
         }
-
-        return model;
     }
 
 

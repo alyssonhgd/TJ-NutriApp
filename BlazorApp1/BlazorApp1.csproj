@@ -8,6 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Data\P\**" />
+    <Content Remove="Data\P\**" />
+    <EmbeddedResource Remove="Data\P\**" />
+    <None Remove="Data\P\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Blazor.Bootstrap" Version="3.3.1" />
     <PackageReference Include="BootstrapBlazor" Version="9.5.5" />
     <PackageReference Include="BootstrapBlazor.BootstrapIcon" Version="9.0.2" />
@@ -22,7 +29,6 @@
 
   <ItemGroup>
     <Folder Include="Data\Classes\NovaPasta\" />
-    <Folder Include="Data\P\" />
     <Folder Include="Data\Servicos\" />
   </ItemGroup>
 

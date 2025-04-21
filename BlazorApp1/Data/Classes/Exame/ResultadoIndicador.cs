@@ -1,4 +1,4 @@
-﻿namespace BlazorApp1.Data.Classes
+﻿namespace BlazorApp1.Data.Classes.Exame
 {
     public class ResultadoIndicador
     {

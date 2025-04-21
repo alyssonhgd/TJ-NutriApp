@@ -33,6 +33,8 @@ namespace BlazorApp1.Data.Models
         [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a condição fisica do paciente.")]
         public string? CondicaoFisica { get; set; }
 
+        public string? Estrategia { get; set; }
+
         public ModelPlano? Plano { get; set; } = new ModelPlano();
 
         public ModelPaciente()
@@ -54,6 +56,24 @@ namespace BlazorApp1.Data.Models
         Masculino,
         Feminino,
         Outros
+    }
+
+    public enum Estrategias
+    {
+        [Display(Name = "Jejum Intermitente")]
+        JejumIntermitente,
+
+        [Display(Name = "Ciclo de carboidratos")]
+        CicloDeCarboidratos,
+
+        [Display(Name = "Low carb")]
+        LowCarb,
+
+        [Display(Name = "Vegetariana")]
+        Vegetariana,
+
+        [Display(Name = "Vegana")]
+        Vegana
     }
 
 

@@ -7,27 +7,69 @@
 @using BlazorApp1.Data.Classes
 @inject BlazorBootstrap.ToastService ToastService
 @inject DialogService DialogService
-
+@inject NavigationManager navegar
 
 
 <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro"><span class="icon">👤➕</span> Cadastrar Pacientes</BlazorBootstrap.Button>
 <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirListagem"> <span class="icon">📋</span> Listar Pacientes</BlazorBootstrap.Button>
+<BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Light" Class="listar_Pre" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirListarPre"> <span class="icon">📋</span> Listar Pré-Preenchidas</BlazorBootstrap.Button>
 
 <br />
 
 @if (mostrarClientes == true)
 {
 
-
-    <BootstrapBlazor.Components.Table @bind-Items="Items" HeaderStyle="TableHeaderStyle.Dark" IsBordered="true">
+    <p></p>
+    <Table TItem="Cliente" IsPagination="true" PageItemsSource="@PageItemsSource" RenderMode="TableRenderMode.Table"
+           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
-            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Foto" />
-            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Nome" />
-            <BootstrapBlazor.Components.TableColumn @bind-Field="context.Telefone" />
+            <TableColumn @bind-Field="@context.Foto" Width="20">
+                <Template Context="value">
+                    <div class="d-flex">
+                        <div>
+                            <img src="/Img/Logo.png" width="50" class="bb-avatar" />
+                        </div>
+
+                    </div>
+                </Template>
+            </TableColumn>
+            <TableColumn @bind-Field="context.Nome" />
+            <TableColumn @bind-Field="context.Telefone" />
         </TableColumns>
 
 
-    </BootstrapBlazor.Components.Table>
+
+    </Table>
+}
+@if (mostrarListaPrePreenchida == true)
+{
+
+    <p></p>
+    <Table TItem="Cliente" IsPagination="true" PageItemsSource="@PageItemsSource" RenderMode="TableRenderMode.Table"
+           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+        <TableColumns>
+            <TableColumn @bind-Field="@context.Foto" Width="20">
+                <Template Context="value">
+                    <div class="d-flex">
+                        <div>
+                            <img src="/Img/Logo.png" width="50" class="bb-avatar" />
+                        </div>
+
+                    </div>
+                </Template>
+            </TableColumn>
+            <TableColumn @bind-Field="context.Nome" />
+            <TableColumn @bind-Field="context.Telefone" />
+
+            <TableColumn @bind-Field="context.Telefone">
+                <Template Context="value">
+                    <BlazorBootstrap.Button Color="ButtonColor.Primary" title="Preencher" @onclick="@(() => irPaginaPreCadastro())">Preencher </BlazorBootstrap.Button>
+                </Template>
+            </TableColumn>
+        </TableColumns>
+
+    </Table>
+
 }
 
 
@@ -35,6 +77,7 @@
 
 @if (mostrarCadastro == true)
 {
+    <p></p>
     <PageTitle>Cadastro de Paciente</PageTitle>
 
     @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
@@ -62,7 +105,7 @@
                         <br />
 
                         <div class="d-flex justify-content-center align-items-center">
-                            <AvatarUpload TValue="string" class="align-content-center"  Width="250" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                            <AvatarUpload TValue="string" class="align-content-center" Width="250" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
                         </div>
                         <br />
 
@@ -152,7 +195,7 @@
 
 
                 <!-- SEGUNDA COLUNA-->
-                <div class="col-md-4">
+                <div class="col-md-5">
 
 
                     <!-- HEADER-->
@@ -166,8 +209,8 @@
                             <p></p>
                             <!-- DATA INICIO ACOMPANHAMENTO-->
                             <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-4">
+                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-2">
                                     <InputDate @bind-Value="ModelPaciente.Plano.DataInicio" Mask="00/00/0000" Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.Plano.DataInicio)" />
                                 </div>
@@ -190,8 +233,8 @@
 
                             <!-- DARA FINAL ACOMPANHAMENTO-->
                             <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-4">
+                                <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-2">
                                     <InputDate @bind-Value="ModelPaciente.Plano.DataFinal" Mask="00/00/0000" Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.Plano.DataFinal)" />
                                 </div>
@@ -200,10 +243,24 @@
 
                             <!-- CONDICAO FISICA-->
                             <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-5 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-6">
+                                <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-4">
                                     <InputText @bind-Value="ModelPaciente.CondicaoFisica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
+                                </div>
+                            </div>
+
+
+                            <!-- ESTRATEGIA UTILIZADA-->
+                            <div class="form-group row mb-3">
+                                <BootstrapLabel Value="Estratégia Utilizada" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-3">
+                                    <InputSelect @bind-Value="ModelPaciente.Estrategia" Placeholder="Selecione a Estratégia" Class="form-select">
+                                        @foreach (var state in Estrategias)
+                                        {
+                                            <option value="@state.ToString()">@state</option>
+                                        }
+                                    </InputSelect>
                                 </div>
                             </div>
 
@@ -212,7 +269,7 @@
                         <p></p>
                         <p></p>
                         <div class="d-flex justify-content-center align-items-center">
-                            <button class="btn-salvar"  type="submit"> <span class="icon">💾</span> Salvar Dados</button>
+                            <button class="btn-salvar" type="submit"> <span class="icon">💾</span> Salvar Dados</button>
 
                         </div>
                         <p></p>
@@ -230,19 +287,27 @@
 
 @* </Card> *@
 
+
 @code {
     //private Paciente paciente = new();
     private bool exibirMensagem = false;
     private ImageCropper _cropper = default!;
     private string[] _images = new string[1];
     bool mostrarCadastro;
+    bool mostrarListaPrePreenchida;
     bool mostrarClientes = true;
-    public IEnumerable<Cliente>? Items { get; set; } = new List<Cliente>();
+    public IEnumerable<Cliente> Items { get; set; } = new List<Cliente>();
     public ModelPaciente? ModelPaciente = new();
     public ModelPlano? ModelPlano = new();
     public bool formcadastroPaciente = false;
     public PlanoAssinado Plano { get; set; }
     private BlazorBootstrap.ConfirmDialog dialog = default!;
+    private static IEnumerable<int> PageItemsSource => new int[] { 5, 10, 20 };
+    String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Trans" };
+    String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
+    String[] Estrategias = new[] {"Selecione", "Jejum intermitente","Ciclo de carboidratos","Low carb","Vegetariana", "Vegana" };
+    Paciente paciente = new Paciente();
+
 
     [Inject]
     private MaskService? MaskService { get; set; }
@@ -274,6 +339,14 @@
         ModelPaciente = new();
     }
 
+    private void irPaginaPreCadastro()
+    {
+  
+        //modelPaciente = id do paciente selecionado
+        mostrarCadastro = true;
+        mostrarClientes = false;
+        mostrarListaPrePreenchida = false;
+    }
 
     private async Task ShowConfirmationAsync(DialogSize size)
     {
@@ -288,10 +361,10 @@
 
     public Task ComponentOnClick() => DialogService.Show(new DialogOption()
         {
-            Title = ModelPaciente.Nome + " \n " + ModelPaciente.Endereco + " \n " + ModelPaciente.CondicaoFisica + " \n " +ModelPlano.PlanoEscolhido,
+            Title = ModelPaciente.Nome + " \n " + ModelPaciente.Endereco + " \n " + ModelPaciente.CondicaoFisica + " \n " + ModelPlano.PlanoEscolhido,
             Size = Size.Medium,
             IsCentered = true,
-            BodyContext = ModelPaciente.Nome + " \n "+ModelPaciente.Endereco
+            BodyContext = ModelPaciente.Nome + " \n " + ModelPaciente.Endereco
         });
 
     protected override void OnInitialized()
@@ -310,14 +383,23 @@
     {
         mostrarCadastro = true;
         mostrarClientes = false;
+        mostrarListaPrePreenchida = false;
     }
     public void AbrirListagem()
     {
         mostrarCadastro = false;
         mostrarClientes = true;
+        mostrarListaPrePreenchida = false;
     }
 
-   
+    public void AbrirListarPre()
+    {
+        mostrarClientes = false;
+        mostrarCadastro = false;
+        mostrarListaPrePreenchida = true;
+    }
+
+
 
     private Task OnPlanoChanged(PlanoAssinado novoPlano)
     {
@@ -352,8 +434,7 @@
         return Task.CompletedTask;
     }
 
-    String[] Generos = new[] { "", "Masculino", "Feminino", "Trans" };
-    String[] Planos = new[] { "", "Mensal", "Trimestral", "Semestral" };
+
 
 
     private IBrowserFile? imagemSelecionada;
@@ -368,6 +449,8 @@
     }
     private CancellationTokenSource? ReadAvatarToken { get; set; }
     private static long MaxFileLength => 5 * 1024 * 1024;
+
+
     private async Task OnAvatarUpload(UploadFile file)
     {
         // 示例代码，使用 base64 格式
@@ -406,6 +489,43 @@
         public string Endereco { get; set; } = string.Empty;
         public string Foto { get; set; } = string.Empty;
 
+    }
+
+
+    private Task<QueryData<Cliente>> OnQueryAsync(QueryPageOptions options)
+    {
+        IEnumerable<Cliente> items = Items;
+
+
+        var isFiltered = false;
+        if (options.Filters.Count != 0)
+        {
+            items = items.Where(options.Filters.GetFilterFunc<Cliente>());
+            isFiltered = true;
+        }
+
+
+        var isSorted = false;
+        if (!string.IsNullOrEmpty(options.SortName))
+        {
+            items = items.Sort(options.SortName, options.SortOrder);
+            isSorted = true;
+        }
+
+
+        var total = items.Count();
+
+        // 内存分页
+        items = items.Skip((options.PageIndex - 1) * options.PageItems).Take(options.PageItems).ToList();
+
+        return Task.FromResult(new QueryData<Cliente>()
+            {
+                Items = items,
+                TotalCount = total,
+                IsSorted = isSorted,
+                IsFiltered = isFiltered,
+                IsSearch = true
+            });
     }
 }
 
@@ -455,6 +575,18 @@
 
         .listar:hover {
             background: linear-gradient(135deg, #FFB74D, #EF6C00);
+        }
+
+    .icon {
+        font-size: 18px;
+    }
+
+    .listar_Pre {
+        background: linear-gradient(135deg, #a2d3c7, #a2d3c7);
+    }
+
+        .listar_pre:hover {
+            background: linear-gradient(135deg, #a2d3c7, #566981);
         }
 
     .icon {
