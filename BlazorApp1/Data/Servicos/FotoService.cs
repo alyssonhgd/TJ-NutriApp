@@ -61,5 +61,12 @@ namespace BlazorApp1.Data.Servicos
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<Foto?> BuscarAvatarPorPacienteIdAsync(Guid pacienteId)
+        {
+            return await _context.Fotos
+                .Where(f => f.PacienteId == pacienteId && f.Avatar)
+                .FirstOrDefaultAsync();
+        }
     }
 }

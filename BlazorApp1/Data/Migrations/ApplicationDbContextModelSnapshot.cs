@@ -136,7 +136,14 @@ namespace BlazorApp1.Migrations
                     b.Property<string>("Nome")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("PacienteId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("PacienteId")
+                        .IsUnique()
+                        .HasFilter("[PacienteId] IS NOT NULL");
 
                     b.ToTable("Fotos");
                 });
@@ -194,8 +201,6 @@ namespace BlazorApp1.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FotoId");
 
                     b.HasIndex("PlanoId");
 
@@ -255,15 +260,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "ca7d9970-1cbd-4b40-aaca-129fb77af0c5",
-                            ConcurrencyStamp = "70c86a5f-14e3-42ea-83a4-24d0eff6ba38",
+                            Id = "305cceb4-b367-4861-aeeb-78c3f1039ea5",
+                            ConcurrencyStamp = "b9b66b83-c550-4dbd-b390-c0d53c223b46",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "db6e8dc6-cfeb-439d-a860-65a5844dc8e8",
-                            ConcurrencyStamp = "4f047c3a-560c-417b-b21a-d0d809a7c2c3",
+                            Id = "bff2446b-b3dd-4d95-b44e-ab894996e1ce",
+                            ConcurrencyStamp = "a07c38b1-e0c2-475d-a574-345fdc0d78bc",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });
@@ -314,17 +319,20 @@ namespace BlazorApp1.Migrations
                     b.Navigation("Indicador");
                 });
 
+            modelBuilder.Entity("BlazorApp1.Data.Classes.Foto", b =>
+                {
+                    b.HasOne("BlazorApp1.Data.Classes.Paciente", "Paciente")
+                        .WithOne("Foto")
+                        .HasForeignKey("BlazorApp1.Data.Classes.Foto", "PacienteId");
+
+                    b.Navigation("Paciente");
+                });
+
             modelBuilder.Entity("BlazorApp1.Data.Classes.Paciente", b =>
                 {
-                    b.HasOne("BlazorApp1.Data.Classes.Foto", "Foto")
-                        .WithMany()
-                        .HasForeignKey("FotoId");
-
                     b.HasOne("BlazorApp1.Data.Classes.Plano", "Plano")
                         .WithMany()
                         .HasForeignKey("PlanoId");
-
-                    b.Navigation("Foto");
 
                     b.Navigation("Plano");
                 });
@@ -341,6 +349,8 @@ namespace BlazorApp1.Migrations
 
             modelBuilder.Entity("BlazorApp1.Data.Classes.Paciente", b =>
                 {
+                    b.Navigation("Foto");
+
                     b.Navigation("ResultadoIndicadores");
                 });
 #pragma warning restore 612, 618

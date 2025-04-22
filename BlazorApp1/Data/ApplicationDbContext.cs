@@ -40,7 +40,10 @@ namespace BlazorApp1.Data
                 ConcurrencyStamp = Guid.NewGuid().ToString()
             });
 
-
+            builder.Entity<Paciente>()
+        .HasOne(p => p.Foto)
+        .WithOne(f => f.Paciente)
+        .HasForeignKey<Foto>(f => f.PacienteId);
         }
 
     }

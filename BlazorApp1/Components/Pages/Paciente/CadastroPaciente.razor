@@ -13,6 +13,7 @@
 @inject ApplicationDbContext _appdbContext
 @inject IPacienteService _pacienteService
 @inject IFotoService _fotoService
+@inject SwalService SwalService
 
 
 <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirCadastro"><span class="icon">👤➕</span> Cadastrar Pacientes</BlazorBootstrap.Button>
@@ -21,11 +22,25 @@
 
 <br />
 
+@if(loading == true)
+{
+    <div class="row justify-content-center text-center mt-5">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto">
+            <BootstrapBlazor.Components.Spinner Size="Size.ExtraExtraLarge"></BootstrapBlazor.Components.Spinner>
+        </div>
+        <p></p>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-auto">
+            <span class="text-black">Carregando...</span>
+        </div>
+    </div>
+
+
+}
 @if (mostrarClientes == true)
 {
 
     <p></p>
-    <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" RenderMode="TableRenderMode.Table"
+    <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
     IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
@@ -52,7 +67,7 @@
 {
 
     <p></p>
-    <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" RenderMode="TableRenderMode.Table"
+    <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
     IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
@@ -70,7 +85,7 @@
 
             <TableColumn @bind-Field="context.Telefone" Text="Ação">
                 <Template Context="value">
-                    <BlazorBootstrap.Button Color="ButtonColor.Primary" title="Preencher" @onclick="@(() => irPaginaPreCadastro(value.Row.Nome))">Preencher </BlazorBootstrap.Button>
+                    <BlazorBootstrap.Button Color="ButtonColor.Primary" title="Preencher" @onclick="@(() => irPaginaPreCadastro(value.Row.Id))">Preencher </BlazorBootstrap.Button>
                     <BlazorBootstrap.Button Color="ButtonColor.Danger" title="Excluir Paciente" @onclick="@(() => ExcluirPaciente(value.Row.Id))">Excluir </BlazorBootstrap.Button>
                 </Template>
             </TableColumn>
@@ -91,7 +106,7 @@
     @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
 
 
-    <EditForm Model="@ModelPaciente" OnValidSubmit="@ShowMask">
+    <EditForm Model="@ModelPaciente" OnValidSubmit="@SalvarCadastro">
         <DataAnnotationsValidator />
         @*  <ValidationSummary />  *@
 
@@ -113,7 +128,7 @@
                         <br />
 
                         <div class="d-flex justify-content-center align-items-center">
-                            <AvatarUpload TValue="string" class="align-content-center" Width="250" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
+                            <AvatarUpload TValue="string" class="align-content-center" Width="250" Value="AvatarPreview" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
                         </div>
                         <br />
 
@@ -315,6 +330,8 @@
     String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
     String[] Estrategias = new[] {"Selecione", "Jejum intermitente","Ciclo de carboidratos","Low carb","Vegetariana", "Vegana" };
     Paciente paciente = new Paciente();
+    bool loading;
+    string AvatarPreview = "/Img/sem_foto.jpeg";
 
     List<Paciente> listaPaciente = new List<Paciente>();    
 
@@ -327,7 +344,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
+
 
     }
 
@@ -339,12 +356,18 @@
             });
         await Task.Delay(1500);
         await MaskService.Close();
-        SalvarCadastro();
+
     }
 
 
     private async void SalvarCadastro()
     {
+        await MaskService.Show(new MaskOption()
+            {
+                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+            });
+        await Task.Delay(1000);
+        await MaskService.Close();
 
         await ComponentOnClick();
 
@@ -352,9 +375,16 @@
         ModelPaciente = new();
     }
 
-    private void irPaginaPreCadastro(string nome)
-    {   
-        paciente = listaPaciente.FirstOrDefault(x => x.Nome == nome);
+    private async Task irPaginaPreCadastro(Guid id)
+    {
+
+        loading = true;
+        var f = await _fotoService.BuscarAvatarPorPacienteIdAsync(id);
+
+        ModelPaciente.Foto = f.DadosBase64;
+        AvatarPreview = ModelPaciente.Foto;
+        imagemPreview = AvatarPreview;
+        paciente = listaPaciente.FirstOrDefault(x => x.Id == id);
 
         ModelPaciente.Nome = paciente.Nome;
         ModelPaciente.Telefone = paciente.Telefone;
@@ -365,7 +395,11 @@
         ModelPaciente.CPF = paciente.CPF;
         ModelPaciente.Instagram = paciente.Instagram;
 
+        loading = false;
+
         StateHasChanged();
+
+
 
         //modelPaciente = id do paciente selecionado
         mostrarCadastro = true;
@@ -435,18 +469,33 @@
         mostrarClientes = false;
         mostrarListaPrePreenchida = false;
     }
-    public void AbrirListagem()
+    public async void AbrirListagem()
     {
         mostrarCadastro = false;
-        mostrarClientes = true;
         mostrarListaPrePreenchida = false;
+        loading = true;
+        listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
+        await Task.Delay(500);
+        loading = false;
+       
+       
+        mostrarClientes = true;
+        StateHasChanged();
     }
 
-    public void AbrirListarPre()
+    public async void AbrirListarPre()
     {
+       
         mostrarClientes = false;
         mostrarCadastro = false;
+        loading = true;
+        listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
+        await Task.Delay(500);
+        loading = false;
+        
         mostrarListaPrePreenchida = true;
+        StateHasChanged();
+       
     }
 
     private async Task ExcluirPaciente(Guid id)

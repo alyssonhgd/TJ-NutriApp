@@ -11,6 +11,7 @@
 @inject ApplicationDbContext _appdbContext
 @inject IPacienteService _pacienteService
 @inject IFotoService _fotoService
+@inject SwalService SwalService
 
 
 <PageTitle>Cadastro de Paciente</PageTitle>
@@ -18,7 +19,7 @@
 @* <Card ShowHeader="true" HeaderText="Cadastro de Paciente" Class="shadow-sm"> *@
 
 
-<EditForm Model="@modelPacientePre" OnValidSubmit="@ShowMask">
+<EditForm Model="@modelPacientePre" OnValidSubmit="@SalvarCadastro">
     <DataAnnotationsValidator />
     @*  <ValidationSummary />  *@
 
@@ -165,48 +166,64 @@
 
 
     public Task ComponentOnClick() =>
-       DialogService.Show(new DialogOption
-       {
-           Title = "Item Salvo com Sucesso!",
-           Size = Size.Medium,
-           IsCentered = true,
-           BodyTemplate = @<div class="text-center p-2">
-        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
-        <p class="mt-2">O item foi salvo com sucesso.</p>
-    </div>
-    ,
-
-        ShowCloseButton = true,
-        ShowFooter = true
-    });
-
-
-    public Task ComponentOnClickERRO() =>
            DialogService.Show(new DialogOption
            {
                Title = "Item Salvo com Sucesso!",
                Size = Size.Medium,
                IsCentered = true,
                BodyTemplate = @<div class="text-center p-2">
+        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
+        <p class="mt-2">O item foi salvo com sucesso.</p>
+    </div>
+        ,
+
+               ShowCloseButton = true,
+               ShowFooter = true
+           });
+
+
+    public Task ComponentOnClickERRO() =>
+       DialogService.Show(new DialogOption
+               {
+                   Title = "Item Salvo com Sucesso!",
+                   Size = Size.Medium,
+                   IsCentered = true,
+                   BodyTemplate = @<div class="text-center p-2">
         <i class="fa fa-check-circle text-Error" style="font-size: 2rem;"></i>
         <p class="mt-2">Algo Deu Errado! Tente Novamente.</p>
     </div>
     ,
 
-           ShowCloseButton = true,
-           ShowFooter = true
-       });
+               ShowCloseButton = true,
+               ShowFooter = true
+           });
 
 
-    private async Task ShowMask()
+
+    private async Task BotaoConfirmacaoSalvo()
     {
-        await MaskService.Show(new MaskOption()
-            {
-                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
-            });
-        await Task.Delay(1500);
-        await MaskService.Close();
+    var op = new SwalOption()
+        {
+            Category = SwalCategory.Success,
+            Title = "Salvar",
+            Content = "O Arquivo foi salvo com Sucesso!",
+            ShowClose = true
+        };
+        await SwalService.Show(op);
     }
+
+    private async Task BotaoConfirmacaoSalvoErro()
+    {
+        var op = new SwalOption()
+            {
+                Category = SwalCategory.Error,
+                Title = "Salvar",
+                Content = "Houve Algum erro, tente novamente!!",
+                ShowClose = true
+            };
+        await SwalService.Show(op);
+    }
+
 
 
     private async void SalvarCadastro()
@@ -225,9 +242,16 @@
             {
                 Id = Guid.NewGuid(),
                 DadosBase64 = modelPacientePre.Foto,
-                Avatar = true
+                Avatar = true,
+                PacienteId = paciente.Id
             };
 
+        await MaskService.Show(new MaskOption()
+            {
+                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+            });
+        await Task.Delay(1000);
+        await MaskService.Close();
 
         using (var dbContextTransaction = _appdbContext.Database.BeginTransaction())
         {
@@ -240,15 +264,15 @@
 
                 modelPacientePre = new(); // Resetar formulário
 
-                await ShowMask();         // ✅ Feedback visual depois do commit
-                await ComponentOnClick(); // ✅ Diálogo de sucesso
+
+                await BotaoConfirmacaoSalvo(); // ✅ Diálogo de sucesso
 
                 StateHasChanged();        // Atualiza o UI manualmente se necessário
             }
             catch (Exception)
             {
                 _appdbContext.Database.RollbackTransaction();
-                await ComponentOnClickERRO(); // Diálogo de erro
+                await BotaoConfirmacaoSalvoErro(); // Diálogo de erro
             }
             finally
             {

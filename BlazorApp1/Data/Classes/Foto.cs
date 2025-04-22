@@ -21,5 +21,9 @@ namespace BlazorApp1.Data.Classes
         // Data de upload (opcional)
         public DateTime? DataUpload { get; set; }
 
+        public Paciente? Paciente { get; set; } // Relacionamento com Paciente
+
+        public Guid? PacienteId { get; set; } // Chave estrangeira para Paciente
+
     }
 }
