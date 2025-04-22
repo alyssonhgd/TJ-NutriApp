@@ -2,12 +2,12 @@
 {
     public class Indicador
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string Nome { get; set; } = string.Empty;
         public string Unidade { get; set; } = string.Empty;
         public string? ValorReferencia { get; set; }
 
-        public int GrupoIndicadorId { get; set; }
+        public Guid GrupoIndicadorId { get; set; }
         public GrupoIndicador? Grupo { get; set; }
     }
 

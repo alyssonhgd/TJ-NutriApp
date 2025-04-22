@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="BlazorApp1.Data.Classes.Paciente">
-    <Position X="3" Y="1.5" Width="1.5" />
+    <Position X="4.25" Y="2.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAIAgaAAAAAAAgAAAAKAAAIAAAAAAAAAAgGAEAA=</HashCode>
+      <HashCode>AAACAAIAgaAAAAAAAgAAAAKAAA4AAAAAAAAAQgGAEAA=</HashCode>
       <FileName>Data\Classes\Paciente.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
@@ -11,31 +11,44 @@
     </ShowAsAssociation>
   </Class>
   <Class Name="BlazorApp1.Data.Classes.Plano">
-    <Position X="6" Y="1.5" Width="1.5" />
+    <Position X="8.25" Y="2" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAgAAAAAAAAAiAEQAAAAAAAAAAAAAAAAAgAAEAA=</HashCode>
       <FileName>Data\Classes\Plano.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="BlazorApp1.Data.Classes.GrupoIndicador">
-    <Position X="8.25" Y="1.5" Width="1.5" />
+  <Class Name="BlazorApp1.Data.Classes.Foto">
+    <Position X="1" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAACABAAAAAAAQQAAAAAAAAAAAAAAAAQAAEAAEA=</HashCode>
+      <FileName>Data\Classes\Foto.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Paciente" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.Exame.ExameRealizado">
+    <Position X="8.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAECAAAAABAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Data\Classes\Exame\ExameRealizado.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Paciente" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BlazorApp1.Data.Classes.Exame.GrupoIndicador">
+    <Position X="12" Y="3.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAEAAAA=</HashCode>
-      <FileName>Data\Classes\GrupoIndicador.cs</FileName>
+      <FileName>Data\Classes\Exame\GrupoIndicador.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="BlazorApp1.Data.Classes.Indicador">
-    <Position X="10" Y="1.5" Width="1.5" />
+  <Class Name="BlazorApp1.Data.Classes.Exame.Indicador">
+    <Position X="12.5" Y="6" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ABACAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
-      <FileName>Data\Classes\Indicador.cs</FileName>
-    </TypeIdentifier>
-  </Class>
-  <Class Name="BlazorApp1.Data.Classes.ResultadoIndicador">
-    <Position X="8.25" Y="4" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAgAAAAAAAAAEAAAAAQAAAAAAAAAAAAE=</HashCode>
-      <FileName>Data\Classes\ResultadoIndicador.cs</FileName>
+      <HashCode>ABACAAAAAAAAAACgAABAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>Data\Classes\Exame\Indicador.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Font Name="Segoe UI" Size="9" />

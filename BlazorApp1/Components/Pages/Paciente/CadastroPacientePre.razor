@@ -1,4 +1,6 @@
 ﻿@page "/CadastroPacientePre"
+@using BlazorApp1.Data
+@using BlazorApp1.Data.Servicos
 @using BootstrapBlazor.Components
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.Extensions.Options
@@ -6,7 +8,9 @@
 @using BlazorApp1.Data.Classes
 @inject BlazorBootstrap.ToastService ToastService
 @inject DialogService DialogService
-
+@inject ApplicationDbContext _appdbContext
+@inject IPacienteService _pacienteService
+@inject IFotoService _fotoService
 
 
 <PageTitle>Cadastro de Paciente</PageTitle>
@@ -146,9 +150,13 @@
     public ModelPacientePre? modelPacientePre = new();
     String[] Generos = new[] { "", "Masculino", "Feminino", "Trans" };
     String[] Planos = new[] { "", "Mensal", "Trimestral", "Semestral" };
+    Paciente paciente = new();
 
     private IBrowserFile? imagemSelecionada;
     private string? imagemPreview;
+    public string? FotoBase64 { get; set; }
+
+
     [Inject]
     private MaskService? MaskService { get; set; }
     private Mask? CustomMask1 { get; set; }
@@ -156,13 +164,38 @@
     private BlazorBootstrap.ConfirmDialog dialog = default!;
 
 
-    public Task ComponentOnClick() => DialogService.Show(new DialogOption()
-        {
-            Title = "",
-            Size = Size.Medium,
-            IsCentered = true,
-            BodyContext = modelPacientePre.Nome + " \n " + modelPacientePre.Endereco
-        });
+    public Task ComponentOnClick() =>
+       DialogService.Show(new DialogOption
+       {
+           Title = "Item Salvo com Sucesso!",
+           Size = Size.Medium,
+           IsCentered = true,
+           BodyTemplate = @<div class="text-center p-2">
+        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
+        <p class="mt-2">O item foi salvo com sucesso.</p>
+    </div>
+    ,
+
+        ShowCloseButton = true,
+        ShowFooter = true
+    });
+
+
+    public Task ComponentOnClickERRO() =>
+           DialogService.Show(new DialogOption
+           {
+               Title = "Item Salvo com Sucesso!",
+               Size = Size.Medium,
+               IsCentered = true,
+               BodyTemplate = @<div class="text-center p-2">
+        <i class="fa fa-check-circle text-Error" style="font-size: 2rem;"></i>
+        <p class="mt-2">Algo Deu Errado! Tente Novamente.</p>
+    </div>
+    ,
+
+           ShowCloseButton = true,
+           ShowFooter = true
+       });
 
 
     private async Task ShowMask()
@@ -173,17 +206,56 @@
             });
         await Task.Delay(1500);
         await MaskService.Close();
-        SalvarCadastro();
     }
 
 
     private async void SalvarCadastro()
     {
+        paciente.Id = Guid.NewGuid();
+        paciente.Nome = modelPacientePre.Nome;
+        paciente.Endereco = modelPacientePre.Endereco;
+        paciente.DataNascimento = modelPacientePre.DataNascimento;
+        paciente.Genero = modelPacientePre.Genero;
+        paciente.Email = modelPacientePre.Email;
+        paciente.CPF = modelPacientePre.CPF;
+        paciente.Telefone = modelPacientePre.Telefone;
+        paciente.Instagram = modelPacientePre.Instagram;
+        paciente.Avatar = modelPacientePre.Foto;
+        Foto foto = new()
+            {
+                Id = Guid.NewGuid(),
+                DadosBase64 = modelPacientePre.Foto,
+                Avatar = true
+            };
 
-        await ComponentOnClick();
 
-        // Limpar o formulário (opcional)
-        modelPacientePre = new();
+        using (var dbContextTransaction = _appdbContext.Database.BeginTransaction())
+        {
+            try
+            {
+                await _pacienteService.AdicionarPacienteAsync(paciente);
+                await _fotoService.AdicionarFotoAsync(foto);
+
+                _appdbContext.Database.CommitTransaction(); // ✅ Commit antes de feedback visual
+
+                modelPacientePre = new(); // Resetar formulário
+
+                await ShowMask();         // ✅ Feedback visual depois do commit
+                await ComponentOnClick(); // ✅ Diálogo de sucesso
+
+                StateHasChanged();        // Atualiza o UI manualmente se necessário
+            }
+            catch (Exception)
+            {
+                _appdbContext.Database.RollbackTransaction();
+                await ComponentOnClickERRO(); // Diálogo de erro
+            }
+            finally
+            {
+                _appdbContext.ChangeTracker.Clear();
+            }
+        }
+
     }
 
 
@@ -205,15 +277,17 @@
     }
     private CancellationTokenSource? ReadAvatarToken { get; set; }
     private static long MaxFileLength => 5 * 1024 * 1024;
+
     private async Task OnAvatarUpload(UploadFile file)
     {
-        // 示例代码，使用 base64 格式
         if (file != null && file.File != null)
         {
             var format = file.File.ContentType;
+
             if (CheckValidAvatarFormat(format))
             {
                 ReadAvatarToken ??= new CancellationTokenSource();
+
                 if (ReadAvatarToken.IsCancellationRequested)
                 {
                     ReadAvatarToken.Dispose();
@@ -221,19 +295,33 @@
                 }
 
                 await file.RequestBase64ImageFileAsync(format, 640, 480, MaxFileLength, ReadAvatarToken.Token);
+                // Cria o stream da imagem
+                var stream = file.File.OpenReadStream(MaxFileLength);
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms, ReadAvatarToken.Token);
+
+                var bytes = ms.ToArray();
+                var base64 = Convert.ToBase64String(bytes);
+
+                // Monta a string final para armazenar ou exibir (data URI)
+                modelPacientePre.Foto = $"data:{format};base64,{base64}";
             }
             else
             {
                 file.Code = 1;
-                file.Error = "The file format is incorrect";
+                file.Error = "Formato de arquivo inválido.";
             }
 
             if (file.Code != 0)
             {
-                //await ToastService.Error("Avatar upload", $"{file.Error} {format}");
+                // await ToastService.Error("Erro no upload", $"{file.Error} ({format})");
             }
         }
     }
+
+
+
+
 }
 
 <style>

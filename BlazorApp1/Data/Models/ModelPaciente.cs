@@ -37,6 +37,8 @@ namespace BlazorApp1.Data.Models
 
         public ModelPlano? Plano { get; set; } = new ModelPlano();
 
+        public string Foto { get; set; } = string.Empty;
+
         public ModelPaciente()
         {
             Nome = string.Empty;

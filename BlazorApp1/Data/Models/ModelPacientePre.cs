@@ -29,8 +29,8 @@ namespace BlazorApp1.Data.Models
 
         public string? Telefone { get; set; }
 
+        public string Foto { get; set; } = string.Empty;
 
-        
         public ModelPlano? Plano { get; set; } = new ModelPlano();
 
         public ModelPacientePre()
