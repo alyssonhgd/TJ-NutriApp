@@ -25,5 +25,6 @@ namespace BlazorApp1.Data.Classes
 
         public Guid? PacienteId { get; set; } // Chave estrangeira para Paciente
 
+
     }
 }

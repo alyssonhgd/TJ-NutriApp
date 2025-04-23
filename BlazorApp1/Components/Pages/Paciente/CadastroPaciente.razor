@@ -22,7 +22,7 @@
 
 <br />
 
-@if(loading == true)
+@if (loading == true)
 {
     <div class="row justify-content-center text-center mt-5">
         <div class="col-6 col-sm-4 col-md-3 col-lg-auto">
@@ -41,7 +41,7 @@
 
     <p></p>
     <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
-    IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
                 <Template Context="value">
@@ -68,7 +68,7 @@
 
     <p></p>
     <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
-    IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
                 <Template Context="value">
@@ -244,10 +244,15 @@
                             <div class="form-group row mb-3">
                                 <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-3">
-                                    <InputSelect TValue="PlanoAssinado" Value="ModelPaciente.Plano.PlanoEscolhido" ValueChanged="OnPlanoChanged" ValueExpression="() => ModelPaciente.Plano.PlanoEscolhido" Placeholder="Selecione o tempo" Class="form-select">
+                                    <InputSelect TValue="PlanoAssinado"
+                                                 Value="ModelPaciente.Plano.PlanoEscolhido"
+                                                 ValueChanged="OnPlanoChanged"
+                                                 ValueExpression="() => ModelPaciente.Plano.PlanoEscolhido"
+                                                 class="form-select">
+                                        <option value="">Selecione o tempo</option>
                                         @foreach (var escolha in Enum.GetValues<PlanoAssinado>())
                                         {
-                                            <option value="@((int)escolha)">@escolha.ToString()</option>
+                                            <option value="@escolha">@escolha.ToString()</option>
                                         }
                                     </InputSelect>
                                 </div>
@@ -265,10 +270,19 @@
 
 
                             <!-- CONDICAO FISICA-->
+
                             <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Condição Física ou Problemas Cronicos" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <BootstrapLabel Value="Condição Física ou Problemas Crônicos" class="col-md-3 col-form-label m-2">
+                                    <span class="text-danger">*</span>
+                                </BootstrapLabel>
+
                                 <div class="col-md-4">
-                                    <InputText @bind-Value="ModelPaciente.CondicaoFisica" Placeholder="Atleta, Diabetico, etc..." Class="form-control" />
+                                    <div class="d-flex align-items-center gap-2">
+                                        <InputText @bind-Value="ModelPaciente.CondicaoFisica"
+                                                   Placeholder="Atleta, Diabético, etc..."
+                                                   Class="form-control" />
+                                        <ColorPicker Value="@Value" />
+                                    </div>
                                     <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
                                 </div>
                             </div>
@@ -319,7 +333,6 @@
     bool mostrarCadastro;
     bool mostrarListaPrePreenchida;
     bool mostrarClientes;
-    public IEnumerable<Cliente> Items { get; set; } = new List<Cliente>();
     public ModelPaciente? ModelPaciente = new();
     public ModelPlano? ModelPlano = new();
     public bool formcadastroPaciente = false;
@@ -328,12 +341,12 @@
     private static IEnumerable<int> PageItemsSource => new int[] { 5, 10, 20 };
     String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Trans" };
     String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
-    String[] Estrategias = new[] {"Selecione", "Jejum intermitente","Ciclo de carboidratos","Low carb","Vegetariana", "Vegana" };
+    String[] Estrategias = new[] { "Selecione", "Jejum intermitente", "Ciclo de carboidratos", "Low carb", "Vegetariana", "Vegana" };
     Paciente paciente = new Paciente();
     bool loading;
     string AvatarPreview = "/Img/sem_foto.jpeg";
-
-    List<Paciente> listaPaciente = new List<Paciente>();    
+    private string Value { get; set; } = "#FFFFFF";
+    List<Paciente> listaPaciente = new List<Paciente>();
 
 
     [Inject]
@@ -351,9 +364,9 @@
     private async Task ShowMask()
     {
         await MaskService.Show(new MaskOption()
-            {
-                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Aguarde ....</span>"))
-            });
+                {
+                    ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Aguarde ....</span>"))
+                });
         await Task.Delay(1500);
         await MaskService.Close();
 
@@ -363,9 +376,9 @@
     private async void SalvarCadastro()
     {
         await MaskService.Show(new MaskOption()
-            {
-                ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
-            });
+                {
+                    ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+                });
         await Task.Delay(1000);
         await MaskService.Close();
 
@@ -413,33 +426,33 @@
         var options = new ConfirmDialogOptions { Size = size };
 
         var confirmation = await dialog.ShowAsync(
-            title: "Confirmar item salvo.",
-            message1: "Do you want to proceed?",
-            confirmDialogOptions: options);
+        title: "Confirmar item salvo.",
+        message1: "Do you want to proceed?",
+        confirmDialogOptions: options);
     }
 
     public Task ComponentOnClick() =>
+    DialogService.Show(new DialogOption
+            {
+                Title = "Item Salvo com Sucesso!",
+                Size = Size.Medium,
+                IsCentered = true,
+                BodyTemplate = @<div class="text-center p-2">
+        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
+        <p class="mt-2">O item foi salvo com sucesso.</p>
+    </div>,
+                ShowCloseButton = true,
+                ShowFooter = true
+            });
+
+
+    public Task ComponentOnClickExcluir() =>
         DialogService.Show(new DialogOption
         {
             Title = "Item Salvo com Sucesso!",
             Size = Size.Medium,
             IsCentered = true,
             BodyTemplate = @<div class="text-center p-2">
-        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
-        <p class="mt-2">O item foi salvo com sucesso.</p>
-    </div>,
-            ShowCloseButton = true,
-        ShowFooter = true
-    });
-
-
-    public Task ComponentOnClickExcluir() =>
-    DialogService.Show(new DialogOption
-           {
-               Title = "Item Salvo com Sucesso!",
-               Size = Size.Medium,
-               IsCentered = true,
-               BodyTemplate = @<div class="text-center p-2">
         <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
         <p class="mt-2">O item foi excluído com sucesso.</p>
     </div>,
@@ -448,12 +461,12 @@
         });
 
     public Task ComponentOnClickExcluirERRO() =>
-    DialogService.Show(new DialogOption
-    {
-        Title = "Item Salvo com Sucesso!",
-        Size = Size.Medium,
-        IsCentered = true,
-        BodyTemplate = @<div class="text-center p-2">
+        DialogService.Show(new DialogOption
+        {
+            Title = "Item Salvo com Sucesso!",
+            Size = Size.Medium,
+            IsCentered = true,
+            BodyTemplate = @<div class="text-center p-2">
         <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
         <p class="mt-2">Não foi possivel excluir o paciente, tente novamente mais tarde!</p>
     </div>
@@ -477,25 +490,25 @@
         listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
         await Task.Delay(500);
         loading = false;
-       
-       
+
+
         mostrarClientes = true;
         StateHasChanged();
     }
 
     public async void AbrirListarPre()
     {
-       
+
         mostrarClientes = false;
         mostrarCadastro = false;
         loading = true;
         listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
         await Task.Delay(500);
         loading = false;
-        
+
         mostrarListaPrePreenchida = true;
         StateHasChanged();
-       
+
     }
 
     private async Task ExcluirPaciente(Guid id)
@@ -518,7 +531,7 @@
             {
                 await ComponentOnClickExcluirERRO();
             }
-            
+
 
         }
     }
@@ -536,23 +549,13 @@
             _ => 0
         };
 
-        if (ModelPaciente.Plano.DataFinal != default)
+        if (ModelPaciente.Plano.DataInicio != default)
         {
             ModelPaciente.Plano.DataFinal = ModelPaciente.Plano.DataInicio.AddDays(dias);
-            if (dias == 30)
-            {
-                ModelPaciente.Plano.PlanoEscolhido = PlanoAssinado.Mensal;
-
-            }
-            else if (dias == 90)
-            {
-                ModelPaciente.Plano.PlanoEscolhido = PlanoAssinado.Trimestral;
-            }
-            else if (dias == 180)
-            {
-                ModelPaciente.Plano.PlanoEscolhido = PlanoAssinado.Semestral;
-            }
         }
+
+        // Força re-renderização do select
+        StateHasChanged();
 
         return Task.CompletedTask;
     }
@@ -603,16 +606,6 @@
                 //await ToastService.Error("Avatar upload", $"{file.Error} {format}");
             }
         }
-    }
-
-    public class Cliente
-    {
-        public string Nome { get; set; } = string.Empty;
-        public string Telefone { get; set; } = string.Empty;
-        public DateTime DataNascimento { get; set; }
-        public string Endereco { get; set; } = string.Empty;
-        public string Foto { get; set; } = string.Empty;
-
     }
 
 
