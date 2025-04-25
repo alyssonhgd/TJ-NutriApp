@@ -25,6 +25,31 @@
     </div>
 </div>
 
+
+
 @code {
     private bool isMobileSidebarVisible = false;
+
+    [Inject] IJSRuntime JS { get; set; }
+
+    protected int ScreenWidth;
+    protected int ScreenHeight;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var size = await JS.InvokeAsync<ScreenSize>("getScreenSize");
+            ScreenWidth = size.Width;
+            ScreenHeight = size.Height;
+
+            StateHasChanged(); // atualiza a UI
+        }
+    }
+
+    public class ScreenSize
+    {
+        public int Width { get; set; }
+        public int Height { get; set; }
+    }
 }

@@ -32,12 +32,12 @@
             <div class="row g-3 m-3">
 
                 <br />
-                <div class="col-md-4 m-3">
+                <div class="col-md-2 m-5">
 
                 </div>
                 <br />
 
-                <div class="col-md-4 m-3">
+                <div class="col-md-7 col-sm-7 col-lg-7 m-3">
                 <BlazorBootstrap.Card  HeaderText="Dados Pessoais">
 
                         <header style="background-color:#181818;text-align:center;color:aliceblue;border-radius:3px">
@@ -56,9 +56,9 @@
 
                             <p></p>
                             <!-- NOME-->
-                            <div class="form-group row mb-3">
+                        <div class="form-group col-sm-6 row mb-3">
                                 <BootstrapLabel Value="Nome" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-8">
+                                <div class="col-md-5">
                                     <InputText @bind-Value="modelPacientePre.Nome" Placeholder="Digite o nome completo" Class="form-control" />
                                     <ValidationMessage For="@(() => modelPacientePre.Nome)" />
                                 </div>
@@ -66,17 +66,17 @@
 
 
                             <!-- Endereco-->
-                            <div class="form-group row mb-3">
+                        <div class="form-group row col-sm-6 mb-3">
                                 <BootstrapLabel Value="Endereço" class="col-md-2 col-form-label m-2">  <span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-8">
+                                <div class="col-md-3">
                                     <InputText @bind-Value="modelPacientePre.Endereco" Placeholder="Rua, número, bairro, cidade" Class="form-control" />
                                     <ValidationMessage For="@(() => modelPacientePre.Endereco)" />
                                 </div>
                             </div>
 
-                            <div class="form-group row mb-3">
+                            <div class="form-group row g-0 mb-3">
                                 <!-- Data Nscimento-->
-                                <BootstrapLabel Value="Data de Nascimento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <BootstrapLabel Value="Data de Nascimento" class="col-md-2 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
                                 <div class="col-md-3">
                                     <InputDate @bind-Value="modelPacientePre.DataNascimento" Class="form-control" />
                                     <ValidationMessage For="@(() => modelPacientePre.DataNascimento)" />
@@ -84,9 +84,9 @@
                             </div>
 
                             <!-- Genero-->
-                            <div class="form-group row mb-3">
+                            <div class="form-group row mb-2">
                                 <BootstrapLabel Value=Gênero class="col-md-2 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
-                                <div class="col-md-4">
+                                <div class="col-md-7 col-lg-7">
                                     <InputSelect @bind-Value="modelPacientePre.Genero" Placeholder="Selecione o gênero" Class="form-select">
                                         @foreach (var state in Generos)
                                         {
@@ -130,6 +130,32 @@
                                 </div>
                             </div>
 
+                        <!-- PLANO SOLICITADO-->
+                        <div class="form-group row g-0 mb-3">
+                            <BootstrapLabel Value="Periodo do Plano" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-3">
+                                <InputSelect @bind-Value="modelPacientePre.Plano" Placeholder="Selecione o período" Class="form-select">
+                                    @foreach (var state in Planos)
+                                    {
+                                        <option value="@state.ToString()">@state</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        <!-- PLANO SOLICITADO-->
+                        <div class="form-group row g-0 mb-3">
+                            <BootstrapLabel Value="Horário Pretendido" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="col-md-3">
+                                <InputSelect @bind-Value="modelPacientePre.Horario_Pretendido" Placeholder="Selecione o turno" Class="form-select">
+                                    @foreach (var state in Periodo_pretendido)
+                                    {
+                                        <option value="@state.ToString()">@state</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+
 
                         </BlazorBootstrap.Card>
 
@@ -157,8 +183,10 @@
 
 
     public ModelPacientePre? modelPacientePre = new();
-    String[] Generos = new[] { "", "Masculino", "Feminino", "Outros" };
-    String[] Planos = new[] { "", "Mensal", "Trimestral", "Semestral" };
+    String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Outros" };
+    String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
+    String[] Periodo_pretendido = new[] { "Selecione", "Manhã", "Tarde", "Noite" };
+
     Paciente paciente = new();
 
     private IBrowserFile? imagemSelecionada;
@@ -246,6 +274,9 @@
         paciente.Telefone = modelPacientePre.Telefone;
         paciente.Instagram = modelPacientePre.Instagram;
         paciente.Avatar = modelPacientePre.Foto;
+        paciente.Pre_Cadastro = true;
+        paciente.Horario_Atendimento = modelPacientePre.Horario_Pretendido;
+
         Foto foto = new()
             {
                 Id = Guid.NewGuid(),

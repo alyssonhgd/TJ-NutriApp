@@ -31,7 +31,9 @@ namespace BlazorApp1.Data.Models
 
         public string Foto { get; set; } = string.Empty;
 
-        public ModelPlano? Plano { get; set; } = new ModelPlano();
+        public PlanoAssinado? Plano { get; set; } = new PlanoAssinado();
+
+        public string? Horario_Pretendido { get; set; } = string.Empty; // Período pretendido para o acompanhamento
 
         public ModelPacientePre()
         {
@@ -43,6 +45,8 @@ namespace BlazorApp1.Data.Models
             Telefone = string.Empty;
             DataNascimento = DateTime.Now;
         }
+
+
     }
 
 }

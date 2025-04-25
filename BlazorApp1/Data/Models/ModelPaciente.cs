@@ -39,6 +39,12 @@ namespace BlazorApp1.Data.Models
 
         public string Foto { get; set; } = string.Empty;
 
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Selecione uma cor para a condição fisica!")]
+        public string Cor { get; set; } = string.Empty;
+
+        public string PlanoSolicitado { get; set; } = string.Empty;
+        public string Horario_Atendimento { get; set; } = string.Empty; // Período pretendido para o acompanhamento
+
         public ModelPaciente()
         {
             Nome = string.Empty;

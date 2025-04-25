@@ -164,6 +164,10 @@ namespace BlazorApp1.Migrations
                     b.Property<string>("CondicaoFisica")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Cor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("DataFinalAcompanhamento")
                         .HasColumnType("datetime2");
 
@@ -188,6 +192,10 @@ namespace BlazorApp1.Migrations
                     b.Property<int?>("Genero")
                         .HasColumnType("int");
 
+                    b.Property<string>("Horario_Atendimento")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Instagram")
                         .HasColumnType("nvarchar(max)");
 
@@ -196,6 +204,9 @@ namespace BlazorApp1.Migrations
 
                     b.Property<Guid?>("PlanoId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Pre_Cadastro")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Telefone")
                         .HasColumnType("nvarchar(max)");
@@ -260,15 +271,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "305cceb4-b367-4861-aeeb-78c3f1039ea5",
-                            ConcurrencyStamp = "b9b66b83-c550-4dbd-b390-c0d53c223b46",
+                            Id = "2daa0ee4-0515-4b7b-ac56-366311b12c68",
+                            ConcurrencyStamp = "739e62cd-aa8b-4b77-a4d5-64a361ba1712",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "bff2446b-b3dd-4d95-b44e-ab894996e1ce",
-                            ConcurrencyStamp = "a07c38b1-e0c2-475d-a574-345fdc0d78bc",
+                            Id = "a61589de-2982-45cd-a19d-16a79f65402c",
+                            ConcurrencyStamp = "5b4ef8d0-dadd-4603-bf87-bf0ad61d7f61",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });

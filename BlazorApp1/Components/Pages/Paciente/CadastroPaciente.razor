@@ -41,7 +41,7 @@
 
     <p></p>
     <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
-           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+    IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
                 <Template Context="value">
@@ -68,7 +68,7 @@
 
     <p></p>
     <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
-           IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+    IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
                 <Template Context="value">
@@ -127,6 +127,16 @@
                         </header>
                         <br />
 
+                        @if(listaPaciente.Count > 0){
+
+                            <div class="d-flex justify-content-center align-items-center">
+                                <img src="@AvatarPreview" alt="Imagem" width="250" class="bb-avatar" />
+                            </div>
+                            <div style="justify-content:center; align-items:center; text-align:center">Imagem salva pelo Paciente.</div>
+                            <br />
+                        }
+
+
                         <div class="d-flex justify-content-center align-items-center">
                             <AvatarUpload TValue="string" class="align-content-center" Width="250" Value="AvatarPreview" Height="250" Accept="image/*" ShowProgress="true" IsSingle="true" IsCircle="true" OnChange="@OnAvatarUpload" OnDelete="@(fileName => Task.FromResult(true))"></AvatarUpload>
                         </div>
@@ -158,7 +168,7 @@
                             <div class="form-group row mb-3">
                                 <!-- Data Nscimento-->
                                 <BootstrapLabel Value="Data de Nascimento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <InputDate @bind-Value="ModelPaciente.DataNascimento" Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.DataNascimento)" />
                                 </div>
@@ -218,7 +228,7 @@
 
 
                 <!-- SEGUNDA COLUNA-->
-                <div class="col-md-5">
+                <div class="col-md-7">
 
 
                     <!-- HEADER-->
@@ -228,12 +238,12 @@
                         </header>
                         <br />
 
-                        <BlazorBootstrap.Card Class="m-3 shadow-lg">
+                        <BlazorBootstrap.Card Class="m-2 shadow-lg">
                             <p></p>
                             <!-- DATA INICIO ACOMPANHAMENTO-->
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-2">
+                            <div class="form-group row g-0 mb-2">
+                                <BootstrapLabel Value="Data de Inicio Acompanhamento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-3">
                                     <InputDate @bind-Value="ModelPaciente.Plano.DataInicio" Mask="00/00/0000" Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.Plano.DataInicio)" />
                                 </div>
@@ -241,14 +251,14 @@
 
                             <!-- TEMPO DE PLANO-->
 
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Plano Assinado" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                            <div class="form-group row g-0 mb-3">
+                                <BootstrapLabel Value="Plano Assinado" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                                 <div class="col-md-3">
                                     <InputSelect TValue="PlanoAssinado"
-                                                 Value="ModelPaciente.Plano.PlanoEscolhido"
-                                                 ValueChanged="OnPlanoChanged"
-                                                 ValueExpression="() => ModelPaciente.Plano.PlanoEscolhido"
-                                                 class="form-select">
+                                    Value="ModelPaciente.Plano.PlanoEscolhido"
+                                    ValueChanged="OnPlanoChanged"
+                                    ValueExpression="() => ModelPaciente.Plano.PlanoEscolhido"
+                                    class="form-select">
                                         <option value="">Selecione o tempo</option>
                                         @foreach (var escolha in Enum.GetValues<PlanoAssinado>())
                                         {
@@ -260,9 +270,9 @@
 
 
                             <!-- DARA FINAL ACOMPANHAMENTO-->
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
-                                <div class="col-md-2">
+                            <div class="form-group g-0 row mb-3">
+                                <BootstrapLabel Value="Data Final Acompanhamento" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span> </BootstrapLabel>
+                                <div class="col-md-3">
                                     <InputDate @bind-Value="ModelPaciente.Plano.DataFinal" Mask="00/00/0000" Class="form-control" />
                                     <ValidationMessage For="@(() => ModelPaciente.Plano.DataFinal)" />
                                 </div>
@@ -271,35 +281,25 @@
 
                             <!-- CONDICAO FISICA-->
 
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Condição Física ou Problemas Crônicos" class="col-md-3 col-form-label m-2">
+                            <div class="form-group g-0 row mb-3">
+                                <BootstrapLabel Value="Condição Física ou Problemas Crônicos" class="col-md-4 col-form-label m-2">
                                     <span class="text-danger">*</span>
                                 </BootstrapLabel>
 
-                                <div class="col-md-4">
-                                    <div class="d-flex align-items-center gap-2">
+
+                                <div class="col-md-7">
+                                    <div class="d-flex align-items-center gap-1">
                                         <InputText @bind-Value="ModelPaciente.CondicaoFisica"
-                                                   Placeholder="Atleta, Diabético, etc..."
-                                                   Class="form-control" />
-                                        <ColorPicker Value="@Value" />
+                                        Placeholder="Atleta, Diabético, etc..."
+                                        Class="form-control" />
+                                        <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
+                                        <ColorPicker @bind-Value="ModelPaciente.Cor"/>
+                                        <ValidationMessage For="@(() => ModelPaciente.Cor)" />
                                     </div>
-                                    <ValidationMessage For="@(() => ModelPaciente.CondicaoFisica)" />
+
                                 </div>
                             </div>
-
-
-                            <!-- ESTRATEGIA UTILIZADA-->
-                            <div class="form-group row mb-3">
-                                <BootstrapLabel Value="Estratégia Utilizada" class="col-md-3 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
-                                <div class="col-md-3">
-                                    <InputSelect @bind-Value="ModelPaciente.Estrategia" Placeholder="Selecione a Estratégia" Class="form-select">
-                                        @foreach (var state in Estrategias)
-                                        {
-                                            <option value="@state.ToString()">@state</option>
-                                        }
-                                    </InputSelect>
-                                </div>
-                            </div>
+   
 
 
                         </BlazorBootstrap.Card>
@@ -339,7 +339,7 @@
     public PlanoAssinado Plano { get; set; }
     private BlazorBootstrap.ConfirmDialog dialog = default!;
     private static IEnumerable<int> PageItemsSource => new int[] { 5, 10, 20 };
-    String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Trans" };
+    String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Outros" };
     String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
     String[] Estrategias = new[] { "Selecione", "Jejum intermitente", "Ciclo de carboidratos", "Low carb", "Vegetariana", "Vegana" };
     Paciente paciente = new Paciente();
@@ -458,7 +458,8 @@
     </div>,
             ShowCloseButton = true,
             ShowFooter = true
-        });
+        }
+        );
 
     public Task ComponentOnClickExcluirERRO() =>
         DialogService.Show(new DialogOption
@@ -487,8 +488,9 @@
         mostrarCadastro = false;
         mostrarListaPrePreenchida = false;
         loading = true;
-        listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
-        await Task.Delay(500);
+        var lista = await _pacienteService.BuscarTodosPacientesAsync();
+        listaPaciente = lista.Where(x => x.Pre_Cadastro == false).ToList();
+        await Task.Delay(100);
         loading = false;
 
 
@@ -502,8 +504,9 @@
         mostrarClientes = false;
         mostrarCadastro = false;
         loading = true;
-        listaPaciente = await _pacienteService.BuscarTodosPacientesAsync();
-        await Task.Delay(500);
+        var lista = await _pacienteService.BuscarTodosPacientesAsync();
+        listaPaciente = lista.Where(x => x.Pre_Cadastro == true).ToList();
+        await Task.Delay(100);
         loading = false;
 
         mostrarListaPrePreenchida = true;
@@ -526,6 +529,8 @@
                 StateHasChanged();
 
                 await ComponentOnClickExcluir();
+                await Task.Delay(2000);
+                AbrirListarPre();
             }
             catch (Exception ex)
             {
