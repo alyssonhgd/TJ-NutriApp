@@ -29,6 +29,7 @@ builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 builder.Services.AddScoped<IPacienteService, ServicoPaciente>();
 builder.Services.AddScoped<IFotoService, FotoService>();
+builder.Services.AddScoped<IPlanoService, PlanoService>();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 

@@ -43,6 +43,7 @@ namespace BlazorApp1.Data.Models
         public string Cor { get; set; } = string.Empty;
 
         public string PlanoSolicitado { get; set; } = string.Empty;
+
         public string Horario_Atendimento { get; set; } = string.Empty; // Período pretendido para o acompanhamento
 
         public ModelPaciente()

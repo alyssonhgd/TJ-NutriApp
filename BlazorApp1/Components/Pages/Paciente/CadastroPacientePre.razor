@@ -134,7 +134,7 @@
                         <div class="form-group row g-0 mb-3">
                             <BootstrapLabel Value="Periodo do Plano" class="col-md-4 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
                             <div class="col-md-3">
-                                <InputSelect @bind-Value="modelPacientePre.Plano" Placeholder="Selecione o período" Class="form-select">
+                                <InputSelect @bind-Value="PlanoSelecionado" Placeholder="Selecione o período" Class="form-select">
                                     @foreach (var state in Planos)
                                     {
                                         <option value="@state.ToString()">@state</option>
@@ -186,6 +186,7 @@
     String[] Generos = new[] { "Selecione", "Masculino", "Feminino", "Outros" };
     String[] Planos = new[] { "Selecione", "Mensal", "Trimestral", "Semestral" };
     String[] Periodo_pretendido = new[] { "Selecione", "Manhã", "Tarde", "Noite" };
+    string PlanoSelecionado = string.Empty;
 
     Paciente paciente = new();
 
@@ -276,6 +277,13 @@
         paciente.Avatar = modelPacientePre.Foto;
         paciente.Pre_Cadastro = true;
         paciente.Horario_Atendimento = modelPacientePre.Horario_Pretendido;
+        
+        Plano plano = new()
+            {
+                Id = Guid.NewGuid(),
+                TipoPlano = PlanoSelecionado,
+            };
+         paciente.Plano = plano;
 
         Foto foto = new()
             {
@@ -296,6 +304,7 @@
         {
             try
             {
+                await _appdbContext.AddAsync(plano);
                 await _pacienteService.AdicionarPacienteAsync(paciente);
                 await _fotoService.AdicionarFotoAsync(foto);
 

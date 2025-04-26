@@ -29,7 +29,10 @@ namespace BlazorApp1.Data.Servicos
         public async Task<Paciente> AtualizarPacienteAsync(Paciente paciente)
         {
             var pacienteExistente = await _context.Pacientes
-                .FirstOrDefaultAsync(p => p.Id == paciente.Id);
+    .AsNoTracking()
+    .IgnoreQueryFilters() // caso tenha filtros globais
+    .Select(p => new { p.Id }) // força ignorar os includes automáticos
+    .FirstOrDefaultAsync(p => p.Id == paciente.Id);
 
             if (pacienteExistente == null)
             {

@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Data\ApplicationDbContextFactory.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Blazor.Bootstrap" Version="3.3.1" />
     <PackageReference Include="BootstrapBlazor" Version="9.5.5" />
     <PackageReference Include="BootstrapBlazor.BootstrapIcon" Version="9.0.2" />

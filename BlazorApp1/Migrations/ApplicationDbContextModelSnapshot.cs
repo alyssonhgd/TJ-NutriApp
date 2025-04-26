@@ -4,7 +4,6 @@ using BlazorApp1.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -12,11 +11,9 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlazorApp1.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250424232458_05")]
-    partial class _05
+    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -195,6 +192,10 @@ namespace BlazorApp1.Migrations
                     b.Property<int?>("Genero")
                         .HasColumnType("int");
 
+                    b.Property<string>("Horario_Atendimento")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Instagram")
                         .HasColumnType("nvarchar(max)");
 
@@ -238,8 +239,9 @@ namespace BlazorApp1.Migrations
                     b.Property<int>("PrazoRestante")
                         .HasColumnType("int");
 
-                    b.Property<int>("TipoPlano")
-                        .HasColumnType("int");
+                    b.Property<string>("TipoPlano")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("Vencido")
                         .HasColumnType("bit");
@@ -270,15 +272,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "2cee0663-134a-4a7d-a7c0-32fb4577d718",
-                            ConcurrencyStamp = "e9f1bd13-f47a-4795-b33f-076b5ec0f631",
+                            Id = "4c2589ba-b868-406d-8b0f-dacc90021e98",
+                            ConcurrencyStamp = "918428f7-1d37-4cfe-8962-51311e585a21",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "eba5fa0a-0ccc-4244-9b6e-86fee7e0d78f",
-                            ConcurrencyStamp = "97176e78-5d94-4b3b-9f9d-a5f4de913593",
+                            Id = "ca50d677-965e-440f-aae3-f793e88a3d69",
+                            ConcurrencyStamp = "859c6dbc-0749-4f4c-bd1d-afa448350141",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });

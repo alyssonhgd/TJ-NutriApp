@@ -33,6 +33,8 @@ namespace BlazorApp1.Data.Models
 
         public PlanoAssinado? Plano { get; set; } = new PlanoAssinado();
 
+
+
         public string? Horario_Pretendido { get; set; } = string.Empty; // Período pretendido para o acompanhamento
 
         public ModelPacientePre()

@@ -11,9 +11,10 @@ namespace BlazorApp1.Data
 
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-        : base(options)
+     : base(options)
         {
         }
+
 
 
         public DbSet<Paciente> Pacientes { get; set; } = null!;

@@ -29,7 +29,7 @@ namespace BlazorApp1.Data.Classes
         public string? CondicaoFisica { get; set; }
         public string? Estrategia { get; set; }
         public Plano? Plano { get; set; }
-        public Guid? PlanoId { get; set; } // FK para associar com outro objeto, ex: UsuarioId (opcional)
+        public Guid PlanoId { get; set; } // FK para associar com outro objeto, ex: UsuarioId (opcional)
         public List<ResultadoIndicador> ResultadoIndicadores { get; set; } = [];
     }
 }

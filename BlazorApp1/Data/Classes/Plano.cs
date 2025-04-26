@@ -9,7 +9,7 @@ namespace BlazorApp1.Data.Classes
         public Guid Id { get; set; }
         public DateTime DataInicio { get; set; }
         public DateTime DataFinal { get; set; }
-        public PlanoAssinado TipoPlano { get; set; }
+        public String TipoPlano { get; set; }
         public int PrazoRestante { get; set; }
         public bool Ativo { get; set; }
         public bool Cancelado { get; set; }
