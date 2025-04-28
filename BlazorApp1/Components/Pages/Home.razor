@@ -1,4 +1,4 @@
-﻿@page "/"
+﻿@page "/Home"
 @using Layout
 @using BlazorBootstrap
 @using BootstrapBlazor.Components
@@ -13,7 +13,8 @@
 @inject IPacienteService pacienteService
 @inject IPlanoService planoService
 
-
+<AuthorizeView>
+    <Authorized>
 <h4></h4>
 <div class="row gx-3 gy-3 mb-4">
     <div class="col-12 col-md-4">
@@ -115,8 +116,10 @@
     </div>
 </div>
 
-@code {
+    </Authorized>
+</AuthorizeView>
 
+@code {
 
     private class CheckInStats
     {

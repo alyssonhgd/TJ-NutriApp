@@ -6,7 +6,7 @@ using System.Reflection.Emit;
 
 namespace BlazorApp1.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityRole, string>
     {
 
 

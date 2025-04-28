@@ -1,31 +1,43 @@
 ﻿@inherits LayoutComponentBase
+@using BlazorApp1.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@using BootstrapBlazor.Components;
 
-<PageTitle>TJ Nutricionista</PageTitle>
 
-<div class="d-flex">
-    <BlazorApp1.Components.Layout.Sidebar IsMobileVisible="@isMobileSidebarVisible"
-             IsMobileVisibleChanged="@(value => isMobileSidebarVisible = value)" />
+<AuthorizeView>
+    <Authorized>
+        <PageTitle>TJ Nutricionista</PageTitle>
 
-    <div class="flex-grow-1">
-        <!-- Botão de abrir menu mobile -->
-        <div class="d-md-none p-2" style="background-color:#1E1E2F; display: flex; justify-content: space-between; align-items: center;">
-            <button class="btn btn-outline-light" @onclick="() => isMobileSidebarVisible = true">
-                <i class="bi bi-list fs-4"></i>
-            </button>
+        <div class="d-flex">
+            <BlazorApp1.Components.Layout.Sidebar IsMobileVisible="@isMobileSidebarVisible"
+                                                  IsMobileVisibleChanged="@(value => isMobileSidebarVisible = value)" />
 
-            <img height="65" src="img/logo.png" alt="Logo" />
+            <div class="flex-grow-1">
+                <!-- Botão de abrir menu mobile -->
+                <div class="d-md-none p-2" style="background-color:#1E1E2F; display: flex; justify-content: space-between; align-items: center;">
+                    <button class="btn btn-outline-light" @onclick="() => isMobileSidebarVisible = true">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+
+                    <img height="65" src="img/logo.png" alt="Logo" />
+                </div>
+
+                <div class="flex-grow-1">
+                    <Header />
+                    <div class="p-3">
+                        @Body
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <div class="flex-grow-1">
-            <Header />
-        <div class="p-3">
-            @Body
-        </div>
-        </div>
-    </div>
-</div>
-
-
+    </Authorized>
+    <NotAuthorized>
+        VOCE NÂO TEM PERMISSAO PARA ACESSAR ESSA ÁREA, FAÇA LOGIN!
+        <b><a href="/account/register">CLIQUE AQUI E FAÇA Log in</a></b>
+    </NotAuthorized>
+</AuthorizeView>
 
 @code {
     private bool isMobileSidebarVisible = false;

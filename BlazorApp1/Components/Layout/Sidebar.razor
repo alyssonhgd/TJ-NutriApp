@@ -66,7 +66,7 @@ else
     private Task CloseMobile() => IsMobileVisibleChanged.InvokeAsync(false);
 
     private RenderFragment MenuLinks() => @<div>
-        @MenuLink("/", "bi bi-house-door", "Home", "Home")
+        @MenuLink("/Home", "bi bi-house-door", "Home", "Home")
         @MenuLink("/cadastropaciente", "bi bi-person-plus", "Clientes", "Cadastro de Paciente")
         @MenuLink("/acompanhamento", "bi bi-clipboard-check", "Acompanhamento", "Acompanhamento")
     </div>;
