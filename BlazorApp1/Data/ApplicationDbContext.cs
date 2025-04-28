@@ -45,6 +45,13 @@ namespace BlazorApp1.Data
         .HasOne(p => p.Foto)
         .WithOne(f => f.Paciente)
         .HasForeignKey<Foto>(f => f.PacienteId);
+
+
+            builder.Entity<Foto>()
+        .HasOne(f => f.Paciente)
+        .WithOne(p => p.Foto)
+        .HasForeignKey<Foto>(f => f.PacienteId)
+        .OnDelete(DeleteBehavior.SetNull);
         }
 
     }

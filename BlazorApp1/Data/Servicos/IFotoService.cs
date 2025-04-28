@@ -11,5 +11,7 @@ namespace BlazorApp1.Data.Servicos
         Task<bool> ExcluirFotoAsync(Guid id);
 
         Task<Foto?> BuscarAvatarPorPacienteIdAsync(Guid pacienteId);
+
+        Task<Foto> AtualizarFotoAvatarAsync(Foto foto, Guid Id);
     }
 }

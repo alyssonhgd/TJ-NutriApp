@@ -202,7 +202,7 @@ namespace BlazorApp1.Migrations
                     b.Property<string>("Nome")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("PlanoId")
+                    b.Property<Guid>("PlanoId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("Pre_Cadastro")
@@ -272,15 +272,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "4c2589ba-b868-406d-8b0f-dacc90021e98",
-                            ConcurrencyStamp = "918428f7-1d37-4cfe-8962-51311e585a21",
+                            Id = "542c942a-f0cd-4983-8c23-09939b57ada9",
+                            ConcurrencyStamp = "78a23ca9-a730-4605-9cfb-ea63ebcf6dfa",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "ca50d677-965e-440f-aae3-f793e88a3d69",
-                            ConcurrencyStamp = "859c6dbc-0749-4f4c-bd1d-afa448350141",
+                            Id = "3609674e-b3f7-47ca-afee-7b4f31de3ded",
+                            ConcurrencyStamp = "68d79749-e51d-48d6-b717-516ceb0db077",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });
@@ -335,7 +335,8 @@ namespace BlazorApp1.Migrations
                 {
                     b.HasOne("BlazorApp1.Data.Classes.Paciente", "Paciente")
                         .WithOne("Foto")
-                        .HasForeignKey("BlazorApp1.Data.Classes.Foto", "PacienteId");
+                        .HasForeignKey("BlazorApp1.Data.Classes.Foto", "PacienteId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Paciente");
                 });
@@ -344,7 +345,9 @@ namespace BlazorApp1.Migrations
                 {
                     b.HasOne("BlazorApp1.Data.Classes.Plano", "Plano")
                         .WithMany()
-                        .HasForeignKey("PlanoId");
+                        .HasForeignKey("PlanoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Plano");
                 });

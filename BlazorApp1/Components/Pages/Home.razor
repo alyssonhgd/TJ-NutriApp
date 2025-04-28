@@ -2,11 +2,16 @@
 @using Layout
 @using BlazorBootstrap
 @using BootstrapBlazor.Components
+@using BlazorApp1.Data.Servicos
+@using BlazorApp1.Data.Classes
+@using BlazorApp1.Data
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.Extensions.Options
 @inherits LayoutComponentBase
 @layout MainLayout
 @inject NavigationManager NavManager
+@inject IPacienteService pacienteService
+@inject IPlanoService planoService
 
 
 <h4></h4>
@@ -111,6 +116,8 @@
 </div>
 
 @code {
+
+
     private class CheckInStats
     {
         public string Mes { get; set; } = "";
@@ -121,6 +128,7 @@
     protected override void OnInitialized()
     {
         // Acessando a injeção corretamente
+
         var url = NavManager.Uri;
         System.Console.WriteLine(url);
     }

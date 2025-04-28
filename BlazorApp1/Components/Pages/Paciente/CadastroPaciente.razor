@@ -41,8 +41,9 @@
 {
 
     <p></p>
-    <Table TItem="Paciente" IsPagination="true" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
+    <Table TItem="Paciente" IsPagination="true" HeaderStyle="TableHeaderStyle.Dark"  PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
     IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
+
         <TableColumns>
             <TableColumn @bind-Field="@context.Avatar" Width="20">
                 <Template Context="value">
@@ -57,7 +58,14 @@
 
             </TableColumn>
             <TableColumn @bind-Field="context.Nome" />
-            <TableColumn @bind-Field="context.CondicaoFisica" />
+            <TableColumn @bind-Field="context.Estrategia" />
+            <TableColumn @bind-Field="context.CondicaoFisica">
+                <Template Context="value">
+                    <div style="background-color:@value.Row.Cor;border-radius:5px; padding: 5px 15px;">
+                        @value.Row.CondicaoFisica
+                    </div>
+                </Template>
+            </TableColumn>
         </TableColumns>
 
 
@@ -128,7 +136,7 @@
                         </header>
                         <br />
 
-                        @if (listaPaciente.Count > 0)
+                        @if (mostrarfoto == true)
                         {
 
                             <div class="d-flex justify-content-center align-items-center">
@@ -303,6 +311,20 @@
                             </div>
 
 
+                            <!-- estrategia-->
+                            <div class="form-group g-0 row mb-3">
+                                <BootstrapLabel Value=Estratégia class="col-md-4 col-form-label m-2"><span class="text-danger">*</span></BootstrapLabel>
+                                <div class="col-md-3">
+                                    <InputSelect @bind-Value="ModelPaciente.Estrategia" Placeholder="Selecione a Estrategia" Class="form-select">
+                                        @foreach (var state in Estrategias)
+                                        {
+                                            <option value="@state.ToString()">@state</option>
+                                        }
+                                    </InputSelect>
+                                </div>
+                            </div>
+
+
 
                         </BlazorBootstrap.Card>
                         <p></p>
@@ -346,10 +368,10 @@
     String[] Estrategias = new[] { "Selecione", "Jejum intermitente", "Ciclo de carboidratos", "Low carb", "Vegetariana", "Vegana" };
     Paciente paciente = new Paciente();
     bool loading;
-    string AvatarPreview = "/Img/sem_foto.jpeg";
+    string AvatarPreview = "";
     private string Value { get; set; } = "#FFFFFF";
     List<Paciente> listaPaciente = new List<Paciente>();
-
+    bool mostrarfoto;
 
     [Inject]
     private MaskService? MaskService { get; set; }
@@ -380,7 +402,6 @@
         //Cadastra - atualiza/ Paciente pré preenchido
         if (paciente.Pre_Cadastro == true)
         {
-            paciente.Id = Guid.NewGuid();
             paciente.Nome = ModelPaciente.Nome;
             paciente.Endereco = ModelPaciente.Endereco;
             paciente.DataNascimento = ModelPaciente.DataNascimento;
@@ -390,7 +411,9 @@
             paciente.Telefone = ModelPaciente.Telefone;
             paciente.Instagram = ModelPaciente.Instagram;
             paciente.Estrategia = ModelPaciente.Estrategia;
-
+            paciente.DataInicioAcompanhamento = ModelPaciente.Plano.DataInicio;
+            paciente.DataFinalAcompanhamento = ModelPaciente.Plano.DataFinal;
+            paciente.Estrategia = ModelPaciente.Estrategia;
 
             //atualiza Foto do avatar
             if (ModelPaciente.Foto != null)
@@ -414,7 +437,6 @@
 
             Foto foto = new()
                     {
-                        Id = Guid.NewGuid(),
                         DadosBase64 = ModelPaciente.Foto,
                         Avatar = true,
                         PacienteId = paciente.Id
@@ -431,12 +453,12 @@
             {
                 try
                 {
-                    // await _appdbContext(plano);
-                    await _pacienteService.AtualizarPacienteAsync(paciente);
+
+                    await _pacienteService.AtualizarPacienteAsync(paciente, Guid.Parse(paciente.Id.ToString()));
 
                     if (ModelPaciente.Foto != null)
                     {
-                        await _fotoService.AtualizarFotoAsync(foto);
+                        await _fotoService.AtualizarFotoAvatarAsync(foto,paciente.Id);
                     }
                     else
                     {
@@ -512,7 +534,7 @@
     {
         loading = true;
         var f = await _fotoService.BuscarAvatarPorPacienteIdAsync(id);
-
+        mostrarfoto = true;
         AvatarPreview = f.DadosBase64;
         ModelPaciente.Foto = f.DadosBase64;
         paciente = listaPaciente.FirstOrDefault(x => x.Id == id);
@@ -600,6 +622,9 @@
 
     public void AbrirCadastro()
     {
+        ModelPaciente = new();
+        mostrarfoto = false;
+        AvatarPreview = "";
         mostrarCadastro = true;
         mostrarClientes = false;
         mostrarListaPrePreenchida = false;
@@ -632,6 +657,7 @@
 
         mostrarListaPrePreenchida = true;
         StateHasChanged();
+
 
     }
 

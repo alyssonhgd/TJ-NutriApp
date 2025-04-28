@@ -1,11 +1,21 @@
 ﻿using BlazorApp1.Data.Classes;
+using BootstrapBlazor.Components;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 
 namespace BlazorApp1.Data.Servicos
 {
-    public class ServicoPaciente(ApplicationDbContext context) : IPacienteService
+    public class ServicoPaciente : IPacienteService
     {
-        private readonly ApplicationDbContext _context = context;
+
+        private readonly ApplicationDbContext _context;
+
+        public ServicoPaciente? servicoPaciente;
+
+        public ServicoPaciente(ApplicationDbContext context)
+        {
+            _context = context;
+        }
 
         // Adicionar um novo paciente
         public async Task<Paciente> AdicionarPacienteAsync(Paciente paciente)
@@ -26,19 +36,23 @@ namespace BlazorApp1.Data.Servicos
         }
 
         // Atualizar um paciente existente
-        public async Task<Paciente> AtualizarPacienteAsync(Paciente paciente)
+        public async Task<Paciente> AtualizarPacienteAsync(Paciente paciente, Guid Id)
         {
-            var pacienteExistente = await _context.Pacientes
-    .AsNoTracking()
-    .IgnoreQueryFilters() // caso tenha filtros globais
-    .Select(p => new { p.Id }) // força ignorar os includes automáticos
-    .FirstOrDefaultAsync(p => p.Id == paciente.Id);
+            System.Console.WriteLine("Antes da busca");
+
+            Paciente pacienteExistente = await _context.Pacientes.FirstOrDefaultAsync(a => a.Id == Id);
+
+            System.Console.WriteLine($"Paciente encontrado: {(pacienteExistente != null ? "Sim" : "Não")}");
+
+            // Buscar paciente, garantindo que ele foi carregado do contexto
+
 
             if (pacienteExistente == null)
             {
                 throw new KeyNotFoundException("Paciente não encontrado.");
             }
 
+            // Atualizar os campos do paciente
             pacienteExistente.Nome = paciente.Nome;
             pacienteExistente.Endereco = paciente.Endereco;
             pacienteExistente.DataNascimento = paciente.DataNascimento;
@@ -80,9 +94,7 @@ namespace BlazorApp1.Data.Servicos
         // Buscar um paciente por Id
         public async Task<Paciente?> BuscarPacientePorIdAsync(Guid pacienteId)
         {
-            return await _context.Pacientes
-                .Include(p => p.Foto) // Caso precise de informações relacionadas
-                .FirstOrDefaultAsync(p => p.Id == pacienteId);
+            return await _context.Pacientes.FirstOrDefaultAsync(p => p.Id == pacienteId);
         }
 
         // Buscar todos os pacientes
@@ -90,6 +102,7 @@ namespace BlazorApp1.Data.Servicos
         {
             return await _context.Pacientes
                 .Include(p => p.Foto) // Caso precise de informações relacionadas
+                .Include(p => p.Plano) // Caso precise de informações relacionadas
                 .ToListAsync();
         }
 

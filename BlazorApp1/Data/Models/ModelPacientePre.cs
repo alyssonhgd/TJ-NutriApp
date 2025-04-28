@@ -17,6 +17,7 @@ namespace BlazorApp1.Data.Models
         public Genero? Genero { get; set; }
 
 
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite um email.")]
         [RegularExpression(@"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$", ErrorMessage = "E-mail inválido.")]
         public string? Email { get; set; }
 
@@ -27,14 +28,16 @@ namespace BlazorApp1.Data.Models
 
         public string? Instagram { get; set; }
 
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Digite um telefone celular.")]
         public string? Telefone { get; set; }
 
         public string Foto { get; set; } = string.Empty;
 
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Escolha um Plano.")]
         public PlanoAssinado? Plano { get; set; } = new PlanoAssinado();
 
 
-
+        [Required(AllowEmptyStrings = false, ErrorMessage = "Defina um Horario Pretendido.")]
         public string? Horario_Pretendido { get; set; } = string.Empty; // Período pretendido para o acompanhamento
 
         public ModelPacientePre()

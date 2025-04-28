@@ -50,6 +50,25 @@ namespace BlazorApp1.Data.Servicos
             return existente;
         }
 
+
+
+        public async Task<Foto> AtualizarFotoAvatarAsync(Foto foto, Guid Id)
+        {
+            var existente = await _context.Fotos.FirstOrDefaultAsync(f => f.PacienteId == Id);
+
+            if (existente == null)
+                throw new KeyNotFoundException("Foto não encontrada.");
+
+            existente.Nome = foto.Nome;
+            existente.Avatar = foto.Avatar;
+            existente.ContentType = foto.ContentType;
+            existente.DadosBase64 = foto.DadosBase64;
+            existente.DataUpload = foto.DataUpload ?? DateTime.UtcNow;
+
+            await _context.SaveChangesAsync();
+            return existente;
+        }
+
         public async Task<bool> ExcluirFotoAsync(Guid id)
         {
             var existente = await _context.Fotos.FindAsync(id);
