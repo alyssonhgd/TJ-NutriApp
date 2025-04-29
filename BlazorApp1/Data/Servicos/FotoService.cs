@@ -14,9 +14,7 @@ namespace BlazorApp1.Data.Servicos
 
         public async Task<Foto> AdicionarFotoAsync(Foto foto)
         {
-            foto.Id = Guid.NewGuid();
             foto.DataUpload ??= DateTime.UtcNow;
-
             _context.Fotos.Add(foto);
             await _context.SaveChangesAsync();
 

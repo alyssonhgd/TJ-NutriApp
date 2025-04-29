@@ -13,6 +13,7 @@
 @inject IPacienteService pacienteService
 @inject IPlanoService planoService
 
+
 <AuthorizeView>
     <Authorized>
 <h4></h4>
@@ -121,6 +122,8 @@
 
 @code {
 
+
+    
     private class CheckInStats
     {
         public string Mes { get; set; } = "";
@@ -151,6 +154,7 @@
     }
 
     @code {
+        
         private int ClientesAtivos = 4;
         private int ClientesInativos = 0;
         private int ClientesPausados = 0;

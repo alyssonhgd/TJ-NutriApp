@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlazorApp1.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250428144308_appuserRole")]
-    partial class appuserRole
+    [Migration("20250428222037_01")]
+    partial class _01
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -348,15 +348,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "e2cf2673-a3e9-4a68-9fd7-278346d70af5",
-                            ConcurrencyStamp = "6a89fd96-03ed-4be1-b34b-d11bf4870b4b",
+                            Id = "691f013d-09d3-4027-bef2-50baf628c079",
+                            ConcurrencyStamp = "06ba5df6-d4aa-4379-9858-6eddbdf5c268",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "38d881e9-3f02-4850-8a04-2c69ab59e6df",
-                            ConcurrencyStamp = "07311762-612b-48ee-9ce1-1801417b9ab5",
+                            Id = "0089f42d-18fb-478d-8e8f-16aa3ff319a7",
+                            ConcurrencyStamp = "7bf073ec-6d1e-4f7f-9217-7ace0eaab8a7",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });

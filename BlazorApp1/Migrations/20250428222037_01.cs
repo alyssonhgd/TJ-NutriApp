@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BlazorApp1.Migrations
 {
     /// <inheritdoc />
-    public partial class appuserRole : Migration
+    public partial class _01 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -324,8 +324,8 @@ namespace BlazorApp1.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "38d881e9-3f02-4850-8a04-2c69ab59e6df", "07311762-612b-48ee-9ce1-1801417b9ab5", "Admin", "ADMIN" },
-                    { "e2cf2673-a3e9-4a68-9fd7-278346d70af5", "6a89fd96-03ed-4be1-b34b-d11bf4870b4b", "Paciente", "PACIENTE" }
+                    { "0089f42d-18fb-478d-8e8f-16aa3ff319a7", "7bf073ec-6d1e-4f7f-9217-7ace0eaab8a7", "Admin", "ADMIN" },
+                    { "691f013d-09d3-4027-bef2-50baf628c079", "06ba5df6-d4aa-4379-9858-6eddbdf5c268", "Paciente", "PACIENTE" }
                 });
 
             migrationBuilder.CreateIndex(

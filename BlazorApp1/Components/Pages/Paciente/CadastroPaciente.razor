@@ -41,7 +41,7 @@
 {
 
     <p></p>
-    <Table TItem="Paciente" IsPagination="true" HeaderStyle="TableHeaderStyle.Dark"  PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
+    <Table TItem="Paciente" IsPagination="true" HeaderStyle="TableHeaderStyle.Dark" PageItemsSource="@PageItemsSource" ShowLoading="true" RenderMode="TableRenderMode.Table"
     IsStriped="true" IsBordered="true" OnQueryAsync="OnQueryAsync">
 
         <TableColumns>
@@ -64,6 +64,12 @@
                     <div style="background-color:@value.Row.Cor;border-radius:5px; padding: 5px 15px;">
                         @value.Row.CondicaoFisica
                     </div>
+                </Template>
+            </TableColumn>
+
+            <TableColumn @bind-Field="context.Telefone" Text="Ação">
+                <Template Context="value">
+                    <BlazorBootstrap.Button Color="ButtonColor.Danger" title="Excluir Paciente" @onclick="@(() => ExcluirPaciente(value.Row.Id))">Excluir </BlazorBootstrap.Button>
                 </Template>
             </TableColumn>
         </TableColumns>
@@ -458,7 +464,7 @@
 
                     if (ModelPaciente.Foto != null)
                     {
-                        await _fotoService.AtualizarFotoAvatarAsync(foto,paciente.Id);
+                        await _fotoService.AtualizarFotoAvatarAsync(foto, paciente.Id);
                     }
                     else
                     {
@@ -488,6 +494,101 @@
         }
         else
         {
+            paciente.Nome = ModelPaciente.Nome;
+            paciente.Endereco = ModelPaciente.Endereco;
+            paciente.DataNascimento = ModelPaciente.DataNascimento;
+            paciente.Genero = ModelPaciente.Genero;
+            paciente.Email = ModelPaciente.Email;
+            paciente.CPF = ModelPaciente.CPF;
+            paciente.Telefone = ModelPaciente.Telefone;
+            paciente.Instagram = ModelPaciente.Instagram;
+            paciente.Estrategia = ModelPaciente.Estrategia;
+            paciente.DataInicioAcompanhamento = ModelPaciente.Plano.DataInicio;
+            paciente.DataFinalAcompanhamento = ModelPaciente.Plano.DataFinal;
+            paciente.Estrategia = ModelPaciente.Estrategia;
+            paciente.Avatar = ModelPaciente.Foto;
+
+
+            //foto
+            paciente.Avatar = ModelPaciente.Foto;
+
+            //plano
+            paciente.Horario_Atendimento = ModelPaciente.Horario_Atendimento;
+            paciente.CondicaoFisica = ModelPaciente.CondicaoFisica;
+            paciente.Pre_Cadastro = false;
+            paciente.Cor = ModelPaciente.Cor;
+
+
+
+            //parte para salvar o plano
+            Plano plano = new()
+                    {
+                        TipoPlano = ModelPaciente.PlanoSolicitado.ToString(),
+                        DataInicio = ModelPaciente.Plano.DataInicio,
+                        DataFinal = ModelPaciente.Plano.DataFinal
+                    };
+
+
+            paciente.Plano = plano;
+
+
+
+            //Foto
+
+            Foto foto = new()
+                    {
+                        DadosBase64 = ModelPaciente.Foto,
+                        Avatar = true,
+                        Paciente = paciente
+                    };
+
+            paciente.Foto = foto;
+
+
+
+            await MaskService.Show(new MaskOption()
+                    {
+                        ChildContent = builder => builder.AddContent(0, new MarkupString("<i class=\"text-white fa-solid fa-3x fa-spinner fa-spin-pulse\"></i><span class=\"ms-3 fs-2 text-white\">Salvando ....</span>"))
+                    });
+            await Task.Delay(1000);
+            await MaskService.Close();
+
+            using (var dbContextTransaction = _appdbContext.Database.BeginTransaction())
+            {
+                try
+                {
+                    await _planoService.AdicionarPlanoAsync(plano);
+                    await _pacienteService.AdicionarPacienteAsync(paciente);
+
+                    if (ModelPaciente.Foto != null)
+                    {
+                        await _fotoService.AtualizarFotoAvatarAsync(foto, paciente.Id);
+                    }
+                    else
+                    {
+                        await _fotoService.AdicionarFotoAsync(foto);
+                    }
+
+                    _appdbContext.Database.CommitTransaction(); // ✅ Commit antes de feedback visual
+
+                    ModelPaciente = new(); // Resetar formulário
+
+
+                    await BotaoConfirmacaoSalvo(); // ✅ Diálogo de sucesso
+
+                    StateHasChanged();        // Atualiza o UI manualmente se necessário
+                }
+                catch (Exception)
+                {
+                    _appdbContext.Database.RollbackTransaction();
+                    await BotaoConfirmacaoSalvoErro(); // Diálogo de erro
+                }
+                finally
+                {
+                    _appdbContext.ChangeTracker.Clear();
+                }
+            }
+
 
         }
 
@@ -569,12 +670,27 @@
         var options = new ConfirmDialogOptions { Size = size };
 
         var confirmation = await dialog.ShowAsync(
-    title: "Confirmar item salvo.",
-    message1: "Do you want to proceed?",
-    confirmDialogOptions: options);
+        title: "Confirmar item salvo.",
+        message1: "Do you want to proceed?",
+        confirmDialogOptions: options);
     }
 
     public Task ComponentOnClick() =>
+    DialogService.Show(new DialogOption
+            {
+                Title = "Item Salvo com Sucesso!",
+                Size = Size.Medium,
+                IsCentered = true,
+                BodyTemplate = @<div class="text-center p-2">
+        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
+        <p class="mt-2">O item foi salvo com sucesso.</p>
+    </div>,
+                ShowCloseButton = true,
+                ShowFooter = true
+            });
+
+
+    public Task ComponentOnClickExcluir() =>
         DialogService.Show(new DialogOption
         {
             Title = "Item Salvo com Sucesso!",
@@ -582,42 +698,27 @@
             IsCentered = true,
             BodyTemplate = @<div class="text-center p-2">
         <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
-        <p class="mt-2">O item foi salvo com sucesso.</p>
+        <p class="mt-2">O item foi excluído com sucesso.</p>
     </div>,
             ShowCloseButton = true,
             ShowFooter = true
-        });
-
-
-    public Task ComponentOnClickExcluir() =>
-    DialogService.Show(new DialogOption
-            {
-                Title = "Item Salvo com Sucesso!",
-                Size = Size.Medium,
-                IsCentered = true,
-                BodyTemplate = @<div class="text-center p-2">
-        <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
-        <p class="mt-2">O item foi excluído com sucesso.</p>
-    </div>,
-                ShowCloseButton = true,
-                ShowFooter = true
-            }
-    );
+        }
+        );
 
     public Task ComponentOnClickExcluirERRO() =>
-    DialogService.Show(new DialogOption
-            {
-                Title = "Item Salvo com Sucesso!",
-                Size = Size.Medium,
-                IsCentered = true,
-                BodyTemplate = @<div class="text-center p-2">
+        DialogService.Show(new DialogOption
+        {
+            Title = "Item Salvo com Sucesso!",
+            Size = Size.Medium,
+            IsCentered = true,
+            BodyTemplate = @<div class="text-center p-2">
         <i class="fa fa-check-circle text-success" style="font-size: 2rem;"></i>
         <p class="mt-2">Não foi possivel excluir o paciente, tente novamente mais tarde!</p>
     </div>
     ,
-            ShowCloseButton = true,
-            ShowFooter = true
-        });
+        ShowCloseButton = true,
+        ShowFooter = true
+    });
 
 
     public void AbrirCadastro()
@@ -728,13 +829,12 @@
     private CancellationTokenSource? ReadAvatarToken { get; set; }
     private static long MaxFileLength => 5 * 1024 * 1024;
 
-
     private async Task OnAvatarUpload(UploadFile file)
     {
-        // 示例代码，使用 base64 格式
         if (file != null && file.File != null)
         {
             var format = file.File.ContentType;
+
             if (CheckValidAvatarFormat(format))
             {
                 ReadAvatarToken ??= new CancellationTokenSource();
@@ -746,16 +846,26 @@
                 }
 
                 await file.RequestBase64ImageFileAsync(format, 640, 480, MaxFileLength, ReadAvatarToken.Token);
+                // Cria o stream da imagem
+                var stream = file.File.OpenReadStream(MaxFileLength);
+                using var ms = new MemoryStream();
+                await stream.CopyToAsync(ms, ReadAvatarToken.Token);
+
+                var bytes = ms.ToArray();
+                var base64 = Convert.ToBase64String(bytes);
+
+                // Monta a string final para armazenar ou exibir (data URI)
+                ModelPaciente.Foto = $"data:{format};base64,{base64}";
             }
             else
             {
                 file.Code = 1;
-                file.Error = "The file format is incorrect";
+                file.Error = "Formato de arquivo inválido.";
             }
 
             if (file.Code != 0)
             {
-                //await ToastService.Error("Avatar upload", $"{file.Error} {format}");
+                // await ToastService.Error("Erro no upload", $"{file.Error} ({format})");
             }
         }
     }
@@ -796,69 +906,69 @@
                 IsSearch = true
             });
     }
+}
+
+<style>
+    .btn-salvar {
+        background: linear-gradient(135deg, #4CAF50, #388E3C);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
     }
 
-    <style>
-        .btn-salvar {
-            background: linear-gradient(135deg, #4CAF50, #388E3C);
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 12px;
-            padding: 12px 24px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
+        .btn-salvar:hover {
+            background: linear-gradient(135deg, #66BB6A, #2E7D32);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
         }
 
-            .btn-salvar:hover {
-                background: linear-gradient(135deg, #66BB6A, #2E7D32);
-                transform: translateY(-2px);
-                box-shadow: 0 6px 14px rgba(0,0,0,0.3);
-            }
-
-            .btn-salvar:active {
-                transform: translateY(0);
-                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            }
-
-            .btn-salvar .icon {
-                font-size: 18px;
-            }
-
-        .cadastrar {
-            background: linear-gradient(135deg, #2196F3, #1976D2);
+        .btn-salvar:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
 
-            .cadastrar:hover {
-                background: linear-gradient(135deg, #42A5F5, #1565C0);
-            }
-
-        .listar {
-            background: linear-gradient(135deg, #FF9800, #F57C00);
-        }
-
-            .listar:hover {
-                background: linear-gradient(135deg, #FFB74D, #EF6C00);
-            }
-
-        .icon {
+        .btn-salvar .icon {
             font-size: 18px;
         }
 
-        .listar_Pre {
-            background: linear-gradient(135deg, #a2d3c7, #a2d3c7);
+    .cadastrar {
+        background: linear-gradient(135deg, #2196F3, #1976D2);
+    }
+
+        .cadastrar:hover {
+            background: linear-gradient(135deg, #42A5F5, #1565C0);
         }
 
-            .listar_pre:hover {
-                background: linear-gradient(135deg, #a2d3c7, #566981);
-            }
+    .listar {
+        background: linear-gradient(135deg, #FF9800, #F57C00);
+    }
 
-        .icon {
-            font-size: 18px;
+        .listar:hover {
+            background: linear-gradient(135deg, #FFB74D, #EF6C00);
         }
-    </style>
+
+    .icon {
+        font-size: 18px;
+    }
+
+    .listar_Pre {
+        background: linear-gradient(135deg, #a2d3c7, #a2d3c7);
+    }
+
+        .listar_pre:hover {
+            background: linear-gradient(135deg, #a2d3c7, #566981);
+        }
+
+    .icon {
+        font-size: 18px;
+    }
+</style>
