@@ -10,11 +10,11 @@ namespace BlazorApp1.Data.Models
         public string? Endereco { get; set; }
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Digite a data de nascimento do paciente.")]
-        public DateTime? DataNascimento { get; set; }
+        public DateTime DataNascimento { get; set; }
 
 
         [Required(AllowEmptyStrings = false, ErrorMessage = "Selecione o Genero do Paciente.")]
-        public Genero? Genero { get; set; }
+        public Genero Genero { get; set; }
 
 
         [RegularExpression(@"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$", ErrorMessage = "E-mail inválido.")]

@@ -33,7 +33,11 @@ namespace BlazorApp1.Data.Classes
             return ObterPrazoRestante() <= diasLimite && !Vencido;
         }
 
+
+
     }
+
+
 
     
     }

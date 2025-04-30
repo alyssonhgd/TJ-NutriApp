@@ -1,6 +1,6 @@
 ﻿using BlazorApp1.Data.Classes;
 
-namespace BlazorApp1.Data.Servicos
+namespace BlazorApp1.Data.Interfaces
 {
     public interface IPacienteService
     {

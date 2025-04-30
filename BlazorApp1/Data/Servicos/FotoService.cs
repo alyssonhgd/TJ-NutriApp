@@ -1,4 +1,5 @@
 ﻿using BlazorApp1.Data.Classes;
+using BlazorApp1.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace BlazorApp1.Data.Servicos

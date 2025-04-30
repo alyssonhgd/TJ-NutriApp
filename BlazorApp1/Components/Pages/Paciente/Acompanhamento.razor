@@ -4,265 +4,222 @@
 @using BlazorApp1.Components.Pages.Paciente.Indicadores
 @using BlazorApp1.Data.Classes
 @using BlazorApp1.Data.Classes.Exame
+@using BlazorApp1.Data.Interfaces
 @using BlazorApp1.Data.Models
+@using BlazorApp1.Data.Servicos
 @using BlazorBootstrap
 @using BootstrapBlazor
+@inject IPacienteService _pacienteService
+@inject IPlanoService _planoService
+@inject ICheckinService _checkinService
 
 @inject DialogService DialogService
 
 <Search PlaceHolder="Digite o nome do paciente"
-        ShowClearButton="true"
-        OnSearch="@OnDisplaySearch"
-        OnClear="@OnClear"></Search>
+ShowClearButton="true"
+OnSearch="@OnDisplaySearch"
+OnClear="@OnClear"
+OnSelectedItemChanged="@OnPacienteSelecionado"
+TValue="Paciente"
+@bind-Value="pacienteSelecionado">
+
+    <ItemTemplate>
+        <div class="row"
+            <div class="search-result">
+                <div class="search-result-avatar">
+                    <img src="@context.Avatar" alt="avatar" width="50" />
+                </div>
+                <div class="search-result-main">
+                    <div class="search-result-name">@context.Nome</div>
+                </div>
+
+            </div>
+        </div>
+    </ItemTemplate>
+
+</Search>
 
 
-@*   @{
-            if(mostraTab == true) 
-            {*@
-<BootstrapBlazor.Components.Tab IsCard="true" ShowClose="false" TabStyle="TabStyle.Chrome" ShowToolbar="true" ShowContextMenu="true" ShowContextMenuFullScreen="true">
+@if (mostraTab == true)
+{
+    <BootstrapBlazor.Components.Tab IsCard="true" ShowClose="false" TabStyle="TabStyle.Chrome" ShowToolbar="true" ShowContextMenu="true" ShowContextMenuFullScreen="true">
 
-    <!-- TAB DE DADOS PESSOAIS-->
-    <TabItem Text="Dados Pessoais" Icon="fa-solid fa-user">
-        <div style="color:black"></div>
+        <TabItem Text="Dados Pessoais" Icon="fa-solid fa-user">
 
-        <div class="container py-4">
-            <div class="card shadow-sm rounded-4 border-0">
-                <div class="card-body">
-                    <div class="d-flex justify-content-center align-items-center">
-                        <AvatarUpload class="justify-content-center" TValue="string"
-                                      Accept="image/*"
-                                      ShowProgress="false"
-                                      IsSingle="true"
-                                      IsCircle="true"
-                                      IsDisabled="true"
-                                      DefaultFileName="@dados.Foto"
-                                      Value="@dados.Foto" />
+            <div class="row g-3 m-3">
+                <!-- Primeira Linha: Informações Pessoais -->
+                <div class="col-md-6 col-lg-6 col-12 mb-4">
+                    <div class="card shadow-lg rounded-4 border-0">
+                        <div class="card-body">
+                            <!-- Avatar -->
+                            <div class="d-flex justify-content-center align-items-center">
+
+                                <img src="@pacienteSelecionado.Avatar" alt="avatar" width="120" style="border-radius:15px" />
+
+                            </div>
+                            <div class="text-center mb-4">
+                                <h3 class="mt-3 text-primary fw-bold">@pacienteSelecionado.Nome</h3>
+                            </div>
+
+                            <!-- Informações Pessoais -->
+                            <div class="row g-3">
+                                @InfoItem("Endereço", pacienteSelecionado.Endereco, "bi-house-door-fill", "text-success")
+                                @InfoItem("Telefone", pacienteSelecionado.Telefone, "bi-telephone-fill", "text-info")
+                                @InfoItem("CPF", pacienteSelecionado.CPF, "bi-file-earmark-person-fill", "text-warning")
+                                @InfoItem("Instagram", pacienteSelecionado.Instagram, "bi-instagram", "text-primary")
+                                @InfoItem("Data de Nascimento", pacienteSelecionado.DataNascimento.ToString(), "bi-calendar-event", "text-muted")
+                            </div>
+                        </div>
                     </div>
-                    <div class="text-center mb-4">
-                        <p></p>
-                        <h3 class="mt-3 text-primary">@dados.Nome</h3>
-                    </div>
+                </div>
 
+                <!-- Segunda Linha: Informações do Plano -->
+                <div class="col-md-6 col-lg-6 col-12 mb-4">
+                    <div class="card shadow-lg rounded-4 border-0">
+                        <div class="card-body">
+                            <h5 class="mb-4 text-primary fw-bold">Informações do Plano</h5>
 
-                    <div class="row g-4">
-                        @InfoItem("Endereço", dados.Endereco, "bi-house")
-                        @InfoItem("Telefone", dados.Telefone, "bi-telephone")
-                        @InfoItem("CPF", dados.CPF, "bi-person-vcard")
-                        @InfoItem("Instagram", dados.Instagram, "bi-instagram")
-                        @InfoItem("Data de Nascimento", dados.DataNascimento.ToString("dd/MM/yyyy"), "bi-calendar")
-                        @InfoItem("Início do Plano", dados.DataInicioPlano.ToString("dd/MM/yyyy"), "bi-calendar-check")
-                        @InfoItem("Fim do Plano", dados.DataFimPlano.ToString("dd/MM/yyyy"), "bi-calendar-x")
+                            <!-- Informações do Plano -->
+                            <div class="row g-4">
+                                @InfoItem("Início do Plano", pacienteSelecionado.DataInicioAcompanhamento.ToString("dd/MM/yyyy"), "bi-calendar-check", "text-success")
+                                @InfoItem("Fim do Plano", pacienteSelecionado.DataFinalAcompanhamento.ToString("dd/MM/yyyy"), "bi-calendar-x", "text-danger")
+
+                                <!-- Prazo para Fim do Plano -->
+                                @InfoItem("Prazo para Fim do Plano",
+                                                  (dados.DataFimPlano - DateTime.Now).Days < 10
+                                                  ? $"{(pacienteSelecionado.DataFinalAcompanhamento - DateTime.Now).Days} dias restantes"
+                                                  : $"{(pacienteSelecionado.DataFinalAcompanhamento - DateTime.Now).Days} dias restantes", "bi-clock-fill",
+                                                  (pacienteSelecionado.DataFinalAcompanhamento - DateTime.Now).Days < 10 ? "text-danger" : "text-primary")
+
+                                <!-- Exibindo tipo de estratégia -->
+                                @InfoItem("Estratégia", pacienteSelecionado.Estrategia, "bi-flag-fill", "text-info")
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-
-    </TabItem>
-
-
-    <!-- TAB DE CHECKIN-->
-    <BootstrapBlazor.Components.TabItem Text="Check-In" Icon="fa-solid fa-gauge-high">
-        <div class="tab-content-custom">
-            <Row>
-                <h2 class="text-center" style="color:aliceblue">Gráfico de Evolução</h2>
-                <p></p>
-            </Row>
-            <Row>
-                <div class="col-2">
-                    <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirLancamento"> <span class="icon">➕</span> Lançar Check-In</BlazorBootstrap.Button>
-
-                </div>
-            </Row>
-            <Row ItemsPerRow="ItemsPerRow.Four">
-
-                <!--TREINO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" @onclick="@(() => AbrirModal(new string("treino")))" />
-
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    class="justify-content-center align-items-center"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--LUXOS-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--FOME-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--MOTIVAÇÃO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--DESEJO DE FURAR A DIETA-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--SACIEDADE-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="string"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--HUMOR-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor Indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--SONO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--RECUPERAÇÃO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--DIGESTÃO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--PERFORMANCE-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--ESTRESS-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--NOTA DA SEMANA-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-                <!--PESO-->
-                <div class="col-12">
-                    <Chart @ref="_continueChart" IsAnimation="false" OnInitAsync="OnInitContinue" />
-                    <BootstrapInput PlaceHolder="Valor indicador"
-                                    TValue="double"
-                                    IsAutoFocus="true"
-                                    IsSelectAllTextOnFocus="true"
-                                    DisplayText="Valor" />
-                    <div class="d-flex justify-content-center align-items-center">
-                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Size="BlazorBootstrap.ButtonSize.Medium">Adicionar</BlazorBootstrap.Button>
-                    </div>
-                </div>
-            </Row>
-        </div>
+        </TabItem>
 
 
 
-    </BootstrapBlazor.Components.TabItem>
+
+        <!-- TAB DE CHECKIN-->
+        <BootstrapBlazor.Components.TabItem Text="Check-In" Icon="fa-solid fa-gauge-high">
+            <div class="tab-content-custom">
+                <Row>
+                    <h2 class="text-center" style="color:aliceblue">Gráfico de Evolução</h2>
+                    <p></p>
+                </Row>
+                <Row>
+                    <div class="col-2">
+                        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="AbrirLancamento"> <span class="icon">➕</span> Lançar Check-In</BlazorBootstrap.Button>
+                        <b></b>
+                    </div>
+                </Row>
+                <Row ItemsPerRow="ItemsPerRow.Four">
+
+                    <!--TREINO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-dumbbell"></i>  Treino
+                        <Chart @ref="_chartTreino" IsAnimation="false" OnInitAsync="OnInitTreino" @onclick="@(() => AbrirModal(new string("treino")))" />
+
+                    </div>
+                    <!--LUXOS-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-wine-glass-alt"></i>  Luxos
+                        <Chart @ref="_chartLuxos" IsAnimation="false" OnInitAsync="OnInitLuxos" />
+
+                    </div>
+                    <!--FOME-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-utensils"></i>  Fome
+                        <Chart @ref="_chartFome" IsAnimation="false" OnInitAsync="OnInitFome" />
+
+                    </div>
+                    <!--MOTIVAÇÃO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-bolt"></i>  Motivação
+                        <Chart @ref="_chartMotivacao " IsAnimation="false" OnInitAsync="OnInitMotivacao" />
+
+                    </div>
+                    <!--DESEJO DE FURAR A DIETA-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-exclamation-triangle"></i>  Desejo de Furar Dieta
+                        <Chart @ref="_chartDesejoFurar " IsAnimation="false" OnInitAsync="OnInitDesejoFurar" />
+
+                    </div>
+                    <!--SACIEDADE-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-check-circle"></i> Saciedade
+                        <Chart @ref="_chartSaciedade " IsAnimation="false" OnInitAsync="OnInitSaciedade" />
+
+                    </div>
+                    <!--HUMOR-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-smile"></i> Humor
+                        <Chart @ref="_chartHumor " IsAnimation="false" OnInitAsync="OnInitHumor" />
+
+                    </div>
+                    <!--SONO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-bed"></i> Sono
+                        <Chart @ref="_chartSono " IsAnimation="false" OnInitAsync="OnInitSono" />
+
+                    </div>
+                    <!--RECUPERAÇÃO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-heartbeat"></i> Recuperação
+                        <Chart @ref="_chartRecuperacao " IsAnimation="false" OnInitAsync="OnInitRecuperacao" />
+
+                    </div>
+                    <!--DIGESTÃO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-apple-alt"></i> Digestão
+                        <Chart @ref="_chartDigestao " IsAnimation="false" OnInitAsync="OnInitDigestao" />
+
+                    </div>
+                    <!--PERFORMANCE-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-medal"></i> Performance
+                        <Chart @ref="_chartPerformance " IsAnimation="false" OnInitAsync="OnInitPerformance" />
+
+                    </div>
+                    <!--ESTRESS-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-brain"></i> Estress
+                        <Chart @ref="_chartEstresse" IsAnimation="false" OnInitAsync="OnInitEstresse" />
+
+                    </div>
+                    <!--NOTA DA SEMANA-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-star"></i> Nota da Semana
+                        <Chart @ref="_chartNotaSemana" IsAnimation="false" OnInitAsync="OnInitNotaSemana" />
+
+                    </div>
+                    <!--PESO-->
+                    <div class="col-12" style="text-align:center;font-size:larger;color:yellow">
+                        <i class="fa-solid fa-weight"></i> Peso
+                        <Chart @ref="_chartPeso " IsAnimation="false" OnInitAsync="OnInitPeso" />
+
+                    </div>
+                </Row>
+            </div>
 
 
-    <!-- TAB DE EXAMES-->
-    <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
 
-        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="CadastrarExame"><span class="icon">🧬➕</span> Cadastrar Exame</BlazorBootstrap.Button>
-        <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="ListarExames"> <span class="icon">📋</span> Listar Exames do Pciente</BlazorBootstrap.Button>
-        <p></p>
-        @if (mostrarAddExame == true)
-        {
-            @* <EditForm Model="exameModel" OnValidSubmit="@ShowMask">
+        </BootstrapBlazor.Components.TabItem>
+
+
+        <!-- TAB DE EXAMES-->
+        <TabItem Text="Exames" Icon="fa-solid fa-suitcase-medical">
+
+            <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Primary" Class="cadastrar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="CadastrarExame"><span class="icon">🧬➕</span> Cadastrar Exame</BlazorBootstrap.Button>
+            <BlazorBootstrap.Button Color="BlazorBootstrap.ButtonColor.Warning" Class="listar" Size="BlazorBootstrap.ButtonSize.Medium" @onclick="ListarExames"> <span class="icon">📋</span> Listar Exames do Pciente</BlazorBootstrap.Button>
+            <p></p>
+            @if (mostrarAddExame == true)
+            {
+                @* <EditForm Model="exameModel" OnValidSubmit="@ShowMask">
                 <DataAnnotationsValidator />
 
 
@@ -516,54 +473,110 @@
 
             </EditForm> *@
 
-            <EditForm Model="@exameModel">
-                <div class="mb-4">
-                    <label>Data do exame</label>
-                    <InputDate @bind-Value="exameModel.DataExame" class="form-control" />
-                </div>
+                <EditForm Model="@exameModel">
+                    <div class="mb-4">
+                        <label>Data do exame</label>
+                        <InputDate @bind-Value="exameModel.DataExame" class="form-control" />
+                    </div>
 
-                <div class="mb-4">
-                    <label>Grupo de Indicadores</label>
-                    <InputSelect @bind-Value="GrupoSelecionado" class="form-select">
-                        <option value="">-- Selecione --</option>
-                        @foreach (var grupo in Grupos)
-                        {
-                            <option value="@grupo.Nome">@grupo.Nome</option>
-                        }
-                    </InputSelect>
-                </div>
+                    <div class="mb-4">
+                        <label>Grupo de Indicadores</label>
+                        <InputSelect @bind-Value="GrupoSelecionado" class="form-select">
+                            <option value="">-- Selecione --</option>
+                            @foreach (var grupo in Grupos)
+                            {
+                                <option value="@grupo.Nome">@grupo.Nome</option>
+                            }
+                        </InputSelect>
+                    </div>
 
-                @if (GrupoAtual is not null)
-                {
-                    <ComponenteGrupoIndicador Grupo="GrupoAtual"
-                                              OnResultadoChange="AtualizarResultados" />
-                }
+                    @if (GrupoAtual is not null)
+                    {
+                        <ComponenteGrupoIndicador Grupo="GrupoAtual"
+                        OnResultadoChange="AtualizarResultados" />
+                    }
 
-                <button class="btn btn-success" @onclick="SalvarExame">Salvar Exame</button>
-            </EditForm>
-        }
+                    <button class="btn btn-success" @onclick="SalvarExame">Salvar Exame</button>
+                </EditForm>
+            }
 
 
-    </TabItem>
+        </TabItem>
 
-    <!-- TAB DE COMPARATIVO FINAl-->
-    <TabItem Text="Comparativo Final " Icon="fa-solid fa-chart-simple">
-        <div style="color:black">I am department management</div>
-    </TabItem>
-</BootstrapBlazor.Components.Tab>
+        <!-- TAB DE COMPARATIVO FINAl-->
+        <TabItem Text="Comparativo Final " Icon="fa-solid fa-chart-simple">
+            <div style="color:black">I am department management</div>
+        </TabItem>
+    </BootstrapBlazor.Components.Tab>
+}
 
 <style>
     .tab-content-custom {
-        background: linear-gradient(to right, #555555,#000000, #555555, #000000);
-        padding: 1rem;
-        border-radius: 0.5rem;
+    background: linear-gradient(to right, #555555,#000000, #555555, #000000);
+    padding: 1rem;
+    border-radius: 0.5rem;
     }
 
     .meu-label-custom {
-        color: white;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.25rem;
-        display: inline-block;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+    }
+
+    .card {
+    background-color: #f8f9fa; /* Cor de fundo suave */
+    }
+
+    .card-body {
+    padding: 2rem; /* Espaçamento interno mais amplo */
+    }
+
+    .text-primary {
+    color: #007bff !important; /* Cor primária para títulos e informações gerais */
+    }
+
+    .fw-bold {
+    font-weight: 700; /* Deixar títulos mais destacados */
+    }
+
+    .bi {
+    font-size: 1.5rem; /* Ícones maiores para destacar */
+    }
+
+    .container {
+    max-width: 1200px; /* Largura máxima para não ficar muito esticado em telas grandes */
+    }
+
+    /* Estilo para textos destacados */
+    .text-danger {
+    color: #dc3545 !important; /* Vermelho para prazos críticos e alertas */
+    }
+
+    .text-success {
+    color: #28a745 !important; /* Verde para informações positivas */
+    }
+
+    .text-info {
+    color: #17a2b8 !important; /* Azul para informações neutras, como telefone e Instagram */
+    }
+
+    .text-warning {
+    color: #ffc107 !important; /* Amarelo para informações como CPF */
+    }
+
+    .text-muted {
+    color: #6c757d !important; /* Cor mais suave para Data de Nascimento */
+    }
+
+    .custom-dialog .modal-dialog {
+    max-height: 90vh; /* Limita a altura do dialog */
+    overflow-y: auto; /* Adiciona rolagem se necessário */
+    margin: auto; /* Centraliza o modal */
+    }
+
+    .custom-dialog .modal-content {
+    border-radius: 12px; /* Se você quiser bordas arredondadas */
     }
 </style>
 
@@ -577,7 +590,7 @@
     //Atributos para o grafico
     bool mostraTab;
     public bool mostrarAddExame;
-    private List<GrupoIndicador> Grupos =  GrupoIndicadoresData.Default();
+    private List<GrupoIndicador> Grupos = GrupoIndicadoresData.Default();
 
 
     public ModelExame exameModel = new ModelExame();
@@ -585,6 +598,10 @@
     public List<double?> data = new List<double?>();
 
 
+    List<Paciente> listaPacientes = new List<Paciente>();
+    Paciente pacienteSelecionado = new();
+
+    List<Checkin> listaCheckin = new();
 
     //atributos para confirmação de salvar
 
@@ -603,6 +620,17 @@
         await Task.Delay(1500);
         await MaskService.Close();
         SalvarCadastro();
+    }
+
+    private async Task OnPacienteSelecionado(Paciente paciente)
+    {
+        // Aqui você executa qualquer ação com o paciente selecionado
+        pacienteSelecionado = paciente;
+        listaCheckin = await _checkinService.BuscarCheckinsDoPacienteAsync(pacienteSelecionado.Id);
+
+        mostraTab = true;
+        StateHasChanged();
+
     }
 
     private async void SalvarCadastro()
@@ -635,7 +663,7 @@
     {
         // simulação: você pode carregar do banco
         Grupos = DadosIniciaisIndicadores.ObterGruposComIndicadores();
-
+        listaPacientes = await _pacienteService.BuscarTodosPacientesAsync();
     }
 
 
@@ -686,21 +714,59 @@
     private ConsoleLogger? Logger { get; set; }
     [NotNull]
     private ConsoleLogger? DisplayLogger { get; set; }
+
+    private Chart _treinoChart;
+    private Chart _luxosChart;
+
+
+
     private Task<IEnumerable<string>> OnSearch(string searchText)
     {
-        Logger.Log($"SearchText: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+
+        // Filtrando pacientes pelo nome (case-insensitive)
+        var resultados = listaPacientes
+            .Where(p => p.Nome.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            .Select(p => p.Nome);
+
+        return Task.FromResult<IEnumerable<string>>(resultados);
     }
-    private Task<IEnumerable<string>> OnDisplaySearch(string searchText)
+
+    // Função para exibir o texto da busca (não faz filtragem, apenas para exibir)
+    private Task<IEnumerable<Paciente>> OnDisplaySearch(string searchText)
     {
-        DisplayLogger.Log($"SearchText: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+
+        var resultados = listaPacientes
+        .Where(p => p.Nome.Contains(searchText, StringComparison.OrdinalIgnoreCase)) // Filtra pelo nome
+        .ToList(); // Retorna a lista de pacientes encontrados
+
+        return Task.FromResult<IEnumerable<Paciente>>(resultados); // Retorna os pacientes completos
     }
+
+    // Função para limpar a pesquisa (retorna todos os pacientes)
     private Task<IEnumerable<string>> OnClear(string searchText)
     {
-        DisplayLogger.Log($"OnClear: {searchText}");
-        return Task.FromResult<IEnumerable<string>>([$"{searchText}1", $"{searchText}12", $"{searchText}123"]);
+
+        // Retorna todos os nomes dos pacientes
+        var resultados = listaPacientes.Select(p => p.Nome);
+
+        return Task.FromResult<IEnumerable<string>>(resultados);
     }
+
+
+    private string ObterClasseDoPlano()
+    {
+        if (pacienteSelecionado?.DataFinalAcompanhamento == null)
+            return "bg-light";
+
+        var diasRestantes = (pacienteSelecionado.DataFinalAcompanhamento - DateTime.Now).Days;
+
+        if (diasRestantes <= 0)
+            return "bg-danger text-white"; // Plano vencido
+        if (diasRestantes <= 10)
+            return "bg-warning"; // Faltam 10 dias ou menos
+        return "bg-success text-white"; // Plano ativo
+    }
+
 
 
 
@@ -727,46 +793,183 @@
 
 
 
-    private async Task<ChartDataSource>
-        OnInitContinue()
+
+    //GRAFICOSSSS
+
+
+    public Chart _chartTreino = default;
+    public Chart _chartLuxos = default;
+    public Chart _chartFome = default;
+    public Chart _chartMotivacao = default;
+    public Chart _chartDesejoFurar = default;
+    public Chart _chartSaciedade = default;
+    public Chart _chartHumor = default;
+    public Chart _chartSono = default;
+    public Chart _chartRecuperacao = default;
+    public Chart _chartDigestao = default;
+    public Chart _chartPerformance = default;
+    public Chart _chartEstresse = default;
+    public Chart _chartNotaSemana = default;
+    public Chart _chartPeso = default;
+
+    // Inicializar os gráficos
+    private async Task<ChartDataSource> OnInitTreino()
+    {
+        return await PrepareChartData("Treino", listaCheckin.Select(c => c.Treino).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitLuxos()
+    {
+        return await PrepareChartData("Luxos", listaCheckin.Select(c => c.Luxos).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitFome()
+    {
+        return await PrepareChartData("Fome", listaCheckin.Select(c => c.Fome).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitMotivacao()
+    {
+        return await PrepareChartData("Motivação", listaCheckin.Select(c => c.Motivacao).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitDesejoFurar()
+    {
+        return await PrepareChartData("Desejo de Furados", listaCheckin.Select(c => c.DesejoFurarDieta).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitSaciedade()
+    {
+        return await PrepareChartData("Saciedade", listaCheckin.Select(c => c.Saciedade).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitHumor()
+    {
+        return await PrepareChartData("Humor", listaCheckin.Select(c => c.Humor).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitSono()
+    {
+        return await PrepareChartData("Sono", listaCheckin.Select(c => c.Sono).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitRecuperacao()
+    {
+        return await PrepareChartData("Recuperação", listaCheckin.Select(c => c.Recuperacao).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitDigestao()
+    {
+        return await PrepareChartData("Digestão", listaCheckin.Select(c => c.Digestao).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitPerformance()
+    {
+        return await PrepareChartData("Performance", listaCheckin.Select(c => c.Performance).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitEstresse()
+    {
+        return await PrepareChartData("Estresse", listaCheckin.Select(c => c.Estresse).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitNotaSemana()
+    {
+        return await PrepareChartData("Nota da Semana", listaCheckin.Select(c => c.NotaSemana).ToList());
+    }
+
+    private async Task<ChartDataSource> OnInitPeso()
+    {
+        return await PrepareChartData("Peso", listaCheckin.Select(c => c.Peso).ToList());
+    }
+
+
+    private async Task<ChartDataSource> PrepareChartData(string label, List<decimal> data)
     {
         var ds = new ChartDataSource();
         ds.Options.LegendLabelsFontSize = 16;
+
         ds.Options.X.Title = "Semana";
         ds.Options.Y.Title = "Valor";
+        ds.Options.X.Color = "yellow";
+        ds.Options.Y.Color = "yellow";
         ds.Options.ShowLegend = false;
-        ds.Options.ChartDataLabelColor = "white";
-        ds.Options.XScalesBorderColor = "white";
-        ds.Options.YScalesBorderColor = "white";
+        ds.Options.ChartDataLabelColor = "yellow";
+        ds.Options.XScalesBorderColor = "yellow";
+        ds.Options.YScalesBorderColor = "yellow";
         ds.Options.Responsive = true;
         ds.Options.CanvasBackgroundColor = "rgba(0,0,0,.30)";
-        ;
-        // _lineChartStartIndex++;
-        // _continueData.RemoveAt(0);
-        //_continueData.Add(_randomer.Next(5));
-
-        ds.Labels = Enumerable.Range(_lineChartStartIndex, 5).OrderBy(i => i).Select(i => i.ToString()).ToList();
+        ds.Options.XScalesBorderColor = "yellow";
+        ds.Options.YScalesBorderColor = "yellow";
+        ds.Options.YScalesMax = 10;
+        ds.Options.YScalesMin = 0;
+        ds.Options.YScalesSuggestedMax = 10;
+        ds.Options.YScalesSuggestedMin = 0;
+        ds.Labels = listaCheckin.Select(c => c.Data.ToString("dd/MM/yyyy")).ToList(); // Usar as datas
 
         ds.Data.Add(new ChartDataset()
             {
                 BorderWidth = 1,
-                Label = "Valores",
-                Data = _continueData.Select(i => (object)i),
+                Label = label,
+                Data = data.Select(i => (object)i).ToList(),
                 BackgroundColor = new string[5] { "rgba(216,191,216)", "rgba(216,191,216)", "rgba(216,191,216)", "rgba(216,191,216)", "rgba(216,191,216)" },
                 ShowPointStyle = true,
                 PointStyle = ChartPointStyle.Circle,
                 PointRadius = 4,
                 PointHoverRadius = 4,
                 BorderColor = new string[1] { "rgba(0,0,0,0.30)" },
-
                 Tension = 0.4F,
-                Fill = false,
-
-
+                Fill = false
             });
-        await Task.Delay(100);
+
+        
+
+        await Task.Delay(100); // Para garantir que os dados sejam processados
         return ds;
     }
+
+
+    // private async Task<ChartDataSource> OnInitContinue()
+    // {
+    //     var ds = new ChartDataSource();
+
+    //     ds.Options.LegendLabelsFontSize = 16;
+    //     ds.Options.X.Title = "Semana";
+    //     ds.Options.Y.Title = "Valor";
+    //     ds.Options.ShowLegend = false;
+    //     ds.Options.ChartDataLabelColor = "white";
+    //     ds.Options.XScalesBorderColor = "white";
+    //     ds.Options.YScalesBorderColor = "white";
+    //     ds.Options.Responsive = true;
+    //     ds.Options.CanvasBackgroundColor = "rgba(0,0,0,.30)";
+
+    //     // Suponhamos que você tenha os dados de check-ins
+    //     var checkins =  _checkinService.BuscarCheckinsDoPacienteAsync(pacienteSelecionado.Id).Result;
+
+    //     // Criar Labels para as datas
+    //     ds.Labels = checkins.OrderBy(c => c.Data).Select(c => c.Data.ToString("dd/MM")).ToList();
+
+    //     // Crie um dataset para o "Treino"
+    //     ds.Data.Add(new ChartDataset()
+    //         {
+    //             BorderWidth = 1,
+    //             Label = "Treino",
+    //             Data = checkins.OrderBy(c => c.Data).Select(c => (object)c.Treino).ToList(),
+    //             BackgroundColor = new string[checkins.Count()],
+    //             ShowPointStyle = true,
+    //             PointStyle = ChartPointStyle.Circle,
+    //             PointRadius = 4,
+    //             PointHoverRadius = 4,
+    //             BorderColor = new string[1] { "rgba(0,0,0,0.30)" },
+    //             Tension = 0.4F,
+    //             Fill = false,
+    //         });
+    //     // Adicione mais datasets para os outros indicadores, conforme necessário...
+
+    //     await Task.Delay(100);
+    //     return ds;
+    // }
+
 
     public void SalvarExame()
     {
@@ -775,12 +978,16 @@
 
     }
 
+
+
     public async void AbrirLancamento()
     {
         await DialogService.Show(new DialogOption()
             {
-                Title = $"Lançar Check-in",
-                Component = BootstrapDynamicComponent.CreateComponent<Lancar_checkin>()
+                Title = "Lançar Check-in",
+                Component = BootstrapDynamicComponent.CreateComponent<Lancar_checkin>(),
+                Size = BootstrapBlazor.Components.Size.ExtraLarge, // ou ModalSize.ExtraLarge conforme necessário
+                Class = "custom-dialog"
             });
     }
 
@@ -808,12 +1015,13 @@
         public DateTime DataInicioPlano { get; set; }
         public DateTime DataFimPlano { get; set; }
         public string? Foto { get; set; }
+        public string Estrategia { get; set; } = "Estratégia de Emagrecimento";
         public List<UploadFile>
         PreviewFileList
         { get; set; } = [new UploadFile()];
     }
 
-    private RenderFragment InfoItem(string label, string value, string icon) => builder =>
+    private RenderFragment InfoItem(string label, string value, string icon, string textColor) => builder =>
     {
         builder.OpenElement(0, "div");
         builder.AddAttribute(1, "class", "col-md-6");
@@ -833,7 +1041,7 @@
         builder.CloseElement(); // label
 
         builder.OpenElement(10, "div");
-        builder.AddAttribute(11, "class", "text-dark");
+        builder.AddAttribute(11, "class", $"{textColor}");
         builder.AddContent(12, value);
         builder.CloseElement(); // value
 
@@ -841,7 +1049,4 @@
         builder.CloseElement(); // inner div
         builder.CloseElement(); // outer div
     };
-
-
-
 }

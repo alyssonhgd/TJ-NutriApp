@@ -87,6 +87,73 @@ namespace BlazorApp1.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("BlazorApp1.Data.Classes.Checkin", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("DesejoFurarDieta")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Digestao")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Estresse")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Fome")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Humor")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Luxos")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Motivacao")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("NotaSemana")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Observacao")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PacienteId1")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Performance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Peso")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Recuperacao")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Saciedade")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Sono")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Treino")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PacienteId1");
+
+                    b.ToTable("Checkins");
+                });
+
             modelBuilder.Entity("BlazorApp1.Data.Classes.Exame.ExameRealizado", b =>
                 {
                     b.Property<Guid>("Id")
@@ -233,16 +300,17 @@ namespace BlazorApp1.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime?>("DataFinalAcompanhamento")
+                    b.Property<DateTime>("DataFinalAcompanhamento")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("DataInicioAcompanhamento")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("DataNascimento")
+                    b.Property<DateTime>("DataNascimento")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Endereco")
@@ -254,7 +322,7 @@ namespace BlazorApp1.Migrations
                     b.Property<Guid?>("FotoId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("Genero")
+                    b.Property<int>("Genero")
                         .HasColumnType("int");
 
                     b.Property<string>("Horario_Atendimento")
@@ -265,6 +333,7 @@ namespace BlazorApp1.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nome")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("PlanoId")
@@ -274,6 +343,7 @@ namespace BlazorApp1.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Telefone")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -345,15 +415,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "691f013d-09d3-4027-bef2-50baf628c079",
-                            ConcurrencyStamp = "06ba5df6-d4aa-4379-9858-6eddbdf5c268",
+                            Id = "5d9756c8-c8d4-4f6f-91c8-5d12f41fe93c",
+                            ConcurrencyStamp = "11419463-9d7b-4e70-9f36-1634d038abf4",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "0089f42d-18fb-478d-8e8f-16aa3ff319a7",
-                            ConcurrencyStamp = "7bf073ec-6d1e-4f7f-9217-7ace0eaab8a7",
+                            Id = "a5848acf-3de9-43a2-a16f-79dd7817680a",
+                            ConcurrencyStamp = "b085b817-2014-4029-865c-672ea66e3504",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });
@@ -463,6 +533,17 @@ namespace BlazorApp1.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("BlazorApp1.Data.Classes.Checkin", b =>
+                {
+                    b.HasOne("BlazorApp1.Data.Classes.Paciente", "Paciente")
+                        .WithMany()
+                        .HasForeignKey("PacienteId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Paciente");
                 });
 
             modelBuilder.Entity("BlazorApp1.Data.Classes.Exame.ExameRealizado", b =>

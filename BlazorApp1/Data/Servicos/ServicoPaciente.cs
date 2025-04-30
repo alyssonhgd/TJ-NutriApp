@@ -1,4 +1,5 @@
 ﻿using BlazorApp1.Data.Classes;
+using BlazorApp1.Data.Interfaces;
 using BootstrapBlazor.Components;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
@@ -100,11 +101,9 @@ namespace BlazorApp1.Data.Servicos
         // Buscar todos os pacientes
         public async Task<List<Paciente>> BuscarTodosPacientesAsync()
         {
-            return await _context.Pacientes
-                .Include(p => p.Foto) // Caso precise de informações relacionadas
-                .Include(p => p.Plano) // Caso precise de informações relacionadas
-                .ToListAsync();
+            return await _context.Pacientes.ToListAsync();
         }
+
 
         // Buscar pacientes por nome
         public async Task<List<Paciente>> BuscarPacientesPorNomeAsync(string nome)

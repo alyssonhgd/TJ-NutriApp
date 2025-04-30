@@ -1,11 +1,12 @@
 ﻿@page "/Home"
-@using Layout
+@using System.ComponentModel.DataAnnotations
+@using BlazorApp1.Data
+@using BlazorApp1.Data.Classes
+@using BlazorApp1.Data.Interfaces
+@using BlazorApp1.Data.Servicos
 @using BlazorBootstrap
 @using BootstrapBlazor.Components
-@using BlazorApp1.Data.Servicos
-@using BlazorApp1.Data.Classes
-@using BlazorApp1.Data
-@using System.ComponentModel.DataAnnotations
+@using Layout
 @using Microsoft.Extensions.Options
 @inherits LayoutComponentBase
 @layout MainLayout
@@ -16,114 +17,146 @@
 
 <AuthorizeView>
     <Authorized>
-<h4></h4>
-<div class="row gx-3 gy-3 mb-4">
-    <div class="col-12 col-md-4">
-        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
-            <CardBody class="text-center  p-3" >
-                <div class="d-flex align-items-center justify-content-between">
-                    <Icon Name="IconName.ArrowUpCircle" Color="BlazorBootstrap.IconColor.Success" Size="IconSize.x1" />
-                </div>
-                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Ativos</h6>
-                <h4 class="fw-bold mb-0">4</h4>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
-    <div class="col-12 col-md-4">
-        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
-            <CardBody class="text-center  p-3">
-                <div class="d-flex align-items-center justify-content-between">
-                    <Icon Name="IconName.ArrowDownCircleFill" Color="BlazorBootstrap.IconColor.Danger" Size="IconSize.x1" />
-                </div>
-                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Inativos</h6>
-                <h4 class="fw-bold mb-0">0</h4>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
-    <div class="col-12 col-md-4">
-        <BlazorBootstrap.Card Class="shadow-sm" Style="border-radius:9px">
-            <CardBody class="text-center  p-3">
-                <div class="d-flex align-items-center justify-content-between">
-                    <Icon Name="IconName.PauseCircleFill" Color="BlazorBootstrap.IconColor.Warning" Size="IconSize.x1" />
-                </div>
-                <h6 class="text-muted mb-0 flex-grow-1 text-center">Clientes Pausados</h6>
-                <h4 class="fw-bold mb-0">0</h4>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
-</div>
-<!-- Seções -->
-<div class="row g-3">
-    <!-- Parte superior: dados e check-ins -->
-    <div class="col-md-6">
-        <BlazorBootstrap.Card Style="border-radius:9px">
-            <CardBody>
-                <h6><i class="bi bi-check-circle me-2 text-success"></i>Check-ins</h6>
-                <p><strong>Check-in padrão:</strong> Quinzenal, Domingo às 12:00</p>
-                <p class="text-danger">Próximo envio: 02/02/2025</p>
-                <p class="text-success">Último envio: Ontem às 12:00</p>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
+        <h4></h4>
+        <div class="row gx-3 gy-3 mb-4">
+            <div class="col-12 col-md-4">
+                <BlazorBootstrap.Card Class="card-dashboard card-ativo">
+                    <CardBody class="text-center p-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <Icon Name="IconName.ArrowUpCircle" Color="BlazorBootstrap.IconColor.Success" Size="IconSize.x1" />
+                        </div>
+                        <h6 class="mb-0 text-center">Clientes Ativos</h6>
+                        <h4 class="fw-bold mb-0">@planosAtivos</h4>
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
+            <div class="col-12 col-md-4">
+                <BlazorBootstrap.Card Class="card-dashboard card-cancelado">
+                    <CardBody class="text-center p-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <Icon Name="IconName.ArrowDownCircleFill" Color="BlazorBootstrap.IconColor.Danger" Size="IconSize.x1" />
+                        </div>
+                        <h6 class="mb-0 text-center">Clientes Inativos</h6>
+                        <h4 class="fw-bold mb-0">@planosCancelados</h4>
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
+            <div class="col-12 col-md-4">
+                <BlazorBootstrap.Card Class="card-dashboard card-vencido">
+                    <CardBody class="text-center p-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <Icon Name="IconName.PauseCircleFill" Color="BlazorBootstrap.IconColor.Warning" Size="IconSize.x1" />
+                        </div>
+                        <h6 class="mb-0 text-center">Clientes Pausados</h6>
+                        <h4 class="fw-bold mb-0">@planosVencidos</h4>
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
+        </div>
+        <!-- Seções -->
+        <div class="row g-3">
+            <!-- Parte superior: dados e check-ins -->
+            <div class="col-md-6">
+                <BlazorBootstrap.Card Class="card-dashboard bg-light border-0">
+                    <CardBody class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <Icon Name="IconName.FileEarmarkText" Color="IconColor.Primary" Size="IconSize.x1" class="me-2" />
+                                <h5 class="mb-0">Cadastros Pré-Preenchidos</h5>
+                            </div>
+                        </div>
 
-    <div class="col-md-6">
-        <BlazorBootstrap.Card Style="border-radius:9px">
+                        @if (listaPacientesPre?.Any() == true)
+            {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var cadastro in listaPacientesPre)
+                {
+                            <li class="list-group-item d-flex justify-content-between align-items-center border-0">
+                                <div class="d-flex align-items-center">
+                                    <Icon Name="IconName.FileTextFill" Color="IconColor.Info" Size="IconSize.x1" class="me-2" />
+                                            <img src="@cadastro.Avatar" alt="Imagem" width="50" class="bb-avatar" style="padding-3"/>
+                                    <span>@cadastro.Nome</span>
+                                </div>
+                                <div>
+                                            <BootstrapBlazor.Components.Button Color="Color.Light" Size="Size.Small" Icon="IconName.Eye" class="me-1" />
+                                            <BootstrapBlazor.Components.Button Color="Color.Secondary" Size="Size.Small" Icon="IconName.PencilSquare" />
+                                </div>
+                            </li>
+                }
+                        </ul>
+            }
+            else
+            {
+                        <div class="text-muted text-center py-3">
+                            Nenhum cadastro pré-preenchido encontrado.
+                        </div>
+            }
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
+
+           @*  <div class="col-md-6">
+                <BlazorBootstrap.Card Style="border-radius:9px">
 
 
 
 
-            <CardBody class="text-center">
-                <Icon Name="IconName.Calendar2Heart" Size="IconSize.x1" Color="IconColor.Info"></Icon>
-                <h3>13/11/2024</h3>
-                <p>Data da última resposta</p>
-                <div class="d-flex justify-content-around mt-3">
-                    <div>
-                        <h5>10</h5><small>Não abertos</small>
-                    </div>
-                    <div>
-                        <h5>3</h5><small>Sem resposta</small>
-                    </div>
-                    <div>
-                        <h5>13</h5><small>Pendentes</small>
-                    </div>
-                </div>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
+                    <CardBody class="text-center">
+                        <Icon Name="IconName.Calendar2Heart" Size="IconSize.x1" Color="IconColor.Info"></Icon>
+                        <h3>13/11/2024</h3>
+                        <p>Data da última resposta</p>
+                        <div class="d-flex justify-content-around mt-3">
+                            <div>
+                                <h5>10</h5><small>Não abertos</small>
+                            </div>
+                            <div>
+                                <h5>3</h5><small>Sem resposta</small>
+                            </div>
+                            <div>
+                                <h5>13</h5><small>Pendentes</small>
+                            </div>
+                        </div>
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
 
-    <!-- Plano e gráfico -->
-    <div class="col-md-6">
-        <BlazorBootstrap.Card Style="border-radius:9px">
-            <CardBody>
-                <div class="align-items-center">
-                    <Icon Name="IconName.Calendar" Size="IconSize.x1" Color="IconColor.Success"></Icon>
-                </div>
-                <h6>Plano</h6>
-                <p class="mb-0 small">Mensal</p>
-                <p class="mb-0 small">Alerta semanal</p>
-                <p class="mb-0 small">Último: 12/12/2024</p>
-                <p class="mb-0 small">Início: 22/12/2024</p>
-                <p class="mb-0 small">Vence: 22/01/2025 <span class="badge bg-warning text-dark">À vencer</span></p>
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
+            <!-- Plano e gráfico -->
+            <div class="col-md-6">
+                <BlazorBootstrap.Card Style="border-radius:9px">
+                    <CardBody>
+                        <div class="align-items-center">
+                            <Icon Name="IconName.Calendar" Size="IconSize.x1" Color="IconColor.Success"></Icon>
+                        </div>
+                        <h6>Plano</h6>
+                        <p class="mb-0 small">Mensal</p>
+                        <p class="mb-0 small">Alerta semanal</p>
+                        <p class="mb-0 small">Último: 12/12/2024</p>
+                        <p class="mb-0 small">Início: 22/12/2024</p>
+                        <p class="mb-0 small">Vence: 22/01/2025 <span class="badge bg-warning text-dark">À vencer</span></p>
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div>
 
-    <div class="col-md-6">
-        <BlazorBootstrap.Card Style="border-radius:9px">
-            <CardBody>
-               
-            </CardBody>
-        </BlazorBootstrap.Card>
-    </div>
-</div>
+            <div class="col-md-6">
+                <BlazorBootstrap.Card Style="border-radius:9px">
+                    <CardBody>
+
+                    </CardBody>
+                </BlazorBootstrap.Card>
+            </div> *@
+        </div>
 
     </Authorized>
 </AuthorizeView>
 
 @code {
+    private List<BlazorApp1.Data.Classes.Paciente> listaPacientes = new();
+    private List<BlazorApp1.Data.Classes.Paciente> listaPacientesPre = new();
+    private List<BlazorApp1.Data.Classes.Plano> listaPlanos = new();
+    public int planosAtivos = 0;
+    public int planosCancelados = 0;
+    public int planosVencidos = 0;
 
-
-    
     private class CheckInStats
     {
         public string Mes { get; set; } = "";
@@ -148,15 +181,69 @@
 
     protected override async Task OnInitializedAsync()
     {
+
+        StateHasChanged();
         // Lógica de inicialização aqui
         await Task.CompletedTask; // Placeholder para evitar warnings se não tiver await real
+        listaPacientes = await pacienteService.BuscarTodosPacientesAsync();
+        listaPacientesPre = listaPacientes.Where(p => p.Pre_Cadastro == true).ToList();
+
+        List<Plano> planos = await planoService.BuscarTodosPlanosAsync(); // ou como for sua fonte
+        var (ativos, cancelados, vencidos) = PlanoHelper.ContarPlanosPorStatus(planos);
+        planosAtivos = ativos;
+        planosCancelados = cancelados;
+        planosVencidos = vencidos;
+        // Atualiza a lista de planos
         StateHasChanged();
     }
 
-    @code {
-        
-        private int ClientesAtivos = 4;
-        private int ClientesInativos = 0;
-        private int ClientesPausados = 0;
+    public static class PlanoHelper
+    {
+        public static (int Ativos, int Cancelados, int Vencidos) ContarPlanosPorStatus(List<Plano> planos)
+        {
+            int ativos = planos.Count(p => p.PlanoEstaAtivo());
+            int cancelados = planos.Count(p => p.Cancelado);
+            int vencidos = planos.Count(p => p.Vencido);
+
+
+            return (ativos, cancelados, vencidos);
+        }
     }
+
 }
+
+<style>
+    .card-ativo {
+        background: linear-gradient(135deg, #d4edda, #c3e6cb);
+        color: #155724;
+    }
+
+    .card-cancelado {
+        background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+        color: #721c24;
+    }
+
+    .card-vencido {
+        background: linear-gradient(135deg, #fff3cd, #ffeeba);
+        color: #856404;
+    }
+
+    .card-dashboard {
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+
+        .card-dashboard:hover {
+            transform: translateY(-5px);
+        }
+
+    .list-group-item {
+        transition: background-color 0.2s ease;
+    }
+
+        .list-group-item:hover {
+            background-color: #f1f3f5;
+        }
+
+</style>

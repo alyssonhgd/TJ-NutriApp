@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BlazorApp1.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250428222037_01")]
+    [Migration("20250429172659_01")]
     partial class _01
     {
         /// <inheritdoc />
@@ -348,15 +348,15 @@ namespace BlazorApp1.Migrations
                     b.HasData(
                         new
                         {
-                            Id = "691f013d-09d3-4027-bef2-50baf628c079",
-                            ConcurrencyStamp = "06ba5df6-d4aa-4379-9858-6eddbdf5c268",
+                            Id = "d696a780-1d64-4ba0-9243-e50c0b351f0c",
+                            ConcurrencyStamp = "50a5b6e1-c99a-47d8-b043-27d58270c610",
                             Name = "Paciente",
                             NormalizedName = "PACIENTE"
                         },
                         new
                         {
-                            Id = "0089f42d-18fb-478d-8e8f-16aa3ff319a7",
-                            ConcurrencyStamp = "7bf073ec-6d1e-4f7f-9217-7ace0eaab8a7",
+                            Id = "b8d28dc2-4ec6-4216-91b4-4af0a25d3d02",
+                            ConcurrencyStamp = "3aa5a1ca-e6f6-4726-b05d-d7c8e293a6fa",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });

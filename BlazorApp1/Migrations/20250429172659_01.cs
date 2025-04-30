@@ -324,8 +324,8 @@ namespace BlazorApp1.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "0089f42d-18fb-478d-8e8f-16aa3ff319a7", "7bf073ec-6d1e-4f7f-9217-7ace0eaab8a7", "Admin", "ADMIN" },
-                    { "691f013d-09d3-4027-bef2-50baf628c079", "06ba5df6-d4aa-4379-9858-6eddbdf5c268", "Paciente", "PACIENTE" }
+                    { "b8d28dc2-4ec6-4216-91b4-4af0a25d3d02", "3aa5a1ca-e6f6-4726-b05d-d7c8e293a6fa", "Admin", "ADMIN" },
+                    { "d696a780-1d64-4ba0-9243-e50c0b351f0c", "50a5b6e1-c99a-47d8-b043-27d58270c610", "Paciente", "PACIENTE" }
                 });
 
             migrationBuilder.CreateIndex(

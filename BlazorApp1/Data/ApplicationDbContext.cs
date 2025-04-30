@@ -20,6 +20,9 @@ namespace BlazorApp1.Data
         public DbSet<Paciente> Pacientes { get; set; } = null!;
         public DbSet<Foto> Fotos { get; set; } = null!;
         public DbSet<Plano> Planos { get; set; } = null!;
+        public DbSet<Checkin> Checkins { get; set; } = null!;
+
+        
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

@@ -1,4 +1,5 @@
 ﻿using BlazorApp1.Data.Classes;
+using BlazorApp1.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace BlazorApp1.Data.Servicos
@@ -39,7 +40,15 @@ namespace BlazorApp1.Data.Servicos
             var existente = await _context.Set<Plano>().FindAsync(plano.Id);
             if (existente != null)
             {
-                plano.Vencido = plano.DataFinal < DateTime.Today;
+                if (DateTime.Today <= plano.DataFinal)
+                {
+                    plano.Ativo = true;
+                }
+                else
+                {
+                    plano.Ativo = false;
+                }
+                    plano.Vencido = plano.DataFinal < DateTime.Today;
                 plano.PrazoRestante = (plano.DataFinal - DateTime.Today).Days;
 
                 _context.Entry(existente).CurrentValues.SetValues(plano);
@@ -86,6 +95,11 @@ namespace BlazorApp1.Data.Servicos
 
                 await _context.SaveChangesAsync();
             }
+        }
+
+        public async Task<List<Plano>> BuscarTodosPlanosAsync()
+        {
+            return await _context.Planos.ToListAsync();
         }
     }
 

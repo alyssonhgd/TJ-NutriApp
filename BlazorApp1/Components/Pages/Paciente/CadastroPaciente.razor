@@ -1,12 +1,13 @@
 ﻿@page "/cadastropaciente"
 
+@using System.ComponentModel.DataAnnotations
 @using BlazorApp1.Data
+@using BlazorApp1.Data.Classes
+@using BlazorApp1.Data.Interfaces
+@using BlazorApp1.Data.Models
 @using BlazorApp1.Data.Servicos
 @using BootstrapBlazor.Components
-@using System.ComponentModel.DataAnnotations
 @using Microsoft.Extensions.Options
-@using BlazorApp1.Data.Models
-@using BlazorApp1.Data.Classes
 @inject BlazorBootstrap.ToastService ToastService
 @inject DialogService DialogService
 @inject NavigationManager navegar
@@ -363,7 +364,7 @@
     bool mostrarCadastro;
     bool mostrarListaPrePreenchida;
     bool mostrarClientes;
-    public ModelPaciente? ModelPaciente = new();
+    public ModelPaciente ModelPaciente = new();
     public ModelPlano? ModelPlano = new();
     public bool formcadastroPaciente = false;
     public PlanoAssinado Plano { get; set; }
@@ -385,11 +386,11 @@
     private Mask? CustomMask2 { get; set; }
 
 
-    protected override async Task OnInitializedAsync()
-    {
+    // protected override async Task OnInitializedAsync()
+    // {
 
 
-    }
+    // }
 
     private async Task ShowMask()
     {
@@ -438,7 +439,8 @@
             paciente.Plano.DataInicio = ModelPaciente.Plano.DataInicio;
             paciente.Plano.DataFinal = ModelPaciente.Plano.DataFinal;
             paciente.Plano.TipoPlano = ModelPaciente.Plano.PlanoEscolhido.ToString();
-
+            
+            
 
 
             Foto foto = new()
@@ -461,6 +463,8 @@
                 {
 
                     await _pacienteService.AtualizarPacienteAsync(paciente, Guid.Parse(paciente.Id.ToString()));
+                    await _planoService.AtualizarPlanoAsync(paciente.Plano);
+
 
                     if (ModelPaciente.Foto != null)
                     {

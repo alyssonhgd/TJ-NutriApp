@@ -1,46 +1,181 @@
-﻿<div style="background-color:darkgray">
+﻿@using BlazorApp1.Data.Models
+<div class="p-4 rounded" style="background: linear-gradient(to right, #2c3e50, #4ca1af); min-height: 100vh; color: #fff;">
 
+    <Row class="mb-4 g-1">
 
-
-
-    <Row>
-        <h2 class="text-center" style="color:aliceblue">Lançar Check in</h2>
-        <p></p>
-    </Row>
-    <Row>
-        <div class="col-md-1 m-3">
-            <BootstrapLabel Value="Data do Check-in"> </BootstrapLabel>
-            <h3 class="text-center" style="color:aliceblue">Data</h3>
-            <DateInput @bind-Value="Data" Placeholder="Data" />
+        <div class="row justify-content-center align-items-center">
+            <div class="col text-center">
+                <h2 class="fw-bold">Lançar Check-In</h2>
+                <p class="text-light">Preencha os dados abaixo para registrar o acompanhamento semanal</p>
+            </div>
         </div>
-        <div class="col-md-3 m-3">
-            <BootstrapLabel Value="Observação da Semana"> </BootstrapLabel>
-            <Textarea @bind-Value="@Observacao" rows="6" Placeholder="Observação" />
-            <p></p>
-            <p></p>
-        </div>
-         <div class="col-md-3 m-3">
-             <GroupBox>
-                 <BootstrapLabel Value="Treino>"> </BootstrapLabel>
-                <InputNumber @bind-Value="Treino" Placeholder="Treino" />
+        <EditForm Model="modelCheckin" OnValidSubmit="SalvarCheckin">
+            <DataAnnotationsValidator />
+            <br />
+            <br />
+            <div class="row justify-content-center align-items-center text-center">
+                <div class="col-md-2">
+                    <label class="form-label">Data do Check-in</label>
+                    <DateInput @bind-Value="Data" Placeholder="Data" class="form-control" />
+                    <ValidationMessage For="@(() => modelCheckin.Data)" />
+                </div>
+            </div>
 
-             </GroupBox>
-             </div>
+            <div class="row justify-content-center align-items-center">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Observação da Semana</label>
+                    <Textarea @bind-Value="@Observacao" rows="6" Placeholder="Observação" class="form-control" />
+                    <ValidationMessage For="@(() => modelCheckin.Observacao)" />
+                </div>
+
+
+            </div>
+
+            <div class="row g-5 mb-3">
+
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Treino</label>
+                    <InputNumber @bind-Value="modelCheckin.Treino" Placeholder="Treino" class="form-control" />   
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Luxos</label>
+                    <InputNumber @bind-Value="modelCheckin.Luxos" Placeholder="Luxos" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Fome</label>
+                    <InputNumber @bind-Value="modelCheckin.Fome" Placeholder="Fome" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Motivação</label>
+                    <InputNumber @bind-Value="modelCheckin.Motivacao" Placeholder="Motivação" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Desejo de furar a dieta</label>
+                    <InputNumber @bind-Value="modelCheckin.DesejoFurarDieta" Placeholder="Desejo de furar a dieta" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Saciedade</label>
+                    <InputNumber @bind-Value="modelCheckin.Saciedade" Placeholder="Saciedade" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Humor</label>
+                    <InputNumber @bind-Value="modelCheckin.Humor" Placeholder="Humor" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Sono</label>
+                    <InputNumber @bind-Value="modelCheckin.Sono" Placeholder="Sono" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Recuperação</label>
+                    <InputNumber @bind-Value="modelCheckin.Recuperacao" Placeholder="Recuperação" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Digestão</label>
+                    <InputNumber @bind-Value="modelCheckin.Digestao" Placeholder="Digestão" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Performance</label>
+                    <InputNumber @bind-Value="modelCheckin.Performance" Placeholder="Performance" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Estresse</label>
+                    <InputNumber @bind-Value="modelCheckin.Estresse" Placeholder="Estresse" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Nota da Semana</label>
+                    <InputNumber @bind-Value="modelCheckin.NotaSemana" Placeholder="Nota da Semana" class="form-control" />
+                </div>
+
+                <div class="col-md-3 mb-4" style="background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px;">
+                    <label class="form-label">Peso</label>
+                    <InputNumber @bind-Value="modelCheckin.Peso" Placeholder="Peso" class="form-control" />
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <button type="submit" class="btn-salvar-checkin">
+                        <span class="fs-5">💾</span>
+                        <span>Salvar Check-in</span>
+                    </button>
+
+
+                </div>
+                <p></p>
+
+            </div>
+        </EditForm>
     </Row>
 
-    <p></p>
-    <p></p>
-
-
-
+    <!-- Adicione mais blocos Row semelhantes para os demais indicadores -->
 
 </div>
 
-
 @code {
+
+    public ModelCheckin modelCheckin = new ModelCheckin();
 
     public DateTime Data { get; set; } = DateTime.Now;
     public string Observacao { get; set; } = string.Empty;
-    public decimal Treino { get; set; } = 0;
+    public decimal Treino { get; set; }
+    public decimal Luxos { get; set; }
+    public decimal Fome { get; set; }
+    public decimal Motivacao { get; set; }
+    public decimal DesejoFurarDieta { get; set; }
+    public decimal Saciedade { get; set; }
+    public decimal Humor { get; set; }
+    public decimal Sono { get; set; }
+    public decimal Recuperacao { get; set; }
+    public decimal Digestao { get; set; }
+    public decimal Performance { get; set; }
+    public decimal Estresse { get; set; }
+    public decimal NotaSemana { get; set; }
+    public decimal Peso { get; set; }
+
+
+    public void SalvarCheckin()
+    {
+
+    }
+
 
 }
+
+
+<style>
+    .btn-salvar-checkin {
+        background: linear-gradient(to right, #00c6ff, #0072ff);
+        color: white;
+        font-weight: bold;
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .btn-salvar-checkin:hover {
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-salvar-checkin:active {
+            transform: scale(0.97);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+</style>

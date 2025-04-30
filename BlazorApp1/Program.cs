@@ -2,6 +2,7 @@ using BlazorApp1.Components;
 using BlazorApp1.Components.Account;
 using BlazorApp1.Data;
 using BlazorApp1.Data.Classes;
+using BlazorApp1.Data.Interfaces;
 using BlazorApp1.Data.Servicos;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -31,6 +32,9 @@ builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuth
 builder.Services.AddScoped<IPacienteService, ServicoPaciente>();
 builder.Services.AddScoped<IFotoService, FotoService>();
 builder.Services.AddScoped<IPlanoService, PlanoService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<HttpContextService>();
+builder.Services.AddScoped<ICheckinService, CheckinService>();
 
 
 
